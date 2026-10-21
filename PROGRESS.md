@@ -51,3 +51,7 @@
 - Gold results on 9,035 kept questions: 8,671 ok, 280 empty, 53 all-NULL, 17 timeout, 14 error (`data/audit/gold_flags.json`).
 - Sampling: 9,035 x 4 rollouts in 40 min, 20.0M output tokens (~560 per rollout), about $72 sampling + prefill.
 - Scoring was slow (~1.6 questions/s): normal queries on big train DBs take ~1.3 s from disk and timeouts eat a third of the time. Now uses worker processes, unique SQL per question, mmap + 64 MB page cache, groups work by DB and saves after each question.
+- **Solve results (9,035 questions):** keep 5,521 (61%), suspect 2,443 (27%), uncertain 1,040 (12%), gold_failed 31. DeepSeek pass@4 vs gold 67.2%, mean rollout EX 62.2%. Rollouts matching gold: 0/4 2,966, 1/4 298, 2/4 250, 3/4 389, 4/4 5,132.
+- Suspect rate is high in some DBs, e.g. works_cycles 173/464, hockey 88/207.
+- `scripts/diagnose_mismatch.py` on 300 random suspects: only ~9% are format differences (rounding/scale 5%, extra/missing columns 3%, column order 1%). The rest are real disagreements: different single value 43%, different result 25%, subset rows (LIMIT/ties/filters) 11%, gold empty 6%, pred empty 4%.
+- Spot-read 6 single-value suspects: gold clearly wrong in at least 3 (SUM vs COUNT for "how many stores", 'comedy' vs 'Comedy' so gold returns NULL, gold ignores the 'Maybe' in its own evidence). The others are ambiguous (per-station vs per-store max, COUNT rows vs COUNT DISTINCT schools). So "suspect" mostly means bad or ambiguous labels, not formatting.
