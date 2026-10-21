@@ -11,3 +11,4 @@ __pycache__/
 runs/*/*
 !runs/*/summary.json
 .env
+runs/*.log

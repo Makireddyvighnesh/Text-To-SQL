@@ -48,7 +48,7 @@ async def generate(args, items, schemas, out_path: Path):
 
     async def one(d, f):
         msgs = [
-            renderers.Message(role="system", content=PROMPTS[args.prompt]),
+            renderers.Message(role="system", content=args.system_prompt),
             renderers.Message(role="user", content=user_prompt(schemas[d["db_id"]], d["question"], d["evidence"])),
         ]
         prompt = renderer.build_generation_prompt(msgs)
@@ -111,6 +111,7 @@ def main():
     p.add_argument("--model", default="Qwen/Qwen3.5-4B")
     p.add_argument("--renderer", default="qwen3_5_disable_thinking")
     p.add_argument("--prompt", choices=["direct", "cot"], default="direct")
+    p.add_argument("--system-prompt-file", default=None, help="overrides --prompt, e.g. a GEPA-optimized prompt")
     p.add_argument("--max-tokens", type=int, default=1024)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--concurrency", type=int, default=64)
@@ -119,6 +120,10 @@ def main():
     p.add_argument("--run-name", default=None)
     args = p.parse_args()
 
+    args.system_prompt = PROMPTS[args.prompt]
+    if args.system_prompt_file:
+        args.system_prompt = Path(args.system_prompt_file).read_text(encoding="utf-8")
+        args.prompt = Path(args.system_prompt_file).parent.name
     load_dotenv()
     items = json.loads((DEV / "dev.json").read_text(encoding="utf-8"))
     if args.limit:
