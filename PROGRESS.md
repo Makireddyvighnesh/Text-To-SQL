@@ -38,3 +38,10 @@
 - Moved off the global Python (which used an old tinker-cookbook 0.3.1 from Documents\Text-to-SQL). New `.venv` with tinker 0.34.0 and latest tinker-cookbook (ad3b5c5) cloned into `third_party/`.
 - Verified sampling: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 (all `:peft:262144` names), Qwen3.5-4B.
 - Pricing and AA Intelligence Index notes: `docs/tinker_pricing.md`.
+
+### Train label audit, step 0: schema vs gold SQL
+- SQLite schemas match `train_tables.json` for all 69 train DBs (only gap: missing description CSVs for app_store.playstore/user_reviews and student_loan.filed_for_bankrupcy).
+- Compiled all 9,428 train gold queries with `EXPLAIN`: 350 fail with "no such table/column".
+- **retail_world is broken: 330/373 (88%) gold queries fail.** Gold SQL targets the full Northwind schema (`Order Details`, `Territories`, `EmployeeTerritories`, `CompanyName`, `Title`, `Salary`, `UnitPrice`...) but the DB is the reduced w3schools Northwind (`OrderDetails`, `CustomerName`, `Price`, no territories). Whole DB excluded from training, including its 43 queries that happen to compile.
+- 20 more failing gold queries elsewhere: works_cycles 10 (`PersonPhone` table missing), app_store 6, shooting 4. Excluded per question.
+- Exclusions recorded in `configs/train_exclusions.json`. Remaining: 9,428 - 373 - 20 = 9,035 questions over 68 DBs.

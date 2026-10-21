@@ -1,0 +1,34 @@
+{
+ "exclude_databases": {
+  "retail_world": "gold SQL written for full Northwind schema; DB is a reduced version (no Order Details/Territories/EmployeeTerritories, no CompanyName/Title/Salary/UnitPrice...). 330/373 gold queries fail to compile."
+ },
+ "exclude_question_ids": {
+  "shooting": [
+   2462,
+   2464,
+   2467,
+   2470
+  ],
+  "app_store": [
+   2512,
+   2513,
+   2518,
+   2525,
+   2558,
+   2567
+  ],
+  "works_cycles": [
+   7122,
+   7129,
+   7172,
+   7173,
+   7178,
+   7218,
+   7227,
+   7325,
+   7409,
+   7438
+  ]
+ },
+ "note": "question ids are 0-based indexes into data/train/train.json; found with EXPLAIN on gold SQL (scripts in PROGRESS.md 2026-10-21)"
+}
