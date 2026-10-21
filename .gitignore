@@ -1,0 +1,12 @@
+# BIRD data (re-download with the commands in README.md)
+data/
+*.zip
+*.sqlite
+*.db
+__MACOSX/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+runs/
+.env
