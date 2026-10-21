@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "renderer": "qwen3_5_disable_thinking",
+  "prompt": "cot",
+  "max_tokens": 4096,
+  "temperature": 0.0,
+  "n": 1534,
+  "ex": {
+    "all": 53.98,
+    "simple": 61.73,
+    "moderate": 43.53,
+    "challenging": 37.93
+  },
+  "counts": {
+    "all": "828/1534",
+    "simple": "571/925",
+    "moderate": "202/464",
+    "challenging": "55/145"
+  },
+  "pred_errors": 121,
+  "gold_errors": 0
+}

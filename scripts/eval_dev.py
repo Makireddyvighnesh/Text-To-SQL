@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import collections
 import json
+import pickle
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from text2sql_env.execution import execute, results_match  # noqa: E402
-from text2sql_env.prompts import SYSTEM_PROMPT, extract_sql, user_prompt  # noqa: E402
+from text2sql_env.prompts import PROMPTS, extract_sql, user_prompt  # noqa: E402
 from text2sql_env.schema import load_schemas  # noqa: E402
 from text2sql_env.secrets import load_dotenv  # noqa: E402
 
@@ -47,7 +48,7 @@ async def generate(args, items, schemas, out_path: Path):
 
     async def one(d, f):
         msgs = [
-            renderers.Message(role="system", content=SYSTEM_PROMPT),
+            renderers.Message(role="system", content=PROMPTS[args.prompt]),
             renderers.Message(role="user", content=user_prompt(schemas[d["db_id"]], d["question"], d["evidence"])),
         ]
         prompt = renderer.build_generation_prompt(msgs)
@@ -62,7 +63,8 @@ async def generate(args, items, schemas, out_path: Path):
                     print(f"retry {d['question_id']}: {type(e).__name__}", flush=True)
                     await asyncio.sleep(2 ** attempt)
         text = renderers.get_text_content(renderer.parse_response(resp.sequences[0].tokens)[0])
-        rec = {"question_id": d["question_id"], "prompt_tokens": prompt.length, "output": text, "pred_sql": extract_sql(text)}
+        rec = {"question_id": d["question_id"], "prompt_tokens": prompt.length, "output_tokens": len(resp.sequences[0].tokens),
+               "stop_reason": str(getattr(resp.sequences[0], "stop_reason", "")), "output": text, "pred_sql": extract_sql(text)}
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         f.flush()
         done[d["question_id"]] = rec
@@ -74,10 +76,28 @@ async def generate(args, items, schemas, out_path: Path):
     return done
 
 
+def db_path(d):
+    return DEV / "dev_databases" / d["db_id"] / f"{d['db_id']}.sqlite"
+
+
+def gold_results(items, workers: int, cache: Path = ROOT / "data" / "cache" / "dev_gold.pkl"):
+    """Gold results are computed once with a long timeout so scoring load never fails a gold query."""
+    gold = pickle.loads(cache.read_bytes()) if cache.exists() else {}
+    todo = [d for d in items if d["question_id"] not in gold]
+    if todo:
+        with ThreadPoolExecutor(workers) as ex:
+            for d, res in zip(todo, ex.map(lambda d: execute(db_path(d), d["SQL"], timeout_s=600), todo)):
+                gold[d["question_id"]] = res
+        cache.write_bytes(pickle.dumps(gold))
+    return gold
+
+
 def score(items, preds, workers: int):
+    gold_cache = gold_results(items, workers)
+
     def judge(d):
-        db = DEV / "dev_databases" / d["db_id"] / f"{d['db_id']}.sqlite"
-        gold, gerr = execute(db, d["SQL"])
+        db = db_path(d)
+        gold, gerr = gold_cache[d["question_id"]]
         pred, perr = execute(db, preds[d["question_id"]]["pred_sql"])
         return {"question_id": d["question_id"], "db_id": d["db_id"], "difficulty": d["difficulty"],
                 "correct": results_match(pred, gold), "pred_error": perr, "gold_error": gerr}
@@ -90,6 +110,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="Qwen/Qwen3.5-4B")
     p.add_argument("--renderer", default="qwen3_5_disable_thinking")
+    p.add_argument("--prompt", choices=["direct", "cot"], default="direct")
     p.add_argument("--max-tokens", type=int, default=1024)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--concurrency", type=int, default=64)
@@ -103,7 +124,7 @@ def main():
     if args.limit:
         items = items[: args.limit]
     schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas.json")
-    run = args.run_name or f"dev_{args.model.split('/')[-1]}_{args.renderer}"
+    run = args.run_name or f"dev_{args.model.split('/')[-1]}_{args.renderer}" + ("" if args.prompt == "direct" else f"_{args.prompt}")
     run_dir = ROOT / "runs" / run
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -118,7 +139,7 @@ def main():
             by[k][0] += r["correct"]
             by[k][1] += 1
     summary = {
-        "model": args.model, "renderer": args.renderer, "temperature": args.temperature, "n": len(results),
+        "model": args.model, "renderer": args.renderer, "prompt": args.prompt, "max_tokens": args.max_tokens, "temperature": args.temperature, "n": len(results),
         "ex": {k: round(100 * c / n, 2) for k, (c, n) in by.items()},
         "counts": {k: f"{c}/{n}" for k, (c, n) in by.items()},
         "pred_errors": sum(r["pred_error"] is not None for r in results),

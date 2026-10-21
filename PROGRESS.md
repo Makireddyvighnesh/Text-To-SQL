@@ -15,3 +15,11 @@
 - 195 predictions fail to execute (mostly OperationalError: bad column/table names), so ~13% of the dev set is lost to invalid SQL.
 - Sampling took ~75 s, scoring ~95 s. Row cap raised to 1M after 2 gold queries in card_games returned >100k rows.
 - Summary: `runs/dev_Qwen3.5-4B_qwen3_5_disable_thinking/summary.json`.
+
+### Prompted CoT: Qwen/Qwen3.5-4B on BIRD dev (thinking off, `--prompt cot`)
+- Run: `python scripts/eval_dev.py --prompt cot --max-tokens 4096` (greedy).
+- System prompt asks for 7 sections in plain text: Understanding, Intent and expected output, Relevant schema, Plan, Draft SQL, Re-check, Final SQL in a ```sql block; stop right after it.
+- **EX 53.98%** (828/1534), +7.5 points over direct SQL: simple 61.73% (+6.1), moderate 43.53% (+9.9), challenging 37.93% (+9.0).
+- Non-executing predictions down from 196 to 121.
+- Output length: median 681 tokens, p90 1,499. 97 answers (6%) hit the 4,096 limit by repeating the final SQL in a loop; 21 of those are still correct, 7 never wrote a SQL block.
+- Scoring now caches gold results (`data/cache/dev_gold.pkl`, 600 s timeout) so slow model queries can't make gold queries time out. Rescored direct baseline unchanged at 46.48%.

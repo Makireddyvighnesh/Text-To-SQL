@@ -1,6 +1,8 @@
 {
   "model": "Qwen/Qwen3.5-4B",
   "renderer": "qwen3_5_disable_thinking",
+  "prompt": "direct",
+  "max_tokens": 1024,
   "temperature": 0.0,
   "n": 1534,
   "ex": {
@@ -15,6 +17,6 @@
     "moderate": "156/464",
     "challenging": "42/145"
   },
-  "pred_errors": 195,
+  "pred_errors": 196,
   "gold_errors": 0
 }
