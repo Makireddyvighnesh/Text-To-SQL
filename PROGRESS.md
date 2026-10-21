@@ -55,3 +55,7 @@
 - Suspect rate is high in some DBs, e.g. works_cycles 173/464, hockey 88/207.
 - `scripts/diagnose_mismatch.py` on 300 random suspects: only ~9% are format differences (rounding/scale 5%, extra/missing columns 3%, column order 1%). The rest are real disagreements: different single value 43%, different result 25%, subset rows (LIMIT/ties/filters) 11%, gold empty 6%, pred empty 4%.
 - Spot-read 6 single-value suspects: gold clearly wrong in at least 3 (SUM vs COUNT for "how many stores", 'comedy' vs 'Comedy' so gold returns NULL, gold ignores the 'Maybe' in its own evidence). The others are ambiguous (per-station vs per-store max, COUNT rows vs COUNT DISTINCT schools). So "suspect" mostly means bad or ambiguous labels, not formatting.
+
+### Paused 2026-10-21 evening: resume here
+- Done and saved: gold results (`data/audit/train_gold_full.pkl`), DeepSeek rollouts (`deepseek_solve.jsonl`), rollout scores (`deepseek_scores.jsonl`), mismatch diagnosis.
+- Next: `scripts/label_judge.py --phase prepare` (re-runs DeepSeek's majority non-gold SQL for 3,483 suspect + uncertain questions; was stopped mid-way, nothing saved, make it incremental with progress first), then `--phase judge` (~$18), then `--phase finalize` -> `data/audit/train_clean_qids.json`, then spot-check 50 kept / 50 dropped with Bala.
