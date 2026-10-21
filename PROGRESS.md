@@ -6,3 +6,12 @@
 - Verified: `PRAGMA quick_check` ok on all 11 DBs; all 1,534 gold SQL queries execute (148 s total, sequential).
 - Train set (8.5 GB zip) not yet downloaded; 114 GB free on C:.
 - Next: agree on RL environment design (observation / action / reward), then build it.
+
+### Baseline: Qwen/Qwen3.5-4B on BIRD dev (thinking off)
+- Run: `python scripts/eval_dev.py --model Qwen/Qwen3.5-4B --renderer qwen3_5_disable_thinking` (greedy, max 1024 tokens, 64 concurrent requests on Tinker).
+- Prompt: system instruction + DDL per table with 3 example values and BIRD column descriptions per column (~600-5,900 tokens per DB) + evidence + question; SQL taken from the last ```sql block.
+- **EX 46.48%** (713/1534): simple 55.68%, moderate 33.62%, challenging 28.97%.
+- Per DB: superhero 82.2, toxicology 57.2, codebase_community 53.2, student_club 51.3, card_games 45.0, debit_card 39.1, financial 38.7, european_football_2 37.2, california_schools 34.8, formula_1 34.5, thrombosis 31.9.
+- 195 predictions fail to execute (mostly OperationalError: bad column/table names), so ~13% of the dev set is lost to invalid SQL.
+- Sampling took ~75 s, scoring ~95 s. Row cap raised to 1M after 2 gold queries in card_games returned >100k rows.
+- Summary: `runs/dev_Qwen3.5-4B_qwen3_5_disable_thinking/summary.json`.

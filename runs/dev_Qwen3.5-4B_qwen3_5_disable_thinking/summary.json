@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "renderer": "qwen3_5_disable_thinking",
+  "temperature": 0.0,
+  "n": 1534,
+  "ex": {
+    "all": 46.48,
+    "simple": 55.68,
+    "moderate": 33.62,
+    "challenging": 28.97
+  },
+  "counts": {
+    "all": "713/1534",
+    "simple": "515/925",
+    "moderate": "156/464",
+    "challenging": "42/145"
+  },
+  "pred_errors": 195,
+  "gold_errors": 0
+}

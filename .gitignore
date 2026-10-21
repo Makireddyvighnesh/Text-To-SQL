@@ -8,5 +8,6 @@ __MACOSX/
 __pycache__/
 *.pyc
 .venv/
-runs/
+runs/*/*
+!runs/*/summary.json
 .env

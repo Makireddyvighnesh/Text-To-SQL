@@ -12,7 +12,7 @@ def connect_ro(db_path: str | Path) -> sqlite3.Connection:
     return sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
 
 
-def execute(db_path: str | Path, sql: str, timeout_s: float = 30.0, max_rows: int = 100_000):
+def execute(db_path: str | Path, sql: str, timeout_s: float = 30.0, max_rows: int = 1_000_000):
     """Run sql read-only. Returns (rows, error). error is None on success."""
     con = connect_ro(db_path)
     deadline = time.monotonic() + timeout_s
