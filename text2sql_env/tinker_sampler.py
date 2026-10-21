@@ -7,7 +7,10 @@ from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 
 class ChatSampler:
-    def __init__(self, model: str, renderer: str, max_tokens: int = 4096, temperature: float = 0.0):
+    def __init__(
+        self, model: str, renderer: str, max_tokens: int = 4096, temperature: float = 0.0, request_timeout: float = 300
+    ):
+        self.model, self.request_timeout = model, request_timeout
         self.renderer = renderers.get_renderer(renderer, get_tokenizer(model), model_name=model)
         self.client = tinker.ServiceClient().create_sampling_client(base_model=model)
         self.params = tinker.SamplingParams(
@@ -22,14 +25,16 @@ class ChatSampler:
             )
             for conv in conversations
         ]
+        t0 = time.time()
         futures = [self.client.sample(prompt=p, num_samples=1, sampling_params=self.params) for p in prompts]
         out = []
         for i, f in enumerate(futures):
             for attempt in range(4):
                 try:
-                    seq = f.result().sequences[0]
+                    seq = f.result(timeout=self.request_timeout).sequences[0]
                     break
-                except Exception:  # noqa: BLE001
+                except Exception as e:  # noqa: BLE001 - includes TimeoutError from a hung request
+                    print(f"[sampler {self.model}] request {i} failed ({type(e).__name__}), retry {attempt + 1}", flush=True)
                     if attempt == 3:
                         raise
                     time.sleep(2**attempt)
@@ -38,6 +43,7 @@ class ChatSampler:
             out.append(
                 {"text": text, "output_tokens": len(seq.tokens), "truncated": len(seq.tokens) >= self.params.max_tokens}
             )
+        print(f"[sampler {self.model}] {len(out)} responses in {time.time() - t0:.0f}s", flush=True)
         return out
 
     def __call__(self, prompt) -> str:

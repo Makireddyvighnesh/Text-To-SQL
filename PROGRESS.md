@@ -23,3 +23,13 @@
 - Non-executing predictions down from 196 to 121.
 - Output length: median 681 tokens, p90 1,499. 97 answers (6%) hit the 4,096 limit by repeating the final SQL in a loop; 21 of those are still correct, 7 never wrote a SQL block.
 - Scoring now caches gold results (`data/cache/dev_gold.pkl`, 600 s timeout) so slow model queries can't make gold queries time out. Rescored direct baseline unchanged at 46.48%.
+
+### GEPA prompt optimization (Qwen3.5-4B task model, thinking off)
+- Run: `python -u scripts/gepa_optimize.py --budget 2500`. Reflector: Qwen/Qwen3.5-397B-A17B (thinking on). Seed: CoT prompt.
+- Data: BIRD **train** only, 150 train + 150 val questions stratified across all 69 train DBs (dev untouched).
+- Val EX: seed 54.7% -> best 59.3% (candidate 12 of 15, 14 accepted mutations).
+- **Dev EX with best prompt: 53.98% (828/1534), identical to the hand-written CoT prompt.** simple 61.19 (-0.5), moderate 45.26 (+1.7), challenging 35.86 (-2.1).
+- Worse on side metrics: non-executing SQL 121 -> 161, truncated answers 97 -> 128; median output 739 tokens.
+- Takeaway: +4.6 pts on a 150-question val set is within noise (1 question = 0.67 pts) and the prompt overfit it. A retry would need a much larger val set (500+).
+- First attempt hung on a Tinker request with no timeout; sampler now has a 300 s per-request timeout and retries.
+- Best prompt: `docs/gepa_best_system_prompt.txt`.

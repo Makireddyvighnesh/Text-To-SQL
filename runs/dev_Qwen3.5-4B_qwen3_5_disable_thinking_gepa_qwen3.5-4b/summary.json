@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "renderer": "qwen3_5_disable_thinking",
+  "prompt": "gepa_qwen3.5-4b",
+  "max_tokens": 4096,
+  "temperature": 0.0,
+  "n": 1534,
+  "ex": {
+    "all": 53.98,
+    "simple": 61.19,
+    "moderate": 45.26,
+    "challenging": 35.86
+  },
+  "counts": {
+    "all": "828/1534",
+    "simple": "566/925",
+    "moderate": "210/464",
+    "challenging": "52/145"
+  },
+  "pred_errors": 161,
+  "gold_errors": 0
+}
