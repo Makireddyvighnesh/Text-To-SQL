@@ -45,3 +45,9 @@
 - **retail_world is broken: 330/373 (88%) gold queries fail.** Gold SQL targets the full Northwind schema (`Order Details`, `Territories`, `EmployeeTerritories`, `CompanyName`, `Title`, `Salary`, `UnitPrice`...) but the DB is the reduced w3schools Northwind (`OrderDetails`, `CustomerName`, `Price`, no territories). Whole DB excluded from training, including its 43 queries that happen to compile.
 - 20 more failing gold queries elsewhere: works_cycles 10 (`PersonPhone` table missing), app_store 6, shooting 4. Excluded per question.
 - Exclusions recorded in `configs/train_exclusions.json`. Remaining: 9,428 - 373 - 20 = 9,035 questions over 68 DBs.
+
+### Train label audit, step 1: DeepSeek V4.1 Flash solve (in progress)
+- `scripts/label_solve.py` phases: gold (execute every gold query once, 120 s timeout, cached in `data/audit/train_gold_full.pkl`), sample (4 rollouts, temperature 1.0, thinking on), score (execute rollouts, compare result sets with cached gold).
+- Gold results on 9,035 kept questions: 8,671 ok, 280 empty, 53 all-NULL, 17 timeout, 14 error (`data/audit/gold_flags.json`).
+- Sampling: 9,035 x 4 rollouts in 40 min, 20.0M output tokens (~560 per rollout), about $72 sampling + prefill.
+- Scoring was slow (~1.6 questions/s): normal queries on big train DBs take ~1.3 s from disk and timeouts eat a third of the time. Now uses worker processes, unique SQL per question, mmap + 64 MB page cache, groups work by DB and saves after each question.

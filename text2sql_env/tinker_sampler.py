@@ -19,6 +19,10 @@ class ChatSampler:
 
     def chat_many(self, conversations: list[list[dict]]) -> list[dict]:
         """Submit all conversations at once; returns [{text, output_tokens, truncated}]."""
+        return [samples[0] for samples in self.sample_many(conversations, n=1)]
+
+    def sample_many(self, conversations: list[list[dict]], n: int = 1) -> list[list[dict]]:
+        """n samples per conversation (one request each, shared prefill); returns per-conversation lists."""
         prompts = [
             self.renderer.build_generation_prompt(
                 [renderers.Message(role=m["role"], content=m["content"]) for m in conv]
@@ -26,24 +30,28 @@ class ChatSampler:
             for conv in conversations
         ]
         t0 = time.time()
-        futures = [self.client.sample(prompt=p, num_samples=1, sampling_params=self.params) for p in prompts]
+        futures = [self.client.sample(prompt=p, num_samples=n, sampling_params=self.params) for p in prompts]
         out = []
         for i, f in enumerate(futures):
+            seqs = None
             for attempt in range(4):
                 try:
-                    seq = f.result(timeout=self.request_timeout).sequences[0]
+                    seqs = f.result(timeout=self.request_timeout).sequences
                     break
                 except Exception as e:  # noqa: BLE001 - includes TimeoutError from a hung request
                     print(f"[sampler {self.model}] request {i} failed ({type(e).__name__}), retry {attempt + 1}", flush=True)
-                    if attempt == 3:
-                        raise
                     time.sleep(2**attempt)
-                    f = self.client.sample(prompt=prompts[i], num_samples=1, sampling_params=self.params)
-            text = renderers.get_text_content(self.renderer.parse_response(seq.tokens)[0])
-            out.append(
-                {"text": text, "output_tokens": len(seq.tokens), "truncated": len(seq.tokens) >= self.params.max_tokens}
-            )
-        print(f"[sampler {self.model}] {len(out)} responses in {time.time() - t0:.0f}s", flush=True)
+                    f = self.client.sample(prompt=prompts[i], num_samples=n, sampling_params=self.params)
+            if seqs is None:  # gave up: return empty samples rather than kill a long job
+                out.append([{"text": "", "output_tokens": 0, "truncated": False, "error": True}] * n)
+                continue
+            samples = []
+            for seq in seqs:
+                text = renderers.get_text_content(self.renderer.parse_response(seq.tokens)[0])
+                truncated = self.params.max_tokens is not None and len(seq.tokens) >= self.params.max_tokens
+                samples.append({"text": text, "output_tokens": len(seq.tokens), "truncated": truncated})
+            out.append(samples)
+        print(f"[sampler {self.model}] {len(out)} requests x {n} in {time.time() - t0:.0f}s", flush=True)
         return out
 
     def __call__(self, prompt) -> str:

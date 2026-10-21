@@ -9,7 +9,12 @@ class SQLTimeout(Exception):
 
 
 def connect_ro(db_path: str | Path) -> sqlite3.Connection:
-    return sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
+    con = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
+    # read-only tuning: memory-map the file and keep a larger page cache; temp B-trees (ORDER BY/DISTINCT) in RAM
+    con.execute("PRAGMA mmap_size=2147483648")
+    con.execute("PRAGMA cache_size=-65536")
+    con.execute("PRAGMA temp_store=MEMORY")
+    return con
 
 
 def execute(db_path: str | Path, sql: str, timeout_s: float = 30.0, max_rows: int = 1_000_000):
