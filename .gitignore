@@ -12,3 +12,4 @@ runs/*/*
 !runs/*/summary.json
 .env
 runs/*.log
+third_party/

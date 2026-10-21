@@ -33,3 +33,8 @@
 - Takeaway: +4.6 pts on a 150-question val set is within noise (1 question = 0.67 pts) and the prompt overfit it. A retry would need a much larger val set (500+).
 - First attempt hung on a Tinker request with no timeout; sampler now has a 300 s per-request timeout and retries.
 - Best prompt: `docs/gepa_best_system_prompt.txt`.
+
+### Project-local environment
+- Moved off the global Python (which used an old tinker-cookbook 0.3.1 from Documents\Text-to-SQL). New `.venv` with tinker 0.34.0 and latest tinker-cookbook (ad3b5c5) cloned into `third_party/`.
+- Verified sampling: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 (all `:peft:262144` names), Qwen3.5-4B.
+- Pricing and AA Intelligence Index notes: `docs/tinker_pricing.md`.
