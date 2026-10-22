@@ -77,7 +77,10 @@ def main():
     print(f"{len(qs)} {args.split} questions; variants: {args.variants}", flush=True)
 
     # "<style>_oracle" = that schema pruned to the tables the gold SQL uses (upper bound for schema linking)
-    styles = {v.split(":")[1].removesuffix("_oracle") for v in args.variants}
+    styles = {v.split(":")[1].removesuffix("_oracle").removesuffix("_linked") for v in args.variants}
+    # "<style>_linked" = pruned to the tables chosen by the schema linker (scripts/link_schema.py --llm)
+    link_file = ROOT / "data" / "link" / f"{args.split}_links_llm.json"
+    links = json.loads(link_file.read_text(encoding="utf-8")) if link_file.exists() else {}
     schemas = {}
     for st in styles:
         cache = ROOT / "data" / "cache" / (f"{prefix}_schemas_list.json" if st == "list" else f"{prefix}_schemas_{st}.json")
@@ -94,6 +97,10 @@ def main():
     sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=0.0, model_path=args.model_path)
 
     def schema_for(st, d):
+        if st.endswith("_linked"):
+            full = schemas[st.removesuffix("_linked")][d["db_id"]]
+            keep = links.get(str(d["qid"]))
+            return prune_schema(full, keep) if keep else full
         if st.endswith("_oracle"):
             full = schemas[st.removesuffix("_oracle")][d["db_id"]]
             return prune_schema(full, tables_in_sql(d["SQL"], split_tables(full)))
