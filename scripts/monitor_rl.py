@@ -42,7 +42,12 @@ def main():
     args = p.parse_args()
     path = Path(args.run_dir) / "metrics.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    train = [r for r in rows if "env/all/reward/total" in r]
+    # a resumed run re-logs the steps after its checkpoint; keep the latest row per step
+    by_step = {}
+    for r in rows:
+        if "env/all/reward/total" in r:
+            by_step[r.get("step")] = r
+    train = [by_step[s] for s in sorted(by_step, key=lambda s: (s is None, s))]
     print("  ".join(name for name, _, _ in COLS))
     for r in train[-args.last:]:
         print("  ".join(fmt.format(r[k]) if isinstance(r.get(k), (int, float)) else f"{'-':>{len(name)}}"
