@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "n": 1534,
+  "seed": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144",
+  "variants": {
+    "cot:list_v2": {
+      "ex": 66.49,
+      "correct": 1020,
+      "pred_errors": 5,
+      "mean_schema_chars": 13219,
+      "mean_output_tokens": 1500.0,
+      "truncated": 3
+    }
+  }
+}

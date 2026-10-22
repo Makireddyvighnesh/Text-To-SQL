@@ -23,6 +23,7 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 + schema linking | greedy | 59.32 |
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 | self-consistency, 8 samples (T=0.7) | 61.21 |
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 | pass@8, T=0.7 | 69.75 (oracle) |
+| DeepSeek V4.1 Flash (thinking on, reference) | CoT, schema v2 | 1 rollout, greedy | 66.49 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
 
@@ -224,3 +225,7 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Epoch-1 checkpoint, 8 samples at T=0.7, majority vote: **k=1 59.45, k=2 59.71, k=4 60.95, k=8 61.21**, pass@8 69.75. Base model with the same setup: k=1 54.50, k=8 61.54, pass@8 70.53.
 - **RL moved most of the voting gain into a single answer:** single-sample accuracy +5.0 (54.5 -> 59.5) while SC@8 is unchanged (61.5 -> 61.2) and pass@8 is slightly lower (70.5 -> 69.8). This is the usual RL "sharpening": the policy concentrates on answers it already could produce, with less diversity, so voting adds only +1.8 on top of RL (vs +7.0 for the base model).
 - Implication: further gains need the model to solve questions it currently never gets right (pass@8 ~70%), e.g. more epochs on mixed/hard questions, better schema linking/values, or thinking mode, not only sharpening.
+
+### DeepSeek V4.1 Flash on dev (reference, 1 rollout, about $12)
+- `compare_prompts.py --model deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144 --renderer deepseekv4_1 --max-tokens 16384`, CoT + schema v2, greedy, thinking on: **66.49%** (simple 72.2, moderate 58.4, challenging 55.9). Only 5 non-executing queries; mean output 1,500 tokens.
+- Versus Qwen3-8B after 1 RL epoch (59.84%): DeepSeek alone solves 196 questions the RL 8B misses, the RL 8B alone solves 94; either is right on 1,114 (72.6%). The gap is biggest on challenging questions (55.9 vs 42.8), so DeepSeek traces are a good distillation source for exactly the questions the 8B can't reach.
