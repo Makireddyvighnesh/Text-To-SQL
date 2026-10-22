@@ -272,3 +272,8 @@ def load_schemas(db_root: Path, cache_path: Path, style: str = "ddl") -> dict[st
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(schemas, ensure_ascii=False), encoding="utf-8")
     return schemas
+
+
+def fit_schemas(primary: dict[str, str], fallback: dict[str, str], count_tokens, max_tokens: int = 26_000) -> dict[str, str]:
+    """Use `primary` (e.g. profiled list_v2) unless a DB's schema is too long for a 32k context; then `fallback`."""
+    return {db: (s if count_tokens(s) <= max_tokens or db not in fallback else fallback[db]) for db, s in primary.items()}

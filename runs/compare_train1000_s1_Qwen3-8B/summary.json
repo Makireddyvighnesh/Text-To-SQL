@@ -1,0 +1,36 @@
+{
+  "split": "train",
+  "n": 1000,
+  "seed": 1,
+  "model": "Qwen/Qwen3-8B",
+  "variants": {
+    "cot:list": {
+      "ex": 68.2,
+      "correct": 682,
+      "pred_errors": 104,
+      "mean_output_tokens": 440.6,
+      "truncated": 0
+    },
+    "cot:list_v2": {
+      "ex": 72.4,
+      "correct": 724,
+      "pred_errors": 74,
+      "mean_output_tokens": 445.4,
+      "truncated": 0
+    },
+    "cot_v2:list": {
+      "ex": 68.6,
+      "correct": 686,
+      "pred_errors": 86,
+      "mean_output_tokens": 432.0,
+      "truncated": 2
+    },
+    "cot_v2:list_v2": {
+      "ex": 70.1,
+      "correct": 701,
+      "pred_errors": 63,
+      "mean_output_tokens": 430.1,
+      "truncated": 0
+    }
+  }
+}

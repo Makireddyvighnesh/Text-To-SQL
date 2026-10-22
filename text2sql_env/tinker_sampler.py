@@ -1,4 +1,5 @@
 """Thin synchronous batch sampler over Tinker for chat models."""
+import threading
 import time
 
 import tinker
@@ -11,6 +12,7 @@ class ChatSampler:
         self, model: str, renderer: str, max_tokens: int = 4096, temperature: float = 0.0, request_timeout: float = 300
     ):
         self.model, self.request_timeout = model, request_timeout
+        self._tok_lock = threading.Lock()  # HF fast tokenizers are not thread-safe
         self.renderer = renderers.get_renderer(renderer, get_tokenizer(model), model_name=model)
         self.client = tinker.ServiceClient().create_sampling_client(base_model=model)
         self.params = tinker.SamplingParams(
@@ -23,12 +25,13 @@ class ChatSampler:
 
     def sample_many(self, conversations: list[list[dict]], n: int = 1) -> list[list[dict]]:
         """n samples per conversation (one request each, shared prefill); returns per-conversation lists."""
-        prompts = [
-            self.renderer.build_generation_prompt(
-                [renderers.Message(role=m["role"], content=m["content"]) for m in conv]
-            )
-            for conv in conversations
-        ]
+        with self._tok_lock:
+            prompts = [
+                self.renderer.build_generation_prompt(
+                    [renderers.Message(role=m["role"], content=m["content"]) for m in conv]
+                )
+                for conv in conversations
+            ]
         t0 = time.time()
         futures = [self.client.sample(prompt=p, num_samples=n, sampling_params=self.params) for p in prompts]
         out = []
@@ -47,7 +50,8 @@ class ChatSampler:
                 continue
             samples = []
             for seq in seqs:
-                text = renderers.get_text_content(self.renderer.parse_response(seq.tokens)[0])
+                with self._tok_lock:
+                    text = renderers.get_text_content(self.renderer.parse_response(seq.tokens)[0])
                 truncated = self.params.max_tokens is not None and len(seq.tokens) >= self.params.max_tokens
                 samples.append({"text": text, "output_tokens": len(seq.tokens), "truncated": truncated})
             out.append(samples)
