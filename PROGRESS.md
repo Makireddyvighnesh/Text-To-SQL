@@ -92,3 +92,9 @@
 - Cost of the run about $1.55 (5.75M prefill, 0.70M output). Estimated RL cost ~$0.57/step at 32x8 vs ~$1.25 for the 4B.
 - Caveat: model and schema format changed together; the 4B needs a list-schema run to separate the two effects.
 - **Qwen3-8B pass@4** (T=1.0, CoT, list schema; `scripts/eval_pass_k.py`): **pass@4 65.71%** (simple 73.08, moderate 57.33, challenging 45.52); mean per-sample EX at T=1 51.99%. Correct-of-4 histogram: 0: 526, 1: 144, 2: 127, 3: 156, 4: 581, so 427 questions (27.8%) have mixed outcomes (a GRPO signal at group size 4). 0 truncated, ~440 output tokens. About $3.
+
+### Failure analysis setup (2026-10-22)
+- Analysis set = 1,000 clean TRAIN questions, stratified over 68 DBs (`scripts/eval_train_sample.py`, seed 0); dev stays held out for measuring prompt changes only.
+- Qwen3-8B (thinking off, CoT, list schema): **67.2% EX on the train analysis set** (vs 52.9% on dev), 328 failures, 103 non-executing.
+- 4 Opus 5.5 (medium) subagents categorize the failures by DB group -> `data/analysis/train1000_Qwen3-8B_qwen3_disable_thinking_cot_list/reports/group{1..4}.md`.
+- Reference: Shkapenyuk et al. 2025, "Automatic Metadata Extraction for Text-to-SQL" (arXiv 2505.19988): column profiling (null/distinct counts, min/max, length/char shape, top-k values, minhash) summarized by an LLM into short and long descriptions, plus literal-aware schema linking via LSH indexes on values.
