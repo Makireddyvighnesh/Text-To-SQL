@@ -21,6 +21,7 @@ from tinker_cookbook.utils import logtree
 from .execution import execute, results_match
 from .prompts import PROMPTS, extract_sql, user_prompt_md
 from .rewards import RewardConfig, overlong_penalty, relaxed_match
+from .schema import prune_schema
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -115,6 +116,8 @@ class BirdSQLDatasetBuilder(RLDatasetBuilder):
     overlong_start: int = 1536
     overlong_penalty: float = 0.5
     sql_timeout: float = 15.0
+    # per-question table selection from scripts/link_schema.py (qid -> tables); None = full schema
+    link_file: str | None = None
 
     async def __call__(self) -> tuple[RLDataset, RLDataset | None]:
         data_dir = Path(self.data_dir)
@@ -128,9 +131,14 @@ class BirdSQLDatasetBuilder(RLDatasetBuilder):
                            exec_error_penalty=self.exec_error_penalty, overlong_start=self.overlong_start,
                            overlong_penalty=self.overlong_penalty)
         system = PROMPTS[self.prompt]
+        links = json.loads(Path(self.link_file).read_text(encoding="utf-8")) if self.link_file else {}
+
+        def schema_of(item: dict) -> str:
+            keep = links.get(str(item["qid"]))
+            return prune_schema(schemas[item["db_id"]], keep) if keep else schemas[item["db_id"]]
 
         def make_env(item: dict) -> BirdSQLEnv:
-            return BirdSQLEnv(renderer, item, schemas[item["db_id"]], system, gold[item["qid"]],
+            return BirdSQLEnv(renderer, item, schema_of(item), system, gold[item["qid"]],
                               str(db_root / item["db_id"] / f"{item['db_id']}.sqlite"), self.max_tokens, cfg,
                               self.sql_timeout)
 

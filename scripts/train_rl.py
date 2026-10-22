@@ -38,6 +38,7 @@ class CLIConfig:
     schema_style: str = "list_v2"
     prompt: str = "cot"
     sources: str = "all"
+    link_file: str | None = None  # e.g. data/link/train_links_llm.json (schema linking)
     holdout_n: int = 200
     n_epochs: int = 1
     seed: int = 0
@@ -85,7 +86,7 @@ async def cli_main(cfg: CLIConfig):
     builder = BirdSQLDatasetBuilder(
         batch_size=cfg.groups_per_batch, group_size=cfg.group_size, model_name_for_tokenizer=cfg.model_name,
         renderer_name=cfg.renderer_name, max_tokens=cfg.max_tokens, schema_style=cfg.schema_style, prompt=cfg.prompt,
-        seed=cfg.seed, n_epochs=cfg.n_epochs, holdout_n=cfg.holdout_n, sources=cfg.sources,
+        seed=cfg.seed, n_epochs=cfg.n_epochs, holdout_n=cfg.holdout_n, sources=cfg.sources, link_file=cfg.link_file,
         relaxed_columns=cfg.relaxed_columns, format_coef=cfg.format_coef, exec_error_penalty=cfg.exec_error_penalty,
         overlong_start=cfg.overlong_start, overlong_penalty=cfg.overlong_penalty, sql_timeout=cfg.sql_timeout,
     )
