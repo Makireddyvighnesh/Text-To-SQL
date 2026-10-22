@@ -166,3 +166,4 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - `scripts/prepare_rl_data.py`: holdout 200 (stratified, seed 7), gold executed once per label (cached), labels with failing/empty gold dropped, schemas fitted to 32k context (works_cycles falls back to v1).
 - `scripts/train_rl.py` (chz CLI): Dr. GRPO defaults (Qwen3-8B, thinking off, group 8 x 32 questions, cookbook LR, importance_sampling loss, no KL, temperature 1.0). Ablation flags: `remove_constant_reward_groups`, `loss_fn=ppo|cispo|gspo` + `num_substeps`, `sources=gold`, `renderer_name=qwen3` (thinking on).
 - Rule from here on: every step and experiment gets logged in this file and committed.
+- Rendered the exact RL training prompt for one example (train q2345, superstore, 4,131 prompt tokens) to `docs/training_prompt.md`: CoT system prompt + schema v2 user message, Qwen3-8B with thinking off, plus the reward definition.
