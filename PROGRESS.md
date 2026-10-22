@@ -1,6 +1,6 @@
 # BIRD text-to-SQL with small models on Tinker: results so far
 
-**Status (2026-10-22):** baselines, BIRD train-label cleaning, failure analysis, prompt/schema optimization and a first 50-step RL pilot (Dr. GRPO) are done. The plan for further RL runs is in `docs/rl_plan.md`.
+**Status (2026-10-22):** baselines, BIRD train-label cleaning, failure analysis, prompt/schema optimization, schema linking and one full epoch of RL (Dr. GRPO, 227 steps) are done. The plan for further RL runs is in `docs/rl_plan.md`.
 
 ## Headline results: BIRD dev (1,534 questions, execution accuracy)
 
@@ -19,6 +19,8 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B, thinking off | CoT, schema v2 | pass@8, T=0.7 | 70.53 (oracle, not a real score) |
 | **Qwen3-8B + RL pilot (50 steps Dr. GRPO, final)** | **CoT, schema v2** | **greedy** | **56.65** |
 | Qwen3-8B + RL pilot (step 30) | CoT, schema v2 | greedy | 57.17 |
+| **Qwen3-8B + RL, 1 epoch (227 steps, Dr. GRPO)** | **CoT, schema v2** | **greedy** | **59.84** |
+| Qwen3-8B + RL, 1 epoch | CoT, schema v2 + schema linking | greedy | 59.32 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
 
@@ -209,3 +211,6 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - At step 86: holdout 75.8% relaxed / 71.7% strict (step 80), estimated cost so far $42.8, $0.22/step since the resume, about 42 s/step.
 - Holdout climbing during the epoch: 75.3 (step 100), 75.8 (110), 75.8 (120), 76.8 (130), 78.3 (140), **81.3 (150)**, 75.8 (160) relaxed; 74.7 strict at step 130, 77.8 at step 150.
 - **Crash at step 163 (fixed):** the cookbook writes its HTML rollout trace with the platform default encoding. On Windows that's cp1252, so one non-Latin character in a model answer raised `UnicodeEncodeError` and stopped training. `train_rl.py` now re-launches itself under Python UTF-8 mode (`-X utf8`) when needed. Resumed from the step-160 checkpoint; log of that part in `runs/rl_pilot_part4.log`.
+- **Epoch complete (227 steps).** Holdout relaxed: 79.8 (170), 76.3 (180), 75.8 (190), 80.3 (200), 79.3 (210), 80.3 (220).
+- **Dev, final checkpoint (greedy, measured once): 59.84% with the full schema v2** (base model in the same pipeline: 55.80; +4.0; 146 gained / 84 lost) and **59.32% with linked schemas** (base 56.13; +3.2). By difficulty (full schema): simple 63.8 -> 67.4, moderate 46.1 -> 50.2, **challenging 35.9 -> 42.8**. **Non-executing SQL 168 -> 40 (-76%).** Mean output grew 458 -> 535 tokens.
+- Total estimated RL cost for the run: about **$73** (steps 1-50 about $35 at $0.69/step; steps 51-227 about $38 at about $0.22/step with linked schema + dynamic sampling).
