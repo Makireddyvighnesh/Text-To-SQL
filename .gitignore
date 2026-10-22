@@ -13,3 +13,4 @@ runs/*/*
 .env
 runs/*.log
 third_party/
+data/link/
