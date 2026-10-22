@@ -1,0 +1,29 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "prompt": "cot",
+  "schema_style": "list",
+  "k": 4,
+  "temperature": 1.0,
+  "pass@4": {
+    "all": 65.71,
+    "simple": 73.08,
+    "moderate": 57.33,
+    "challenging": 45.52
+  },
+  "mean_sample_ex": {
+    "all": 51.99,
+    "simple": 60.76,
+    "moderate": 41.33,
+    "challenging": 30.17
+  },
+  "n_correct_histogram": {
+    "0": 526,
+    "1": 144,
+    "2": 127,
+    "3": 156,
+    "4": 581
+  },
+  "mean_output_tokens": 440.1,
+  "truncated": 0
+}

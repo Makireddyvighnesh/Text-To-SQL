@@ -91,3 +91,4 @@
 - Both models right on 661, only 8B 151, only 4B 167; either right 979 (63.8%).
 - Cost of the run about $1.55 (5.75M prefill, 0.70M output). Estimated RL cost ~$0.57/step at 32x8 vs ~$1.25 for the 4B.
 - Caveat: model and schema format changed together; the 4B needs a list-schema run to separate the two effects.
+- **Qwen3-8B pass@4** (T=1.0, CoT, list schema; `scripts/eval_pass_k.py`): **pass@4 65.71%** (simple 73.08, moderate 57.33, challenging 45.52); mean per-sample EX at T=1 51.99%. Correct-of-4 histogram: 0: 526, 1: 144, 2: 127, 3: 156, 4: 581, so 427 questions (27.8%) have mixed outcomes (a GRPO signal at group size 4). 0 truncated, ~440 output tokens. About $3.
