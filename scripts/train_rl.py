@@ -1,8 +1,10 @@
 """GRPO-family RL on cleaned BIRD train with Tinker (tinker_cookbook.rl.train).
 
 Prepare data once:  .venv/Scripts/python -u scripts/prepare_rl_data.py
-Smoke test:         .venv/Scripts/python -u scripts/train_rl.py groups_per_batch=4 group_size=4 max_steps=2 eval_every=0 save_every=0
-Pilot (Dr. GRPO):   .venv/Scripts/python -u scripts/train_rl.py max_steps=50
+Smoke test:         .venv/Scripts/python -u scripts/train_rl.py groups_per_batch=4 group_size=4 max_steps=2 eval_every=0 save_every=0 run_name=smoke behavior_if_log_dir_exists=delete
+Pilot (Dr. GRPO):   .venv/Scripts/python -u scripts/train_rl.py max_steps=50 run_name=pilot-drgrpo
+Resume after a crash: run the exact same command again (resume is the default; checkpoints every 5 steps).
+Monitor:            .venv/Scripts/python scripts/monitor_rl.py runs/rl/pilot-drgrpo
 
 Defaults are the Dr. GRPO baseline from docs/rl_plan.md: Tinker's importance_sampling loss (token-sum, on-policy),
 advantages centered by the group mean with no std normalization, no KL. Ablations are flags:
@@ -13,7 +15,6 @@ advantages centered by the group mean with no std normalization, no KL. Ablation
 """
 import asyncio
 import sys
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -50,7 +51,8 @@ class CLIConfig:
     # optimisation (Dr. GRPO defaults)
     group_size: int = 8
     groups_per_batch: int = 32
-    learning_rate: float | None = None  # None -> tinker_cookbook.hyperparam_utils.get_lr(model)
+    # RL LR: cookbook RL recipes use 1e-5..4e-5 for LoRA. (hyperparam_utils.get_lr is the SFT LR, ~10x higher.)
+    learning_rate: float = 4e-5
     max_tokens: int = 2048
     temperature: float = 1.0
     loss_fn: str = "importance_sampling"
@@ -61,21 +63,24 @@ class CLIConfig:
     max_steps: int | None = None
     # logging / checkpoints
     eval_every: int = 10
-    save_every: int = 25
+    save_every: int = 10
+    rolling_save_every: int = 5  # extra resumable checkpoints so a crash loses at most this many steps
     log_path: str | None = None
     run_name: str | None = None
     wandb_project: str | None = None
-    behavior_if_log_dir_exists: str = "ask"
+    # Resumable by default: re-running the same command (same run_name) continues from the last checkpoint,
+    # including optimizer state and the position in the (seeded) data order. Use "delete" to start over.
+    behavior_if_log_dir_exists: str = "resume"
 
 
 async def cli_main(cfg: CLIConfig):
     from tinker_cookbook import cli_utils
-    from tinker_cookbook.hyperparam_utils import get_lr
     from tinker_cookbook.rl.train import Config, main
 
-    lr = cfg.learning_rate if cfg.learning_rate is not None else get_lr(cfg.model_name)
+    lr = cfg.learning_rate
+    # stable name (no timestamp) so re-running the same command resumes the same run
     name = cfg.run_name or (f"bird-{cfg.model_name.split('/')[-1]}-{cfg.loss_fn}-g{cfg.group_size}b{cfg.groups_per_batch}"
-                            f"-lr{lr:.0e}-{cfg.sources}-{datetime.now():%Y%m%d-%H%M}")
+                            f"-lr{lr:.0e}-{cfg.sources}-seed{cfg.seed}")
     log_path = cfg.log_path or str(ROOT / "runs" / "rl" / name)
     builder = BirdSQLDatasetBuilder(
         batch_size=cfg.groups_per_batch, group_size=cfg.group_size, model_name_for_tokenizer=cfg.model_name,
@@ -90,10 +95,14 @@ async def cli_main(cfg: CLIConfig):
         temperature=cfg.temperature, log_path=log_path, wandb_project=cfg.wandb_project, wandb_name=name,
         load_checkpoint_path=cfg.load_checkpoint_path, kl_penalty_coef=cfg.kl_penalty_coef,
         num_substeps=cfg.num_substeps, eval_every=cfg.eval_every, save_every=cfg.save_every,
+        rolling_save_every=cfg.rolling_save_every,
         loss_fn=cfg.loss_fn, loss_fn_config=cfg.loss_fn_config,
         remove_constant_reward_groups=cfg.remove_constant_reward_groups, max_steps=cfg.max_steps,
     )
-    print(f"run {name}: lr={lr:.2e}, log_path={log_path}", flush=True)
+    last = Path(log_path) / "checkpoints.jsonl"
+    print(f"run {name}: lr={lr:.2e}, log_path={log_path}, "
+          f"{'resuming from last checkpoint' if last.exists() and cfg.behavior_if_log_dir_exists == 'resume' else 'fresh start'}",
+          flush=True)
     cli_utils.check_log_dir(log_path, behavior_if_exists=cfg.behavior_if_log_dir_exists)
     await main(config)
 
