@@ -200,3 +200,7 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Accuracy, fresh 1,000 train (seed 1): full schema v2 71.2% -> **linked 73.3% (+2.1; 49 gained / 28 lost)**, schema 9.6k -> 6.9k chars. Oracle ceiling was +2.9.
 - **Dev (measured once): table recall 98.57%. Full v2 55.80% -> linked 56.13% (+0.3; 67 gained / 62 lost), i.e. neutral on accuracy**, schema -21% (13.2k -> 10.5k chars). Dev DBs are fewer and smaller (397 of 1,534 questions are on DBs with fewer than 5 tables, kept whole), so there's less to prune than in train. Challenging 35.9 -> 37.9, simple/moderate flat.
 - Takeaway: schema linking is mainly a **cost** win (about -38% schema tokens on train), which matters for RL training cost, with a small accuracy gain on train and none on dev. Linked files: `data/link/{train,dev}_links_llm.json`.
+
+### RL run continued to a full epoch (2026-10-22)
+- The RL env now takes an optional `link_file` (per-question pruned schema from the linker). Mean prompt at batch 50: 4,185 -> 2,632 tokens (-37%).
+- Resumed `pilot-drgrpo` from its step-50 checkpoint (`.../weights/final`, optimizer state restored, data order unchanged) with `max_steps=227` (one epoch), `link_file=data/link/train_links_llm.json`, `remove_constant_reward_groups=True` (dynamic sampling: all-right / all-wrong groups are dropped before the training pass). So steps 1-50 used the full schema and no filtering, and steps 51-227 use the linked schema plus filtering. Expected cost about $0.20-0.25/step, about $40 for the remaining 177 steps.
