@@ -159,3 +159,10 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - `scripts/eval_self_consistency.py --k 8 --temperature 0.7`: 8 samples per question (12,272 SQLs, 8,094 distinct), executed; the majority result set wins, failed SQL never wins, ties go to the earliest sample. Sampling took 57 s, execution 206 s. About $5.
 - **Majority vote: k=1 54.50, k=2 56.91, k=4 59.65, k=8 61.54** (pass@8 70.53). By difficulty at k=8: simple 68.22, moderate 54.74, challenging 40.69 (vs greedy 63.1 / 44.6 / 34.5).
 - Gains are still rising at k=8, so larger k may help a bit more; challenging plateaus at k=4.
+
+### RL training scripts (2026-10-22, written, not yet run)
+- `text2sql_env/rl_env.py`: `BirdSQLEnv` (tinker_cookbook `ProblemEnv`; single turn; CoT + schema v2 prompt; SQL executed in a thread with a 15 s timeout), `BirdSQLDataset`, `BirdSQLDatasetBuilder` (train + 200-question holdout as the test set; `sources=gold` for the label-cleaning ablation). Logged metrics: format, strict/relaxed correctness, exec errors, output tokens, overlong penalty, correctness per label source.
+- `text2sql_env/rewards.py`: reward = correct (relaxed: column order/superset/subset accepted; strict BIRD EX also logged) + 0.1 x (format - 1) - optional exec-error penalty - DAPO-style soft overlong penalty (0 up to 1,536 tokens, rising to 0.5 at max_tokens 2,048). Unit-tested.
+- `scripts/prepare_rl_data.py`: holdout 200 (stratified, seed 7), gold executed once per label (cached), labels with failing/empty gold dropped, schemas fitted to 32k context (works_cycles falls back to v1).
+- `scripts/train_rl.py` (chz CLI): Dr. GRPO defaults (Qwen3-8B, thinking off, group 8 x 32 questions, cookbook LR, importance_sampling loss, no KL, temperature 1.0). Ablation flags: `remove_constant_reward_groups`, `loss_fn=ppo|cispo|gspo` + `num_substeps`, `sources=gold`, `renderer_name=qwen3` (thinking on).
+- Rule from here on: every step and experiment gets logged in this file and committed.
