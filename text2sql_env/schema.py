@@ -277,3 +277,31 @@ def load_schemas(db_root: Path, cache_path: Path, style: str = "ddl") -> dict[st
 def fit_schemas(primary: dict[str, str], fallback: dict[str, str], count_tokens, max_tokens: int = 26_000) -> dict[str, str]:
     """Use `primary` (e.g. profiled list_v2) unless a DB's schema is too long for a 32k context; then `fallback`."""
     return {db: (s if count_tokens(s) <= max_tokens or db not in fallback else fallback[db]) for db, s in primary.items()}
+
+
+def split_tables(schema_text: str) -> dict[str, str]:
+    """list/list_v2 schema text -> {table name (unquoted): block}."""
+    out = {}
+    for block in schema_text.split("\n\n"):
+        first = block.split("\n", 1)[0]
+        if first.startswith("### Table Name: "):
+            out[first[len("### Table Name: "):].strip("`")] = block
+    return out
+
+
+def tables_in_sql(sql: str, tables) -> list[str]:
+    """Tables of the schema that an SQL query references (identifier match, quoted or bare, case-insensitive)."""
+    low = sql.lower()
+    hits = []
+    for t in tables:
+        tl = t.lower()
+        if re.search(r"(?<![\w`\"])" + re.escape(tl) + r"(?![\w`\"])", low) or f"`{tl}`" in low or f'"{tl}"' in low:
+            hits.append(t)
+    return hits
+
+
+def prune_schema(schema_text: str, keep_tables) -> str:
+    """Keep only the given tables' blocks (order preserved). Falls back to the full schema if nothing matches."""
+    blocks = split_tables(schema_text)
+    keep = [b for t, b in blocks.items() if t in set(keep_tables)]
+    return "\n\n".join(keep) if keep else schema_text

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from text2sql_env.execution import execute, results_match  # noqa: E402
 from text2sql_env.prompts import PROMPTS, extract_sql, user_prompt_md  # noqa: E402
-from text2sql_env.schema import fit_schemas, load_schemas  # noqa: E402
+from text2sql_env.schema import fit_schemas, load_schemas, prune_schema, split_tables, tables_in_sql  # noqa: E402
 from text2sql_env.secrets import load_dotenv  # noqa: E402
 
 SPLITS = {
@@ -76,7 +76,8 @@ def main():
     qs = load_questions(args.split, args.n, args.seed)
     print(f"{len(qs)} {args.split} questions; variants: {args.variants}", flush=True)
 
-    styles = {v.split(":")[1] for v in args.variants}
+    # "<style>_oracle" = that schema pruned to the tables the gold SQL uses (upper bound for schema linking)
+    styles = {v.split(":")[1].removesuffix("_oracle") for v in args.variants}
     schemas = {}
     for st in styles:
         cache = ROOT / "data" / "cache" / (f"{prefix}_schemas_list.json" if st == "list" else f"{prefix}_schemas_{st}.json")
@@ -92,10 +93,16 @@ def main():
 
     sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=0.0, model_path=args.model_path)
 
+    def schema_for(st, d):
+        if st.endswith("_oracle"):
+            full = schemas[st.removesuffix("_oracle")][d["db_id"]]
+            return prune_schema(full, tables_in_sql(d["SQL"], split_tables(full)))
+        return schemas[st][d["db_id"]]
+
     def sample_variant(v):
         prompt, st = v.split(":")
         convs = [[{"role": "system", "content": PROMPTS[prompt]},
-                  {"role": "user", "content": user_prompt_md(schemas[st][d["db_id"]], d["question"], d["evidence"])}]
+                  {"role": "user", "content": user_prompt_md(schema_for(st, d), d["question"], d["evidence"])}]
                  for d in qs]
         t = time.time()
         gens = sampler.chat_many(convs)  # every request submitted at once
@@ -150,7 +157,10 @@ def main():
             err_n += err is not None
             toks.append(g["output_tokens"])
             per_q[d["qid"]][v] = {"correct": hit, "sql": sql, "error": err}
+        st = v.split(":")[1]
+        sch_chars = sum(len(schema_for(st, d)) for d in qs) / len(qs)
         table[v] = {"ex": round(100 * ok / len(qs), 2), "correct": ok, "pred_errors": err_n,
+                    "mean_schema_chars": round(sch_chars),
                     "mean_output_tokens": round(sum(toks) / len(toks), 1),
                     "truncated": sum(g["truncated"] for g in gens[v])}
     (run_dir / "summary.json").write_text(json.dumps({"split": args.split, "n": len(qs), "seed": args.seed,
