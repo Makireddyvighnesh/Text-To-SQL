@@ -23,6 +23,8 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 + schema linking | greedy | 59.32 |
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 | self-consistency, 8 samples (T=0.7) | 61.21 |
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 | pass@8, T=0.7 | 69.75 (oracle) |
+| Qwen3-8B (base) | CoT + execution-feedback fixer, schema v2 | greedy + 1 repair round | 58.41 |
+| **Qwen3-8B + RL, 1 epoch** | **CoT + execution-feedback fixer, schema v2** | **greedy + 1 repair round** | **60.69** |
 | DeepSeek V4.1 Flash (thinking on, reference) | CoT, schema v2 | 1 rollout, greedy | 66.49 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
@@ -236,3 +238,4 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Takeaways: for this 8B model the paper prompts that shorten or restructure the reasoning all hurt; our longer 7-step CoT is best. Cross-DB few-shot hurts (Bala: drop few-shot). **Execution feedback is the only clear win (+2.5).** Next: Bala's requested prompt (relevant tables -> join keys and fan-out duplicates -> re-check/modify) built on top of `cot`, combined with the fixer.
 - **Bala's structured prompt `cot_v3`** (relevant tables -> join keys + one-to-many duplicates (DISTINCT/EXISTS) -> plan -> draft -> re-check & modify -> final), same fresh 1,000 train: cot 70.7; **cot+fix 74.8 (+45/-4)**; cot_v3 66.6 (+62/-103); cot_v3+fix 71.0. Making the table/join/duplicate steps explicit hurts this 8B model (shorter, less careful outputs: 389 vs 446 tokens; more failing SQL 99 vs 85). The execution-feedback fixer is again the clear win.
 - Running cot vs cot+fix once on dev for both the base model and the RL epoch-1 model.
+- **Dev (measured once), execution-feedback fixer:** base Qwen3-8B cot 55.48 -> **cot+fix 58.41 (+2.9; +66/-21)**, repairing 227 answers, non-executing SQL 171 -> 63. RL epoch-1 model cot 59.58 -> **cot+fix 60.69 (+1.1; +35/-18)**, 107 repaired, non-executing 41 -> 15. RL already removed most errors, so the fixer helps it less, but they still stack: **60.69% is the best single-answer result so far** (one generation + one repair call only for failing/empty SQL).
