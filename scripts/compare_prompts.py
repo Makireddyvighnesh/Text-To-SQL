@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from text2sql_env.execution import execute, results_match  # noqa: E402
-from text2sql_env.prompts import PROMPTS, extract_sql, user_prompt_md  # noqa: E402
+from text2sql_env.prompts import FIX_PROMPT, PROMPTS, extract_sql, user_prompt_md  # noqa: E402
+from text2sql_env.fewshot import FewShotIndex, format_examples, load_pool  # noqa: E402
 from text2sql_env.schema import fit_schemas, load_schemas, prune_schema, split_tables, tables_in_sql  # noqa: E402
 from text2sql_env.secrets import load_dotenv  # noqa: E402
 
@@ -106,16 +107,42 @@ def main():
             return prune_schema(full, tables_in_sql(d["SQL"], split_tables(full)))
         return schemas[st][d["db_id"]]
 
+    # prompt modifiers: "<name>_fs" = + 3 retrieved examples from other databases (DAIL-SQL);
+    #                   "<name>+fix" = one execution-feedback repair round for failing/empty SQL (CHASE-SQL/DIN-SQL)
+    fs_index = FewShotIndex(load_pool(ROOT)) if any("_fs" in v.split(":")[0] for v in args.variants) else None
+
+    def user_msg(prompt, st, d):
+        msg = user_prompt_md(schema_for(st, d), d["question"], d["evidence"])
+        if "_fs" in prompt:
+            ex = fs_index.top_k(d["question"], d["evidence"], 3, exclude_db=d["db_id"], exclude_qid=d.get("qid"))
+            msg = "## Examples from other databases\n\n" + format_examples(ex) + "\n\n" + msg
+        return msg
+
     def sample_variant(v):
         prompt, st = v.split(":")
-        convs = [[{"role": "system", "content": PROMPTS[prompt]},
-                  {"role": "user", "content": user_prompt_md(schema_for(st, d), d["question"], d["evidence"])}]
+        base = prompt.replace("+fix", "").replace("_fs", "")
+        convs = [[{"role": "system", "content": PROMPTS[base]}, {"role": "user", "content": user_msg(prompt, st, d)}]
                  for d in qs]
         t = time.time()
         gens = sampler.chat_many(convs)  # every request submitted at once
+        if "+fix" in prompt:
+            todo = []
+            for i, (d, g) in enumerate(zip(qs, gens)):
+                sql = extract_sql(g["text"])
+                rows, err = execute(path_of[d["db_id"]], sql, timeout_s=15) if sql else (None, "no SQL block was found")
+                if err or not rows:
+                    problem = f"failed with: {err}" if err else "returned no rows."
+                    todo.append((i, convs[i] + [{"role": "assistant", "content": g["text"]},
+                                                {"role": "user", "content": FIX_PROMPT.format(problem=problem)}]))
+            fixed = sampler.chat_many([c for _, c in todo]) if todo else []
+            for (i, _), g in zip(todo, fixed):
+                if extract_sql(g["text"]):
+                    gens[i] = {**g, "output_tokens": gens[i]["output_tokens"] + g["output_tokens"]}
+            print(f"  {v}: repaired {len(todo)} failing/empty answers", flush=True)
         print(f"  sampled {v} in {time.time() - t:.0f}s", flush=True)
         return v, gens
 
+    path_of = {d["db_id"]: str(db_root / d["db_id"] / f"{d['db_id']}.sqlite") for d in qs}
     t0 = time.time()
     with ThreadPoolExecutor(len(args.variants)) as ex:
         gens = dict(ex.map(sample_variant, args.variants))

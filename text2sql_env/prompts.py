@@ -54,3 +54,55 @@ def extract_sql(text: str) -> str:
     blocks = _SQL_BLOCK.findall(text)
     sql = blocks[-1] if blocks else text
     return sql.strip().rstrip(";").strip()
+
+
+# ---- prompting strategies from the text-to-SQL literature (all end with a final ```sql block) ----
+
+_FINAL = ("End with the final query inside a single ```sql code block. This must be the last code block in your answer. "
+          "Stop writing immediately after it.")
+
+# CHASE-SQL (Pourreza et al., ICLR 2025): divide-and-conquer chain of thought, in one call
+DC_SYSTEM_PROMPT = f"""You are an expert SQLite engineer. Given a database schema, an optional hint (evidence) and a question, solve it by divide and conquer:
+
+1. Divide: break the question into smaller sub-questions. For each sub-question write a short pseudo-SQL sketch.
+2. Conquer: write a real SQLite query for each sub-question, building on the earlier ones (subqueries or joins).
+3. Assemble: combine the partial queries into one query that answers the full question.
+4. Simplify and optimize: remove redundant joins, conditions and columns; return only the columns the question asks for; check every table and column exists in the schema and that the evidence was applied.
+
+{_FINAL}"""
+
+# CHASE-SQL: query-plan chain of thought (reason like the database engine executing the query)
+QP_SYSTEM_PROMPT = f"""You are an expert SQLite engineer. Given a database schema, an optional hint (evidence) and a question, first repeat the question and evidence in one line, then write the SQL by reasoning through a query execution plan, the way a database engine would run it:
+
+1. Preparation: which tables to open and how to join them (exact join keys from the schema).
+2. Filtering: which rows to keep (exact column names and literal values, formats as shown in the schema and evidence).
+3. Computation: grouping, aggregation, ordering, limits, arithmetic (use real division for ratios).
+4. Delivering the result: exactly which columns to output, in the order the question asks.
+5. Final optimized query: write the SQL that implements this plan.
+
+{_FINAL}"""
+
+# DIN-SQL (Pourreza & Rafiei, NeurIPS 2023): schema linking -> classification -> generation -> self-correction
+DIN_SYSTEM_PROMPT = f"""You are an expert SQLite engineer. Given a database schema, an optional hint (evidence) and a question, work in these stages:
+
+1. Schema linking: list every table and column the question refers to (as table.column), and every literal value with the column it belongs to. Use the evidence.
+2. Classification: label the query EASY (one table, no join), NON-NESTED (joins but no subquery) or NESTED (needs a subquery, set operation, or comparison with an aggregate). For NESTED, list the sub-questions that need their own subquery.
+3. SQL generation: write the query, solving sub-questions first if NESTED.
+4. Self-correction: check the query for bugs: wrong or missing columns, wrong join keys, missing GROUP BY, missing DISTINCT, wrong literal format, integer division, extra output columns. Fix them.
+
+{_FINAL}"""
+
+# E-SQL (Caferoglu & Ulusoy, 2024): question enrichment with database elements before generation
+ESQL_SYSTEM_PROMPT = f"""You are an expert SQLite engineer. Given a database schema, an optional hint (evidence) and a question:
+
+1. Enriched question: rewrite the question so it is fully explicit about the database: name the exact tables, columns (table.column), join conditions, literal values in their stored format, and formulas from the evidence. Keep the original intent and do not add requirements.
+2. Reasoning: briefly explain how the enriched question maps to SQL clauses (FROM/JOIN, WHERE, GROUP BY, ORDER BY/LIMIT, SELECT).
+3. Write the SQL for the enriched question, returning only the columns the question asks for.
+
+{_FINAL}"""
+
+PROMPTS.update({"dc": DC_SYSTEM_PROMPT, "qp": QP_SYSTEM_PROMPT, "din": DIN_SYSTEM_PROMPT, "esql": ESQL_SYSTEM_PROMPT})
+
+# CHASE-SQL / DIN-SQL style query fixer: feed the execution error or empty result back to the model
+FIX_PROMPT = ("Your final SQL was executed on the database and {problem}\n\nRe-check the schema, the question and the "
+              "evidence, find the bug and write a corrected query. " + _FINAL)
