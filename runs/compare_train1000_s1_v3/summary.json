@@ -1,0 +1,40 @@
+{
+  "split": "train",
+  "n": 1000,
+  "seed": 1,
+  "model": "Qwen/Qwen3-8B",
+  "variants": {
+    "cot:list_v2": {
+      "ex": 70.7,
+      "correct": 707,
+      "pred_errors": 85,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 445.7,
+      "truncated": 0
+    },
+    "cot+fix:list_v2": {
+      "ex": 74.8,
+      "correct": 748,
+      "pred_errors": 45,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 484.7,
+      "truncated": 0
+    },
+    "cot_v3:list_v2": {
+      "ex": 66.6,
+      "correct": 666,
+      "pred_errors": 99,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 388.7,
+      "truncated": 1
+    },
+    "cot_v3+fix:list_v2": {
+      "ex": 71.0,
+      "correct": 710,
+      "pred_errors": 43,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 432.5,
+      "truncated": 0
+    }
+  }
+}

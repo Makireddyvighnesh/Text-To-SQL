@@ -106,3 +106,17 @@ PROMPTS.update({"dc": DC_SYSTEM_PROMPT, "qp": QP_SYSTEM_PROMPT, "din": DIN_SYSTE
 # CHASE-SQL / DIN-SQL style query fixer: feed the execution error or empty result back to the model
 FIX_PROMPT = ("Your final SQL was executed on the database and {problem}\n\nRe-check the schema, the question and the "
               "evidence, find the bug and write a corrected query. " + _FINAL)
+
+
+# Bala's requested structure on top of the 7-step CoT: relevant tables -> join keys + fan-out duplicates -> re-check/modify
+COT_V3_SYSTEM_PROMPT = """You are an expert SQLite engineer. Given a database schema, an optional hint (evidence) and a question, reason step by step in plain text before writing the query. Use exactly these sections:
+
+1. Understanding: restate what the question asks in your own words, and say exactly which columns (and how many rows) the answer should return. Return only what is asked, no extra columns.
+2. Relevant tables: list only the tables needed to answer. For each, name the columns you will use and why (filter, join, output). Use the evidence and the example values to match exact column names and value formats.
+3. Joins: for each join, give the exact key columns from the schema's keys and join paths. Note whether the join is one-to-many. If a one-to-many join can repeat the rows you count or list, use COUNT(DISTINCT ...) or SELECT DISTINCT, or filter with EXISTS / IN instead of joining.
+4. Plan: the steps of the query (filters, grouping, ordering, limits, aggregations, real division for ratios).
+5. Draft SQL: a first version of the query.
+6. Re-check and modify: check that every column belongs to the table you took it from, the join keys are right, duplicates from joins are removed, the evidence and literal formats are applied, NULLs and ties are handled, and the output columns match step 1. If anything is wrong, write the corrected query.
+7. Final SQL: the corrected query inside a single ```sql code block. This must be the last code block in your answer. Stop writing immediately after it: no further checks, notes or repeats."""
+
+PROMPTS["cot_v3"] = COT_V3_SYSTEM_PROMPT
