@@ -1,6 +1,6 @@
 # BIRD text-to-SQL with small models on Tinker: results so far
 
-**Status (2026-10-22):** baselines, BIRD train-label cleaning, failure analysis and prompt/schema optimization are done. RL training hasn't started yet (the plan is in `docs/rl_plan.md`).
+**Status (2026-10-22):** baselines, BIRD train-label cleaning, failure analysis, prompt/schema optimization and a first 50-step RL pilot (Dr. GRPO) are done. The plan for further RL runs is in `docs/rl_plan.md`.
 
 ## Headline results: BIRD dev (1,534 questions, execution accuracy)
 
@@ -17,6 +17,8 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B, thinking off | CoT, schema v2 | self-consistency, 4 samples (T=0.7) | 59.65 |
 | **Qwen3-8B, thinking off** | **CoT, schema v2** | **self-consistency, 8 samples (T=0.7)** | **61.54** |
 | Qwen3-8B, thinking off | CoT, schema v2 | pass@8, T=0.7 | 70.53 (oracle, not a real score) |
+| **Qwen3-8B + RL pilot (50 steps Dr. GRPO, final)** | **CoT, schema v2** | **greedy** | **56.65** |
+| Qwen3-8B + RL pilot (step 30) | CoT, schema v2 | greedy | 57.17 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
 
@@ -182,3 +184,4 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Pilot holdout at step 30: **76.3% relaxed / 73.2% strict** (step 0: 68.7 / 65.7). Train accuracy +4.5 pts (first 9 vs last 9 steps), exec errors -4.3 pts, entropy 0.202 -> 0.161, KL ~5.7e-4. `monitor_rl.py` now dedupes steps that were re-logged after a resume.
 - **Pilot finished 50/50 steps.** Holdout (198, T=1): 68.7 (step 0), 71.2 (10), 70.7 (20), 76.3 (30), 70.7 (40); it's noisy at this size and temperature, so the greedy dev eval decides. Train accuracy +2.3 pts (first 12 vs last 12 steps), exec errors -1.1, entropy 0.201 -> 0.167, KL ~5.5e-4. Checkpoints: sampler weights at steps 10/20/30/40/50 (`runs/rl/pilot-drgrpo/checkpoints.jsonl`).
 - **Actual cost per step** (from logged tokens): 256 episodes/step, 1.24M prompt + 0.114M completion tokens. Prefill $0.03 + sampling $0.07 + training $0.60 = **$0.69/step, about $35 for the pilot**; 65 s/step on average. Training on the long schema prompt is 85% of the cost.
+- **RL pilot on dev (greedy, measured once per checkpoint): 54.82 -> 56.65 at step 50 (+1.83), 57.17 at step 30 (+2.35).** Step 50 vs base, paired: 100 gained / 72 lost (sign test p ~0.04). Non-executing SQL 180 -> 125 (-31%). By difficulty at step 50: simple 63.1 -> 64.5, moderate 44.6 -> 46.8, challenging 34.5 -> 37.9. The final checkpoint is the reported number; step 30 is shown for reference only (picking it by dev would be tuning on dev).

@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "n": 1534,
+  "seed": 1,
+  "model": "Qwen/Qwen3-8B",
+  "variants": {
+    "cot:list_v2": {
+      "ex": 56.65,
+      "correct": 869,
+      "pred_errors": 125,
+      "mean_output_tokens": 455.1,
+      "truncated": 1
+    }
+  }
+}
