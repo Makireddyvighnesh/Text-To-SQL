@@ -33,7 +33,8 @@ canvas{width:100%!important;height:240px!important}
 <header><h1>RL Training Dashboard</h1><span class="muted" id="run"></span><span class="muted" id="updated"></span></header>
 <div class="kpis" id="kpis"></div>
 <div class="grid">
- <div class="card"><h2>Holdout accuracy (198 questions, every 10 steps)</h2><canvas id="c_hold"></canvas></div>
+ <div class="card"><h2>BIRD dev EX, greedy (1,534 questions; checkpoints)</h2><canvas id="c_dev"></canvas></div>
+ <div class="card"><h2>Holdout accuracy (198 train questions, T=1, every 10 steps)</h2><canvas id="c_hold"></canvas></div>
  <div class="card"><h2>Train reward and accuracy (from step 50: kept/mixed groups only)</h2><canvas id="c_acc"></canvas></div>
  <div class="card"><h2>Cumulative cost (USD, estimated from tokens x list price)</h2><canvas id="c_cost"></canvas></div>
  <div class="card"><h2>Cost per step (USD)</h2><canvas id="c_cps"></canvas></div>
@@ -61,11 +62,13 @@ async function refresh(){
   document.getElementById('updated').textContent='updated '+new Date().toLocaleTimeString();
   const s=m.steps.map(x=>x.step),g=k=>m.steps.map(x=>x[k]);
   const last=m.steps[m.steps.length-1]||{},h=m.holdout[m.holdout.length-1]||{};
-  const k=[['Step',`${last.step??'-'} / ${m.max_steps??'?'}`],['Holdout (relaxed)',h.relaxed!=null?(100*h.relaxed).toFixed(1)+'%':'-'],
+  const dv=m.dev[m.dev.length-1]||{};
+  const k=[['Step',`${last.step??'-'} / ${m.max_steps??'?'}`],['Dev EX (latest ckpt)',dv.ex!=null?dv.ex.toFixed(1)+'% @ step '+dv.step:'-'],['Holdout (relaxed)',h.relaxed!=null?(100*h.relaxed).toFixed(1)+'%':'-'],
     ['Holdout (strict)',h.strict!=null?(100*h.strict).toFixed(1)+'%':'-'],['Cost so far','$'+m.total_cost.toFixed(2)],
     ['Cost / step (last 10)','$'+m.recent_cost_per_step.toFixed(3)],['Sec / step (last 10)',m.recent_sec.toFixed(0)+' s'],
     ['ETA',m.eta_min!=null?m.eta_min.toFixed(0)+' min':'-'],['Trained episodes / step',(last.episodes??'-')]];
   document.getElementById('kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><span class="muted">${a}</span><b>${b}</b></div>`).join('');
+  line('c_dev',m.dev.map(x=>x.step),[['dev EX %',m.dev.map(x=>x.ex),'--c']]);
   line('c_hold',m.holdout.map(x=>x.step),[['relaxed',m.holdout.map(x=>x.relaxed),'--a'],['strict',m.holdout.map(x=>x.strict),'--b']]);
   line('c_acc',s,[['reward',g('reward'),'--c'],['acc relaxed',g('acc_rel'),'--a'],['acc strict',g('acc_str'),'--b']]);
   line('c_cost',s,[['cumulative $',g('cum_cost'),'--d']]);
@@ -129,7 +132,15 @@ def load(run_dir: Path):
     rs = sum(x["sec"] or 0 for x in recent) / len(recent) if recent else 0.0
     max_steps = cfg.get("max_steps")
     eta = (max_steps - 1 - steps[-1]["step"]) * rs / 60 if steps and max_steps else None
-    return {"run": run_dir.name, "model": model, "max_steps": max_steps, "steps": steps,
+    dev = []
+    dev_path = run_dir / "dev_evals.jsonl"
+    for line in dev_path.read_text(encoding="utf-8").splitlines() if dev_path.exists() else []:
+        try:
+            dev.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    dev.sort(key=lambda r: r["step"])
+    return {"dev": dev, "run": run_dir.name, "model": model, "max_steps": max_steps, "steps": steps,
             "holdout": [holdout[k] for k in sorted(k for k in holdout if k is not None)],
             "total_cost": cum, "recent_cost_per_step": rc, "recent_sec": rs, "eta_min": eta}
 
