@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from text2sql_env.execution import execute, results_match  # noqa: E402
-from text2sql_env.prompts import PROMPTS, extract_sql, user_prompt  # noqa: E402
+from text2sql_env.prompts import PROMPTS, extract_sql, user_prompt, user_prompt_md  # noqa: E402
 from text2sql_env.schema import load_schemas  # noqa: E402
 from text2sql_env.secrets import load_dotenv  # noqa: E402
 
@@ -49,7 +49,7 @@ async def generate(args, items, schemas, out_path: Path):
     async def one(d, f):
         msgs = [
             renderers.Message(role="system", content=args.system_prompt),
-            renderers.Message(role="user", content=user_prompt(schemas[d["db_id"]], d["question"], d["evidence"])),
+            renderers.Message(role="user", content=args.user_fn(schemas[d["db_id"]], d["question"], d["evidence"])),
         ]
         prompt = renderer.build_generation_prompt(msgs)
         async with sem:
@@ -112,6 +112,7 @@ def main():
     p.add_argument("--renderer", default="qwen3_5_disable_thinking")
     p.add_argument("--prompt", choices=["direct", "cot"], default="direct")
     p.add_argument("--system-prompt-file", default=None, help="overrides --prompt, e.g. a GEPA-optimized prompt")
+    p.add_argument("--schema-style", choices=["ddl", "list"], default="ddl")
     p.add_argument("--max-tokens", type=int, default=1024)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--concurrency", type=int, default=64)
@@ -128,8 +129,13 @@ def main():
     items = json.loads((DEV / "dev.json").read_text(encoding="utf-8"))
     if args.limit:
         items = items[: args.limit]
-    schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas.json")
-    run = args.run_name or f"dev_{args.model.split('/')[-1]}_{args.renderer}" + ("" if args.prompt == "direct" else f"_{args.prompt}")
+    if args.schema_style == "list":
+        schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas_list.json", style="list")
+        args.user_fn = user_prompt_md
+    else:
+        schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas.json")
+        args.user_fn = user_prompt
+    run = args.run_name or f"dev_{args.model.split('/')[-1]}_{args.renderer}" + ("" if args.prompt == "direct" else f"_{args.prompt}") + ("" if args.schema_style == "ddl" else f"_{args.schema_style}")
     run_dir = ROOT / "runs" / run
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -144,7 +150,7 @@ def main():
             by[k][0] += r["correct"]
             by[k][1] += 1
     summary = {
-        "model": args.model, "renderer": args.renderer, "prompt": args.prompt, "max_tokens": args.max_tokens, "temperature": args.temperature, "n": len(results),
+        "model": args.model, "renderer": args.renderer, "prompt": args.prompt, "schema_style": args.schema_style, "max_tokens": args.max_tokens, "temperature": args.temperature, "n": len(results),
         "ex": {k: round(100 * c / n, 2) for k, (c, n) in by.items()},
         "counts": {k: f"{c}/{n}" for k, (c, n) in by.items()},
         "pred_errors": sum(r["pred_error"] is not None for r in results),

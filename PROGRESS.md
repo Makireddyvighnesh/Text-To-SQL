@@ -83,3 +83,11 @@
 
 ### RL plan (2026-10-22, planning only)
 - `docs/rl_plan.md`: plain Tinker env first, then OpenEnv server (shareable + cloud SQL execution), Harbor only for later agent eval. Tinker default (mean-centered advantages, token-sum IS loss) is already Dr. GRPO. Ablations: std-norm, dynamic sampling, DAPO clip-higher, CISPO, gold-only vs clean, thinking on/off. About $1/step at 32x8; schema prompt length is the main cost lever. OPAL not applicable to Tinker (needs a local PyTorch optimizer).
+
+### Qwen3-8B on BIRD dev (thinking off, CoT, list-style schema with markdown headers)
+- Run: `scripts/eval_dev.py --model Qwen/Qwen3-8B --renderer qwen3_disable_thinking --prompt cot --schema-style list --max-tokens 4096`.
+- **EX 52.93%** (812/1534): simple 60.97, moderate 42.03, challenging 36.55. Qwen3.5-4B with the DDL schema: 53.98.
+- Much more concise: median 450 output tokens (4B: 681); only 2 truncated (4B: 97). Non-executing SQL 182 (4B: 121).
+- Both models right on 661, only 8B 151, only 4B 167; either right 979 (63.8%).
+- Cost of the run about $1.55 (5.75M prefill, 0.70M output). Estimated RL cost ~$0.57/step at 32x8 vs ~$1.25 for the 4B.
+- Caveat: model and schema format changed together; the 4B needs a list-schema run to separate the two effects.
