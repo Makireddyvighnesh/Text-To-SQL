@@ -1,11 +1,62 @@
-# Progress log
+# BIRD text-to-SQL with small models on Tinker: results so far
 
-## 2026-10-21
+**Status (2026-10-22):** baselines, BIRD train-label cleaning, failure analysis and prompt/schema optimization are done. RL training hasn't started yet (the plan is in `docs/rl_plan.md`).
+
+## Headline results: BIRD dev (1,534 questions, execution accuracy)
+
+Dev was never used for tuning: prompt choices were made on train samples and each row below was run once on dev.
+
+| Model (Tinker) | Prompt / schema | Decoding | Dev EX |
+|---|---|---|---|
+| Qwen3.5-4B, thinking off | direct SQL, DDL schema | greedy | 46.48 |
+| Qwen3.5-4B, thinking off | 7-step CoT, DDL schema | greedy | 53.98 |
+| Qwen3.5-4B, thinking off | GEPA-optimized CoT (tuned on train) | greedy | 53.98 |
+| Qwen3-8B, thinking off | CoT, list schema | greedy | 52.93 / 53.13 (two scoring runs) |
+| Qwen3-8B, thinking off | CoT, list schema | pass@4, T=1.0 | 65.71 (oracle, not a real score) |
+| **Qwen3-8B, thinking off** | **CoT, schema v2 (quoted + profiled)** | **greedy** | **54.82** |
+| Qwen3-8B, thinking off | CoT, schema v2 | self-consistency | see the self-consistency section |
+
+For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
+
+## What we built
+- **BIRD environment pieces** (`text2sql_env/`): read-only, time-limited SQLite execution; BIRD EX scoring with cached gold results; three schema renderers (DDL, list, list_v2 with value profiling); prompt templates; a Tinker sampler with batching, timeouts, retries and multi-sample requests.
+- **A cleaned BIRD train set** (`labels/train_clean.json`, 7,488 questions; `labels/train_review.json`, 1,547 set aside):
+  - Excluded retail_world (88% of its gold SQL references tables/columns the DB doesn't have) and 20 other broken gold queries.
+  - DeepSeek V4.1 Flash solved every question 4 times. Disagreements with gold were judged blind (with execution results) by DeepSeek, then re-judged by GLM-5.3-Flash; a change was kept only if both models agreed and execution checks passed.
+  - 1,713 SQL labels and 394 evidence hints corrected; empty/NULL/erroring gold, ambiguous questions, low-confidence verdicts and `LIMIT`-without-`ORDER BY` labels moved to review.
+  - 100 hand-reviewed labels: 88 correct, 7 ambiguous, 5 wrong (4 fixed). Corrected labels are about as reliable as untouched BIRD gold (~95%).
+- **Failure analysis** of Qwen3-8B on 1,000 clean train questions by 4 parallel Opus 5.5 subagents (`docs/failure_analysis/`). Main error types: identifier quoting / SQL that won't run 19%, value/format mismatch 13% (incl. numbers stored as text), wrong table/column 13%, output shape 11%, joins 10%. About 17% of failures involve a questionable gold label.
+- **Schema v2** (`build_schema_list_v2`), following the profiling idea of Shkapenyuk et al. 2025 (arXiv 2505.19988):
+  - every identifier quoted as it must appear in SQL
+  - composite keys and join paths spelled out
+  - exact value lists for low-cardinality text columns, numbers-stored-as-text flags, date formats, null %, numeric ranges
+
+  Results: **+4.2 EX on a fresh train sample and +1.7 on dev.** A 9-rule SQLite instruction block didn't help (+0.4 alone, −2.3 when combined with schema v2) and was dropped.
+
+## Key findings
+1. Chain-of-thought (thinking off) beats direct SQL by about 7.5 points on the 4B model.
+2. Prompt search can overfit small validation sets: GEPA gained +4.6 on its 150-question val set and +0.0 on dev.
+3. BIRD train labels are noisy. DeepSeek disagreed with gold on 3,483 of 9,035 questions, and in about half of those (1,713) both judges confirmed the gold SQL was wrong. Two-model blind judging plus execution checks gives labels about as reliable as untouched gold.
+4. Showing the model what the data actually looks like (profiling) helps more than adding instructions; extra rules can hurt an 8B model.
+5. Qwen3-8B has large headroom: pass@4 is 65.7% vs 53% greedy, which is what self-consistency and RL aim to capture.
+
+## Cost (Tinker, estimated from token counts × price list)
+About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23, Qwen evals/GEPA/prompt comparisons ~$20. Prices are in `docs/tinker_pricing.md`.
+
+## Reproduce
+```bash
+.venv/Scripts/python scripts/eval_dev.py --model Qwen/Qwen3-8B --renderer qwen3_disable_thinking --prompt cot --schema-style list_v2 --max-tokens 4096
+.venv/Scripts/python scripts/compare_prompts.py --split train --seed 1 --variants cot:list cot:list_v2
+.venv/Scripts/python scripts/eval_self_consistency.py --k 8 --temperature 0.7
+```
+
+## Detailed log
+
+### 2026-10-21: setup
 - Created repo, `.gitignore` keeps all data out of git.
 - Downloaded BIRD dev (dev_20240627): 1,534 questions (925 simple, 464 moderate, 145 challenging), 11 SQLite DBs, 1.4 GB.
 - Verified: `PRAGMA quick_check` ok on all 11 DBs; all 1,534 gold SQL queries execute (148 s total, sequential).
-- Train set (8.5 GB zip) not yet downloaded; 114 GB free on C:.
-- Next: agree on RL environment design (observation / action / reward), then build it.
+- Train set downloaded later the same day (8.5 GB zip, 9,428 questions, 69 DBs, 31 GB).
 
 ### Baseline: Qwen/Qwen3.5-4B on BIRD dev (thinking off)
 - Run: `python scripts/eval_dev.py --model Qwen/Qwen3.5-4B --renderer qwen3_5_disable_thinking` (greedy, max 1024 tokens, 64 concurrent requests on Tinker).
@@ -46,7 +97,7 @@
 - 20 more failing gold queries elsewhere: works_cycles 10 (`PersonPhone` table missing), app_store 6, shooting 4. Excluded per question.
 - Exclusions recorded in `configs/train_exclusions.json`. Remaining: 9,428 - 373 - 20 = 9,035 questions over 68 DBs.
 
-### Train label audit, step 1: DeepSeek V4.1 Flash solve (in progress)
+### Train label audit, step 1: DeepSeek V4.1 Flash solve
 - `scripts/label_solve.py` phases: gold (execute every gold query once, 120 s timeout, cached in `data/audit/train_gold_full.pkl`), sample (4 rollouts, temperature 1.0, thinking on), score (execute rollouts, compare result sets with cached gold).
 - Gold results on 9,035 kept questions: 8,671 ok, 280 empty, 53 all-NULL, 17 timeout, 14 error (`data/audit/gold_flags.json`).
 - Sampling: 9,035 x 4 rollouts in 40 min, 20.0M output tokens (~560 per rollout), about $72 sampling + prefill.
@@ -55,10 +106,6 @@
 - Suspect rate is high in some DBs, e.g. works_cycles 173/464, hockey 88/207.
 - `scripts/diagnose_mismatch.py` on 300 random suspects: only ~9% are format differences (rounding/scale 5%, extra/missing columns 3%, column order 1%). The rest are real disagreements: different single value 43%, different result 25%, subset rows (LIMIT/ties/filters) 11%, gold empty 6%, pred empty 4%.
 - Spot-read 6 single-value suspects: gold clearly wrong in at least 3 (SUM vs COUNT for "how many stores", 'comedy' vs 'Comedy' so gold returns NULL, gold ignores the 'Maybe' in its own evidence). The others are ambiguous (per-station vs per-store max, COUNT rows vs COUNT DISTINCT schools). So "suspect" mostly means bad or ambiguous labels, not formatting.
-
-### Paused 2026-10-21 evening: resume here
-- Done and saved: gold results (`data/audit/train_gold_full.pkl`), DeepSeek rollouts (`deepseek_solve.jsonl`), rollout scores (`deepseek_scores.jsonl`), mismatch diagnosis.
-- Next: `scripts/label_judge.py --phase prepare` (re-runs DeepSeek's majority non-gold SQL for 3,483 suspect + uncertain questions; was stopped mid-way, nothing saved, make it incremental with progress first), then `--phase judge` (~$18), then `--phase finalize` -> `data/audit/train_clean_qids.json`, then spot-check 50 kept / 50 dropped with Bala.
 
 ### Train label cleaning, result (2026-10-22)
 - Judge: DeepSeek V4.1 Flash, full reasoning, 8k cap, on 3,483 suspect + uncertain. 8.4M output tokens (~$40). Verdicts: candidate_correct 2,231, neither_correct 416, gold_correct 360, both_acceptable 213, ambiguous 48, no verdict 215 (236 hit the cap).
