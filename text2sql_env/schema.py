@@ -73,7 +73,7 @@ def build_schema_list(db_dir: Path, n_examples: int = 3, max_note: int = 250) ->
         fks = {}
         for _, _, ref_table, col, ref_col, *_ in con.execute(f'PRAGMA foreign_key_list("{table}")').fetchall():
             fks[col.lower()] = f"{ref_table}.{ref_col}" if ref_col else ref_table
-        lines = [f"Table Name: {table}"]
+        lines = [f"### Table Name: {table}"]
         tdesc = descs.get(table.lower(), {})
         for _, col, ctype, _, _, pk in con.execute(f'PRAGMA table_info("{table}")').fetchall():
             tags = [ctype or "UNKNOWN"]

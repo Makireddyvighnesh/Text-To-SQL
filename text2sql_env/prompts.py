@@ -24,6 +24,11 @@ def user_prompt(schema: str, question: str, evidence: str) -> str:
     return f"Database schema:\n{schema}\n\nEvidence: {evidence or 'None'}\n\nQuestion: {question}"
 
 
+def user_prompt_md(schema: str, question: str, evidence: str) -> str:
+    """Markdown-sectioned user message (used with the list-style schema)."""
+    return f"## Database Schema\n\n{schema}\n\n## Evidence\n\n{evidence or 'None'}\n\n## Question\n\n{question}"
+
+
 _SQL_BLOCK = re.compile(r"```(?:sql|sqlite)?\s*(.*?)```", re.S | re.I)
 
 
