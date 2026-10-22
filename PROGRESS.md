@@ -14,7 +14,9 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B, thinking off | CoT, list schema | greedy | 52.93 / 53.13 (two scoring runs) |
 | Qwen3-8B, thinking off | CoT, list schema | pass@4, T=1.0 | 65.71 (oracle, not a real score) |
 | **Qwen3-8B, thinking off** | **CoT, schema v2 (quoted + profiled)** | **greedy** | **54.82** |
-| Qwen3-8B, thinking off | CoT, schema v2 | self-consistency | see the self-consistency section |
+| Qwen3-8B, thinking off | CoT, schema v2 | self-consistency, 4 samples (T=0.7) | 59.65 |
+| **Qwen3-8B, thinking off** | **CoT, schema v2** | **self-consistency, 8 samples (T=0.7)** | **61.54** |
+| Qwen3-8B, thinking off | CoT, schema v2 | pass@8, T=0.7 | 70.53 (oracle, not a real score) |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
 
@@ -38,7 +40,7 @@ For reference, the BIRD leaderboard top is about 77% with much larger models and
 2. Prompt search can overfit small validation sets: GEPA gained +4.6 on its 150-question val set and +0.0 on dev.
 3. BIRD train labels are noisy. DeepSeek disagreed with gold on 3,483 of 9,035 questions, and in about half of those (1,713) both judges confirmed the gold SQL was wrong. Two-model blind judging plus execution checks gives labels about as reliable as untouched gold.
 4. Showing the model what the data actually looks like (profiling) helps more than adding instructions; extra rules can hurt an 8B model.
-5. Qwen3-8B has large headroom: pass@4 is 65.7% vs 53% greedy, which is what self-consistency and RL aim to capture.
+5. Qwen3-8B has large headroom: pass@8 is 70.5% vs 54.8% greedy. Self-consistency (execute 8 samples, keep the most common result) already turns part of it into +6.7 EX (61.5%), at 8x the sampling cost and no training. RL aims to move this into a single greedy answer.
 
 ## Cost (Tinker, estimated from token counts × price list)
 About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23, Qwen evals/GEPA/prompt comparisons ~$20. Prices are in `docs/tinker_pricing.md`.
@@ -152,3 +154,8 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Qwen3-8B greedy EX: baseline cot+list **68.2**, A cot+list_v2 **72.4** (+4.2; 91 gained / 49 lost), B cot_v2+list 68.6 (+0.4; 67/63), A+B 70.1 (A+B vs A: 66 gained / 89 lost). About 15 of A's +42 net come from the quoting bug DBs (not present in dev).
 - Decision: keep schema v2 (A); drop the rules prompt (B) for now.
 - **Dev (1,534, measured once): baseline cot+list 53.13 -> schema v2 54.82 (+1.69)**; 126 gained / 100 lost (modest, borderline significant). Simple 60.6 -> 63.1, moderate 43.5 -> 44.6, challenging 35.9 -> 34.5. Big gains on financial (+14.1), european_football_2 (+4.6), california_schools (+4.5); losses on thrombosis_prediction (-4.9), formula_1 (-2.3). Non-executing SQL is unchanged (183 -> 180). About $3.
+
+### Self-consistency (Qwen3-8B, CoT, schema v2, dev, measured once)
+- `scripts/eval_self_consistency.py --k 8 --temperature 0.7`: 8 samples per question (12,272 SQLs, 8,094 distinct), executed; the majority result set wins, failed SQL never wins, ties go to the earliest sample. Sampling took 57 s, execution 206 s. About $5.
+- **Majority vote: k=1 54.50, k=2 56.91, k=4 59.65, k=8 61.54** (pass@8 70.53). By difficulty at k=8: simple 68.22, moderate 54.74, challenging 40.69 (vs greedy 63.1 / 44.6 / 34.5).
+- Gains are still rising at k=8, so larger k may help a bit more; challenging plateaus at k=4.
