@@ -59,3 +59,11 @@
 ### Paused 2026-10-21 evening: resume here
 - Done and saved: gold results (`data/audit/train_gold_full.pkl`), DeepSeek rollouts (`deepseek_solve.jsonl`), rollout scores (`deepseek_scores.jsonl`), mismatch diagnosis.
 - Next: `scripts/label_judge.py --phase prepare` (re-runs DeepSeek's majority non-gold SQL for 3,483 suspect + uncertain questions; was stopped mid-way, nothing saved, make it incremental with progress first), then `--phase judge` (~$18), then `--phase finalize` -> `data/audit/train_clean_qids.json`, then spot-check 50 kept / 50 dropped with Bala.
+
+### Train label cleaning, result (2026-10-22)
+- Judge: DeepSeek V4.1 Flash, full reasoning, 8k cap, on 3,483 suspect + uncertain. 8.4M output tokens (~$40). Verdicts: candidate_correct 2,231, neither_correct 416, gold_correct 360, both_acceptable 213, ambiguous 48, no verdict 215 (236 hit the cap).
+- Final (`scripts/label_judge.py --phase finalize`): **8,102 clean / 933 review** of 9,035.
+  - clean: gold 5,360; gold confirmed by judge 351 (+208 with fixed evidence); relabeled to DeepSeek majority SQL 1,488 (+569 with fixed evidence); judge-written SQL verified by execution 126 (149/394 corrections verified).
+  - review (out of train, `labels/train_review.json`): gold empty 280, correction unverified 233, no verdict 202, evidence problem unfixed 69, gold all-NULL 53, ambiguous 48, relabel not confident 17, gold timeout 17, gold error 14.
+- Files: `labels/train_clean.json` (fixed rows keep `original_SQL` / `original_evidence`), `labels/train_review.json` (reason + judge notes).
+- Caveat: DeepSeek judged DeepSeek's own answers (identity hidden). 2,231 vs 360 for gold suggests possible self-preference; needs spot check (`docs/spot_check_labels.md`) and ideally a second judge model on a sample.

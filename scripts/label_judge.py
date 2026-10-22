@@ -192,35 +192,113 @@ def phase_judge(args):
             print(f"  judged {start + len(chunk)}/{len(todo)} ({time.time() - t0:.0f}s)", flush=True)
 
 
-def phase_finalize():
+def verify_correction(task):
+    """Run the judge's corrected SQL; it counts as verified only if its result equals one of DeepSeek's own rollouts."""
+    qid, db, corrected, rollouts = task
+    rows, err = execute(db_path(db), corrected, timeout_s=60)
+    if err:
+        return qid, False, f"corrected SQL failed: {err}"
+    if not rows:
+        return qid, False, "corrected SQL returns no rows"
+    target = set(rows)
+    for s in {s for s in rollouts if s}:
+        r, e = execute(db_path(db), s, timeout_s=30)
+        if r is not None and set(r) == target:
+            return qid, True, "matches a DeepSeek rollout"
+    return qid, False, "corrected SQL result matches no DeepSeek rollout"
+
+
+def phase_finalize(workers):
+    """Apply the decision rules (PROGRESS.md) and write labels/train_clean.json and labels/train_review.json."""
+    items = json.loads((TRAIN / "train.json").read_text(encoding="utf-8"))
     scores = [json.loads(line) for line in (AUDIT / "deepseek_scores.jsonl").read_text(encoding="utf-8").splitlines()]
     judged = {json.loads(line)["qid"]: json.loads(line) for line in (AUDIT / "judge.jsonl").read_text(encoding="utf-8").splitlines()}
+    solves = {json.loads(line)["qid"]: json.loads(line) for line in (AUDIT / "deepseek_solve.jsonl").read_text(encoding="utf-8").splitlines()}
+    cands = {c["qid"]: c for c in pickle.loads((AUDIT / "judge_candidates.pkl").read_bytes())}
     flags = json.loads((AUDIT / "gold_flags.json").read_text(encoding="utf-8"))
-    keep, drop = [], collections.Counter()
-    for s in scores:
-        q = s["qid"]
-        if str(q) in flags and flags[str(q)]["flag"] in ("error", "timeout", "empty", "all_null"):
-            drop[f"gold_{flags[str(q)]['flag']}"] += 1
-            continue
-        if s["bucket"] == "keep":
-            keep.append(q)
-            continue
+
+    to_verify = [(q, j["db_id"], j["corrected_sql"], solves[q]["sqls"]) for q, j in judged.items()
+                 if j["verdict"] == "neither_correct" and j.get("corrected_sql") and j["confidence"] != "low"]
+    print(f"finalize: verifying {len(to_verify)} corrected queries by execution", flush=True)
+    with ProcessPoolExecutor(workers) as ex:
+        verified = {q: (ok, why) for q, ok, why in ex.map(verify_correction, to_verify, chunksize=2)}
+
+    clean, review = [], []
+    for sc in scores:
+        q = sc["qid"]
+        d = items[q]
+        base = {"qid": q, "db_id": d["db_id"], "question": d["question"]}
+        flag = flags.get(str(q), {}).get("flag")
         j = judged.get(q)
-        if j is None:
-            drop["not_judged"] += 1
-        elif j["verdict"] in ("gold_correct", "both_acceptable") and not j["evidence_problem"]:
-            keep.append(q)
+
+        def to_review(reason):
+            review.append({**base, "reason": reason, "evidence": d["evidence"], "gold_sql": d["SQL"],
+                           "bucket": sc["bucket"], "n_match": sc["n_match"],
+                           "judge": None if j is None else {k: j.get(k) for k in (
+                               "verdict", "confidence", "evidence_problem", "corrected_evidence",
+                               "corrected_sql", "reason")},
+                           "deepseek_sql": cands.get(q, {}).get("cand_sql")})
+
+        def to_clean(sql, evidence, source):
+            rec = {**base, "evidence": evidence, "SQL": sql, "label_source": source}
+            if sql != d["SQL"]:
+                rec["original_SQL"] = d["SQL"]
+            if evidence != d["evidence"]:
+                rec["original_evidence"] = d["evidence"]
+            clean.append(rec)
+
+        if flag in ("error", "timeout", "empty", "all_null"):
+            to_review(f"gold_{flag}")
+        elif sc["bucket"] == "keep":
+            to_clean(d["SQL"], d["evidence"], "gold")
+        elif j is None:
+            to_review("not_judged")
+        elif j["verdict"] == "parse_failed":
+            to_review("judge_no_verdict")
+        elif j["confidence"] == "low":
+            to_review("judge_low_confidence")
+        elif j["verdict"] == "ambiguous_question":
+            to_review("ambiguous_question")
         else:
-            drop[j["verdict"] + ("+evidence_problem" if j["evidence_problem"] else "")] += 1
-    verdicts = collections.Counter(j["verdict"] for j in judged.values())
-    per_bucket = {b: dict(collections.Counter(j["verdict"] for j in judged.values() if j["bucket"] == b))
-                  for b in ("suspect", "uncertain")}
-    summary = {"kept": len(keep), "dropped": sum(drop.values()), "drop_reasons": dict(drop.most_common()),
-               "judge_verdicts": dict(verdicts), "judge_verdicts_by_bucket": per_bucket,
-               "evidence_problems": sum(j["evidence_problem"] for j in judged.values())}
-    (AUDIT / "train_clean_qids.json").write_text(json.dumps(sorted(keep)), encoding="utf-8")
-    run_dir = ROOT / "runs" / "label_clean"
-    (run_dir / "judge_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+            fix_ev = j["evidence_problem"] and j["corrected_evidence"]
+            if j["evidence_problem"] and not (fix_ev and j["confidence"] == "high"):
+                to_review("evidence_problem_unfixed")
+                continue
+            evidence = j["corrected_evidence"] if fix_ev else d["evidence"]
+            ev_tag = "+fixed_evidence" if fix_ev else ""
+            if j["verdict"] in ("gold_correct", "both_acceptable"):
+                to_clean(d["SQL"], evidence, "gold_judged" + ev_tag)
+            elif j["verdict"] == "candidate_correct":
+                c = cands[q]
+                if c["cand_sql"] and (j["confidence"] == "high" or c.get("cand_votes", 0) >= 3):
+                    to_clean(c["cand_sql"], evidence, "relabel_deepseek_majority" + ev_tag)
+                else:
+                    to_review("relabel_not_confident")
+            elif j["verdict"] == "neither_correct":
+                ok, why = verified.get(q, (False, "no corrected SQL"))
+                if ok:
+                    to_clean(j["corrected_sql"], evidence, "relabel_judge_verified" + ev_tag)
+                else:
+                    to_review(f"correction_unverified: {why}")
+            else:
+                to_review(f"unknown_verdict:{j['verdict']}")
+
+    out = ROOT / "labels"
+    out.mkdir(exist_ok=True)
+    (out / "train_clean.json").write_text(json.dumps(clean, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out / "train_review.json").write_text(json.dumps(review, indent=1, ensure_ascii=False), encoding="utf-8")
+    review_reasons = collections.Counter(r["reason"].split(":")[0] for r in review)
+    summary = {
+        "total": len(scores),
+        "clean": len(clean),
+        "review": len(review),
+        "clean_by_source": dict(collections.Counter(c["label_source"] for c in clean).most_common()),
+        "review_by_reason": dict(review_reasons.most_common()),
+        "judge_verdicts": dict(collections.Counter(j["verdict"] for j in judged.values())),
+        "judge_confidence": dict(collections.Counter(j["confidence"] for j in judged.values())),
+        "corrections_verified": f"{sum(ok for ok, _ in verified.values())}/{len(verified)}",
+    }
+    (ROOT / "runs" / "label_clean" / "final_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
@@ -240,7 +318,7 @@ def main():
     elif args.phase == "judge":
         phase_judge(args)
     else:
-        phase_finalize()
+        phase_finalize(args.workers)
 
 
 if __name__ == "__main__":
