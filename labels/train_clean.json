@@ -2092,14 +2092,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 325,
-  "db_id": "retail_complains",
-  "question": "Please list any two clients with their full names who have been tagged as \"Older American\" by the company without seeking their permission.",
-  "evidence": "full names = first, middle, last; without seeking their permission refers to \"Consumer consent provided?\" in (null, 'N/A' or 'empty');",
-  "SQL": "SELECT T1.first, T1.middle, T1.last FROM client AS T1 INNER JOIN events AS T2 ON T1.client_id = T2.Client_ID WHERE T2.Tags = 'Older American' AND T2.`Consumer consent provided?` IN (NULL, 'N/A', '') LIMIT 2",
-  "label_source": "gold_judged"
- },
- {
   "qid": 326,
   "db_id": "retail_complains",
   "question": "What is the birth date of the youngest client?",
@@ -2300,14 +2292,6 @@
   "question": "Calculate the percentage of complaints made by Google account client in server ZOHARI.",
   "evidence": "Google account refers to email like '%@gmail.com'; percentage = divide(count(Complaint ID where email like '%@gmail.com') , count(Complaint ID)) * 100%",
   "SQL": "SELECT CAST(SUM(CASE WHEN T1.email LIKE '%@gmail.com' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.email) FROM client AS T1 INNER JOIN callcenterlogs AS T2 ON T1.client_id = T2.`rand client` WHERE T2.server = 'ZOHARI'",
-  "label_source": "gold"
- },
- {
-  "qid": 353,
-  "db_id": "retail_complains",
-  "question": "Pick 5 clients with 0 priority and write down their last name.",
-  "evidence": "0 priority refers to priority = 0; last name refers to last",
-  "SQL": "SELECT T1.last FROM client AS T1 INNER JOIN callcenterlogs AS T2 ON T1.client_id = T2.`rand client` WHERE T2.priority = 0 LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -3240,37 +3224,11 @@
   "label_source": "gold"
  },
  {
-  "qid": 481,
-  "db_id": "movies_4",
-  "question": "List 10 movie titles that were produced in France.",
-  "evidence": "France refers to country_name = 'France'",
-  "SQL": "SELECT T1.title FROM movie AS T1 INNER JOIN production_COUNTry AS T2 ON T1.movie_id = T2.movie_id INNER JOIN COUNTry AS T3 ON T2.COUNTry_id = T3.COUNTry_id WHERE T3.COUNTry_name = 'France' LIMIT 10",
-  "label_source": "gold"
- },
- {
   "qid": 482,
   "db_id": "movies_4",
   "question": "Who is the director for the movie 'Transformers?'",
   "evidence": "the director refers to person_name where job = 'Director'; movie 'Transformers' refers to title = 'Transformers'",
   "SQL": "SELECT T3.person_name FROM movie AS T1 INNER JOIN movie_crew AS T2 ON T1.movie_id = T2.movie_id INNER JOIN person AS T3 ON T2.person_id = T3.person_id WHERE T1.title = 'Transformers' AND T2.job = 'Director'",
-  "label_source": "gold"
- },
- {
-  "qid": 483,
-  "db_id": "movies_4",
-  "question": "List 10 crews alongside their jobs who worked on the movie 'Mad Max: Fury Road.'",
-  "evidence": "crews refers to person_name; movie 'Mad Max: Fury Road' refers to title = 'Mad Max: Fury Road'",
-  "SQL": "SELECT p.person_name, mc.job\nFROM movie m\nJOIN movie_crew mc ON m.movie_id = mc.movie_id\nJOIN person p ON mc.person_id = p.person_id\nWHERE m.title = 'Mad Max: Fury Road'\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T3.person_name FROM movie AS T1 INNER JOIN movie_crew AS T2 ON T1.movie_id = T2.movie_id INNER JOIN person AS T3 ON T2.person_id = T3.person_id WHERE T1.title = 'Mad Max: Fury Road' LIMIT 10",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 486,
-  "db_id": "movies_4",
-  "question": "List down five movie titles that were released before 2000.",
-  "evidence": "released before 2000 refers to release_date < '2000-01-01'",
-  "SQL": "SELECT title FROM movie WHERE CAST(STRFTIME('%Y', release_date) AS INT) < 2000 LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -3313,14 +3271,6 @@
   "question": "List down the movie titles within the genre of thriller.",
   "evidence": "genre of thriller refers to genre_name = 'Thriller'",
   "SQL": "SELECT T1.title FROM movie AS T1 INNER JOIN movie_genres AS T2 ON T1.movie_id = T2.movie_id INNER JOIN genre AS T3 ON T2.genre_id = T3.genre_id WHERE T3.genre_name = 'Thriller'",
-  "label_source": "gold"
- },
- {
-  "qid": 492,
-  "db_id": "movies_4",
-  "question": "Write down five rumoured movie titles within the genre of Drama.",
-  "evidence": "rumoured movie refers to movie_status = 'rumoured'; genre of Drama refers to genre_name = 'Drama'",
-  "SQL": "SELECT T1.title FROM movie AS T1 INNER JOIN movie_genres AS T2 ON T1.movie_id = T2.movie_id INNER JOIN genre AS T3 ON T2.genre_id = T3.genre_id WHERE T1.movie_status = 'Rumored' AND T3.genre_name = 'Drama' LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -4565,14 +4515,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 678,
-  "db_id": "codebase_comments",
-  "question": "List 5 github address that the solutions can be implemented without the need of compilation.",
-  "evidence": "github address refers to Url; solution can be implemented without the need of compliation refers to WasCompiled = 1;",
-  "SQL": "SELECT T1.Url FROM Repo AS T1 INNER JOIN Solution AS T2 ON T1.Id = T2.RepoId WHERE T2.WasCompiled = 1 LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 679,
   "db_id": "codebase_comments",
   "question": "What are the solution path of the tokenized name \"matrix multiply\"?",
@@ -5316,14 +5258,6 @@
   "evidence": "\"Argentina\" is the Country",
   "SQL": "SELECT City FROM location WHERE City IS NOT NULL AND Country = 'Argentina'",
   "label_source": "gold_judged"
- },
- {
-  "qid": 782,
-  "db_id": "social_media",
-  "question": "How many tweets in total were posted by a user in Argentina?",
-  "evidence": "\"Argentina\" is the Country",
-  "SQL": "SELECT COUNT(T1.TweetID) FROM twitter AS T1 INNER JOIN location AS T2 ON T2.LocationID = T1.LocationID WHERE T2.Country = 'Argentina' LIMIT 1",
-  "label_source": "gold"
  },
  {
   "qid": 783,
@@ -7037,14 +6971,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 1014,
-  "db_id": "computer_student",
-  "question": "List any five of course IDs with professor IDs who taught master courses.",
-  "evidence": "professor IDs refers to taughtBy.p_id; master course refers to courseLevel = 'Level_500'",
-  "SQL": "SELECT T1.course_id, T2.p_id FROM course AS T1 INNER JOIN taughtBy AS T2 ON T1.course_id = T2.course_id WHERE T1.courseLevel = 'Level_500' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 1015,
   "db_id": "computer_student",
   "question": "How many students are under advisor 415?",
@@ -7435,14 +7361,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 1070,
-  "db_id": "talkingdata",
-  "question": "Among HTC Butterfly phone users, list any five devices' IDs used by females.",
-  "evidence": "HTC Butterfly refers to phone_brand = 'HTC' AND device_model = 'Butterfly'; females refers to gender = 'F';",
-  "SQL": "SELECT T2.device_id FROM phone_brand_device_model2 AS T1 INNER JOIN gender_age AS T2 ON T2.device_id = T1.device_id WHERE T1.device_model = 'Butterfly' AND T2.gender = 'F' AND T1.phone_brand = 'HTC' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 1071,
   "db_id": "talkingdata",
   "question": "How many app IDs were included under science fiction category?",
@@ -7675,16 +7593,6 @@
   "SQL": "SELECT COUNT(DISTINCT device_model) AS model_count\nFROM phone_brand_device_model2\nWHERE LOWER(phone_brand) = 'vivo'",
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT COUNT(device_id) FROM phone_brand_device_model2 WHERE phone_brand = 'vivo'",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 1106,
-  "db_id": "talkingdata",
-  "question": "List at least 15 phone models released under the OPPO brand.",
-  "evidence": "phone models refers to device_model; OPPO brand refers to phone_brand = 'OPPO';",
-  "SQL": "SELECT DISTINCT device_model\nFROM phone_brand_device_model2\nWHERE phone_brand = 'OPPO'\nLIMIT 15",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT device_model FROM phone_brand_device_model2 WHERE phone_brand = 'OPPO' LIMIT 15",
   "second_judge": "glm-5.3-flash agrees"
  },
  {
@@ -8359,46 +8267,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 1217,
-  "db_id": "talkingdata",
-  "question": "Please list any three events that happened on the 1st of May 2016 that have the same latitude of 31.",
-  "evidence": "on the 1st of May 2016 refers to timestamp like '2016-05-01%';",
-  "SQL": "SELECT event_id FROM events WHERE timestamp LIKE '2016-05-01%' AND latitude = 31 LIMIT 3",
-  "label_source": "gold_judged"
- },
- {
-  "qid": 1218,
-  "db_id": "talkingdata",
-  "question": "Please list any three events that have the longitude and latitude of 0.",
-  "evidence": "",
-  "SQL": "SELECT event_id FROM events WHERE longitude = 0 AND latitude = 0 LIMIT 3",
-  "label_source": "gold"
- },
- {
-  "qid": 1220,
-  "db_id": "talkingdata",
-  "question": "Please list any three devices that are owned by female users.",
-  "evidence": "female refers to gender = 'F';",
-  "SQL": "SELECT device_id FROM gender_age WHERE gender = 'F' LIMIT 3",
-  "label_source": "gold"
- },
- {
-  "qid": 1221,
-  "db_id": "talkingdata",
-  "question": "Please list any five app categories that are related to games, along with their label ID.",
-  "evidence": "app categories refers to category; related to games refers to category like '%game%';",
-  "SQL": "SELECT category, label_id FROM label_categories WHERE category LIKE '%game%' LIMIT 5",
-  "label_source": "gold_judged"
- },
- {
-  "qid": 1222,
-  "db_id": "talkingdata",
-  "question": "Please list any three OPPO device models.",
-  "evidence": "OPPO refers to phone_brand = 'OPPO';",
-  "SQL": "SELECT device_model FROM phone_brand_device_model2 WHERE phone_brand = 'OPPO' LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 1224,
   "db_id": "talkingdata",
   "question": "Which gender owned more of the Galaxy Note 2 device model?",
@@ -8907,8 +8775,10 @@
   "db_id": "law_episode",
   "question": "Who is the youngest person to ever play a \"clerk\" role in the series?",
   "evidence": "who refers to name; the youngest person refers to max(birthdate); a \"clerk\" role refers to role = 'Clerk'",
-  "SQL": "SELECT T2.name FROM Credit AS T1 INNER JOIN Person AS T2 ON T2.person_id = T1.person_id WHERE T1.role = 'Clerk' AND T2.birthdate IS NOT NULL ORDER BY T2.birthdate LIMIT 1",
-  "label_source": "gold"
+  "SQL": "SELECT T2.name FROM Credit AS T1 INNER JOIN Person AS T2 ON T2.person_id = T1.person_id WHERE T1.role = 'Clerk' AND T2.birthdate IS NOT NULL ORDER BY T2.birthdate DESC LIMIT 1",
+  "label_source": "manual_fix",
+  "original_SQL": "SELECT T2.name FROM Credit AS T1 INNER JOIN Person AS T2 ON T2.person_id = T1.person_id WHERE T1.role = 'Clerk' AND T2.birthdate IS NOT NULL ORDER BY T2.birthdate LIMIT 1",
+  "manual_fix": "youngest = latest birthdate (DESC)"
  },
  {
   "qid": 1294,
@@ -9361,14 +9231,6 @@
   "evidence": "episode number refers to episode_id; awarded \"Best Television Episode\" refers to award = 'Best Television Episode' and result = 'Winner'; the second highest positive viewer comments refers to rating = 8.5",
   "SQL": "SELECT T2.episode_id FROM Award AS T1 INNER JOIN Episode AS T2 ON T1.episode_id = T2.episode_id WHERE T1.award = 'Best Television Episode' AND T1.result = 'Winner' ORDER BY T2.rating DESC LIMIT 2",
   "label_source": "gold"
- },
- {
-  "qid": 1358,
-  "db_id": "law_episode",
-  "question": "Please list any three episodes that were most enjoyed by the viewers.",
-  "evidence": "episode refers to title; most enjoyed by the viewers refers to stars = 10",
-  "SQL": "SELECT T1.title FROM Episode AS T1 INNER JOIN Vote AS T2 ON T1.episode_id = T2.episode_id WHERE T2.stars = 10 LIMIT 3",
-  "label_source": "gold_judged"
  },
  {
   "qid": 1359,
@@ -10535,28 +10397,12 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 1539,
-  "db_id": "synthea",
-  "question": "List 5 patients' name that need medication due to streptococcal sore throat disorder.",
-  "evidence": "patients name = first, last; streptococcal sore throat disorder refers to medications.REASONDESCRIPTION = 'Streptococcal sore throat (disorder)';",
-  "SQL": "SELECT DISTINCT T2.first, T2.last FROM medications AS T1 INNER JOIN patients AS T2 ON T1.PATIENT = T2.patient WHERE T1.REASONDESCRIPTION = 'Streptococcal sore throat (disorder)' LIMIT 5",
-  "label_source": "gold_judged"
- },
- {
   "qid": 1540,
   "db_id": "synthea",
   "question": "Who is the patient with a body weight of 61.97 kg?",
   "evidence": "body weight of 61.97 kg refers to observations.DESCRIPTION = 'Body Weight' AND observations.VALUE = 61.97; observations.UNITS = 'kg'",
   "SQL": "SELECT T2.first, T2.last FROM observations AS T1 INNER JOIN patients AS T2 ON T1.PATIENT = T2.patient WHERE T1.DESCRIPTION = 'Body Weight' AND T1.UNITS = 'kg' AND T1.VALUE = 61.97",
   "label_source": "gold_judged"
- },
- {
-  "qid": 1541,
-  "db_id": "synthea",
-  "question": "Among the male patients, list down 5 birth dates of patients taking the medication \"Penicillin V Potassium 250 MG\".",
-  "evidence": "male patients refers to gender = 'M'; Penicillin V Potassium 250 MG refers to medications.DESCRIPTION = 'Penicillin V Potassium 250 MG';",
-  "SQL": "SELECT DISTINCT T2.birthdate FROM medications AS T1 INNER JOIN patients AS T2 ON T1.PATIENT = T2.patient WHERE T1.DESCRIPTION = 'Penicillin V Potassium 250 MG' AND T2.gender = 'M' LIMIT 5",
-  "label_source": "gold"
  },
  {
   "qid": 1543,
@@ -11688,14 +11534,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 1703,
-  "db_id": "restaurant",
-  "question": "Please list any five cities that have an unidentified county and region.",
-  "evidence": "unidentified county and region refers to county = 'unknown' AND region = 'unknown'",
-  "SQL": "SELECT city FROM geographic WHERE county = 'unknown' AND region = 'unknown' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 1707,
   "db_id": "restaurant",
   "question": "How many American food restaurants are unpopular in Carmel?",
@@ -11717,14 +11555,6 @@
   "question": "What kind of restaurants can be found at \"106 E 25th Ave\"?",
   "evidence": "kind of restaurant refers to food_type; \"106 E 25th Ave\" refers to street_name = 'e 25th ave'",
   "SQL": "SELECT T1.food_type FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_num = 106 AND T2.street_name = 'e 25th ave'",
-  "label_source": "gold"
- },
- {
-  "qid": 1712,
-  "db_id": "restaurant",
-  "question": "Please name any three restaurants that have an unidentified region.",
-  "evidence": "restaurant name refers to label; unidentified region refers to region = 'unknown'",
-  "SQL": "SELECT T2.label FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city WHERE T3.region = 'unknown' LIMIT 3",
   "label_source": "gold"
  },
  {
@@ -12785,14 +12615,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT Over_Id, Ball_Id, Innings_No FROM Batsman_Scored WHERE Match_Id = 336004 ORDER BY Runs_Scored DESC LIMIT 1",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 1857,
-  "db_id": "soccer_2016",
-  "question": "Describe any five matches IDs that reached over ID 20.",
-  "evidence": "reached over ID 20 refers to Over_Id = 20",
-  "SQL": "SELECT Match_Id FROM Ball_by_Ball WHERE Over_Id = 20 GROUP BY Match_Id LIMIT 5",
-  "label_source": "gold"
  },
  {
   "qid": 1858,
@@ -15085,16 +14907,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 5107,
-  "db_id": "address",
-  "question": "In the state where Lisa Murkowski is the representative, how many cities have zero employees?",
-  "evidence": "zero employee refers to employees = 0",
-  "SQL": "SELECT COUNT(DISTINCT z.city)\nFROM zip_data AS z\nWHERE z.state = (\n    SELECT c.abbreviation\n    FROM congress AS c\n    WHERE c.first_name = 'Murkowski'\n      AND c.last_name = 'Lisa'\n    LIMIT 1\n)\nAND z.employees = 0",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT COUNT(T3.city) FROM congress AS T1 INNER JOIN state AS T2 ON T1.abbreviation = T2.abbreviation INNER JOIN zip_data AS T3 ON T2.abbreviation = T3.state WHERE T1.first_name = 'Murkowski' AND T1.last_name = 'Lisa' AND T3.employees = 0",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 5108,
   "db_id": "address",
   "question": "What are the top 3 states with the highest Asian population? List the full names of all the representatives in the said states.",
@@ -15112,16 +14924,6 @@
   "evidence": "\"OUTAGAMIE\" is the county",
   "SQL": "SELECT DISTINCT T2.name FROM country AS T1 INNER JOIN state AS T2 ON T1.state = T2.abbreviation WHERE T1.county = 'OUTAGAMIE'",
   "label_source": "gold"
- },
- {
-  "qid": 5110,
-  "db_id": "address",
-  "question": "What party does the area with the zip code 91701 belong to?",
-  "evidence": "",
-  "SQL": "SELECT c.party\nFROM zip_congress AS zc\nJOIN congress AS c ON c.cognress_rep_id = zc.district\nWHERE zc.zip_code = 91701\nLIMIT 1",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T1.party FROM congress AS T1 INNER JOIN state AS T2 ON T1.abbreviation = T2.abbreviation INNER JOIN zip_data AS T3 ON T2.abbreviation = T3.state WHERE T3.zip_code = 91701 GROUP BY T1.party",
-  "second_judge": "glm-5.3-flash agrees"
  },
  {
   "qid": 5111,
@@ -15266,14 +15068,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 5129,
-  "db_id": "address",
-  "question": "List 10 cities with a median age over 40. Include their zip codes and area codes.",
-  "evidence": "median age over 40 refers to median_age > 40",
-  "SQL": "SELECT T2.city, T2.zip_code, T1.area_code FROM area_code AS T1 INNER JOIN zip_data AS T2 ON T1.zip_code = T2.zip_code WHERE T2.median_age >= 40 LIMIT 10",
-  "label_source": "gold"
- },
- {
   "qid": 5130,
   "db_id": "address",
   "question": "Name the county that has the bad alias of Druid Hills.",
@@ -15298,14 +15092,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT SUM(CASE WHEN T1.time_zone = 'Central' THEN 1 ELSE 0 END) AS count FROM zip_data AS T1 INNER JOIN state AS T2 ON T2.abbreviation = T1.state WHERE T1.time_zone = 'Central'",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 5134,
-  "db_id": "address",
-  "question": "Name 10 cities with their states that are under the Lexington-Fayette, KY office of the Canada Border Services Agency.",
-  "evidence": "\"Lexington-Fayette, KY\" is the CBSA_name",
-  "SQL": "SELECT DISTINCT T2.city, T2.state FROM CBSA AS T1 INNER JOIN zip_data AS T2 ON T1.CBSA = T2.CBSA WHERE T1.CBSA_name = 'Lexington-Fayette, KY' LIMIT 10",
-  "label_source": "gold"
  },
  {
   "qid": 5135,
@@ -15514,14 +15300,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 5161,
-  "db_id": "address",
-  "question": "Give at least five alias of cities with a postal point of post office.",
-  "evidence": "postal point of post office refers to type = 'Post Office';",
-  "SQL": "SELECT T1.alias FROM alias AS T1 INNER JOIN zip_data AS T2 ON T1.zip_code = T2.zip_code WHERE T2.type = 'Post Office' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 5162,
   "db_id": "address",
   "question": "What is the difference in the number of cities with P.O. box only and cities with Post Office among the cities with area code 787?",
@@ -15650,14 +15428,6 @@
   "evidence": "latitude and longitude coordinates can be used to identify the location; postal points refer to zip_code;",
   "SQL": "SELECT T2.latitude, T2.longitude FROM area_code AS T1 INNER JOIN zip_data AS T2 ON T1.zip_code = T2.zip_code WHERE T1.area_code = 410",
   "label_source": "gold_judged"
- },
- {
-  "qid": 5181,
-  "db_id": "address",
-  "question": "What is the name of the CBSA of the city with the highest average house value?",
-  "evidence": "the highest average house value refers to avg_house_value;",
-  "SQL": "SELECT DISTINCT T1.CBSA_name FROM CBSA AS T1 INNER JOIN zip_data AS T2 ON T1.CBSA = T2.CBSA WHERE T2.avg_house_value = ( SELECT MAX(avg_house_value) FROM zip_data ) LIMIT 1",
-  "label_source": "gold"
  },
  {
   "qid": 5182,
@@ -16450,14 +16220,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT T1.TAIL_NUM, SUM(CAST(T1.LATE_AIRCRAFT_DELAY AS REAL) / 60) AS delay FROM Airlines AS T1 INNER JOIN `Air Carriers` AS T2 ON T2.Code = T1.OP_CARRIER_AIRLINE_ID WHERE T1.FL_DATE LIKE '2018/8/%' AND T2.Description = 'Delta Air Lines Inc.: DL' ORDER BY delay DESC LIMIT 1",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 5872,
-  "db_id": "airline",
-  "question": "Please list any three airports with their codes.",
-  "evidence": "",
-  "SQL": "SELECT Code, Description FROM Airports LIMIT 3",
-  "label_source": "gold"
  },
  {
   "qid": 5873,
@@ -17412,14 +17174,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 3554,
-  "db_id": "authors",
-  "question": "Provide any four valid Journal ID along with short name and full name of the papers which were made in 2013.",
-  "evidence": "valid journal ID refers to JournalId! = 0 and JournalId! = -1; made in 2013 refers to Year = 2013",
-  "SQL": "SELECT DISTINCT T2.JournalId, T1.ShortName, T1.FullName FROM Journal AS T1 INNER JOIN Paper AS T2 ON T1.Id = T2.JournalId WHERE T2.Year = 2013 AND T2.JournalId != 0 AND T2.JournalId != -1 LIMIT 4",
-  "label_source": "gold"
- },
- {
   "qid": 3556,
   "db_id": "authors",
   "question": "How many of the papers are preprinted or not published?",
@@ -17450,16 +17204,6 @@
   "evidence": "paper with ID from 101 to 105 refers to Id BETWEEN 100 AND 106",
   "SQL": "SELECT T2.Name FROM Paper AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.PaperId WHERE T1.Id > 100 AND T1.Id < 106",
   "label_source": "gold"
- },
- {
-  "qid": 3560,
-  "db_id": "authors",
-  "question": "Among the papers published in 2009, pick 10 and list down the conference's short name of these papers.",
-  "evidence": "published in 2009 refers to Year = 2009",
-  "SQL": "SELECT c.ShortName\nFROM Paper p\nJOIN Conference c ON p.ConferenceId = c.Id\nWHERE p.Year = 2009\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T2.PaperId, T4.ShortName FROM Author AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.AuthorId INNER JOIN Paper AS T3 ON T2.PaperId = T3.Id INNER JOIN Conference AS T4 ON T3.ConferenceId = T4.Id WHERE T3.Year = 2009 LIMIT 10",
-  "second_judge": "glm-5.3-flash agrees"
  },
  {
   "qid": 3561,
@@ -17675,16 +17419,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 3591,
-  "db_id": "authors",
-  "question": "Please list the titles of any two papers that Jundu has written.",
-  "evidence": "papers that Jundu has written refers to Name LIKE '%Jun du%'",
-  "SQL": "SELECT DISTINCT p.Title\nFROM Paper p\nJOIN PaperAuthor pa ON p.Id = pa.PaperId\nWHERE pa.Name LIKE '%Jun du%'\nLIMIT 2",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T1.Title FROM Paper AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.PaperId WHERE T2.Name LIKE 'Jun du%' LIMIT 2",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 3592,
   "db_id": "authors",
   "question": "What is the title of the paper that was written by Cheng Huang and affiliated with Microsoft?",
@@ -17693,14 +17427,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT T1.Title FROM Paper AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.PaperId WHERE T2.Name = 'Cheng Huang' AND T2.Affiliation = 'Microsoft'",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 3593,
-  "db_id": "authors",
-  "question": "Please provide the full name of the conference where one of the papers of Jean-luc Hainaut were published.",
-  "evidence": "papers of Jean-luc Hainaut refers to Name = 'Jean-luc Hainaut'",
-  "SQL": "SELECT DISTINCT T3.FullName FROM Paper AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.PaperId INNER JOIN Conference AS T3 ON T1.ConferenceId = T3.Id WHERE T2.Name = 'Jean-luc Hainaut' LIMIT 1",
-  "label_source": "gold"
  },
  {
   "qid": 3594,
@@ -17716,14 +17442,6 @@
   "question": "Please list all of the associations that the authors of the paper \"FIBER: A Generalized Framework for Auto-tuning Software\" are affiliated with.",
   "evidence": "paper \"FIBER: A Generalized Framework for Auto-tuning Software\" refers to Title = 'FIBER: A Generalized Framework for Auto-tuning Software'; are affiliated with refers to Affiliation",
   "SQL": "SELECT DISTINCT T2.Affiliation FROM Paper AS T1 INNER JOIN PaperAuthor AS T2 ON T1.Id = T2.PaperId WHERE T1.Title = 'FIBER: A Generalized Framework for Auto-tuning Software'",
-  "label_source": "gold"
- },
- {
-  "qid": 3596,
-  "db_id": "authors",
-  "question": "Please provide the titles of any two papers that are either preprinted or unpublished along with the full name of the journal to which those papers belong.",
-  "evidence": "papers that are either preprinted or unpublished along refers to Year = 0",
-  "SQL": "SELECT T1.Title, T2.FullName FROM Paper AS T1 INNER JOIN Journal AS T2 ON T1.JournalId = T2.Id WHERE T1.Year < 1 LIMIT 2",
   "label_source": "gold"
  },
  {
@@ -19815,17 +19533,6 @@
   "label_source": "gold_judged"
  },
  {
-  "qid": 9100,
-  "db_id": "bike_share_1",
-  "question": "How many subscribers have ended their trip at MLK Library and how many docks does that station have?",
-  "evidence": "subscribers refers to subscription_type = 'Subscriber'; ended their trip at refers to end_station_name; end_station_name = 'MLK Library'; number of docks a station have refers to dock_count;",
-  "SQL": "SELECT\n  (SELECT COUNT(*)\n   FROM trip\n   WHERE subscription_type = 'Subscriber'\n     AND end_station_name = 'MLK Library') AS subscriber_count,\n  (SELECT dock_count\n   FROM station\n   WHERE name = 'MLK Library'\n   LIMIT 1) AS dock_count",
-  "label_source": "relabel_deepseek_majority+fixed_evidence",
-  "original_SQL": "SELECT COUNT(T1.id), T2.dock_count FROM trip AS T1 INNER JOIN station AS T2 ON T2.name = T1.start_station_name WHERE T1.end_station_name = 'MLK Library' AND T1.subscription_type = 'Subscriber' AND T2.dock_count = 19",
-  "original_evidence": "subscribers refers to subscription_type = 'subscribers'; ended their trip at refers to end_station_name; end_station_name = 'MLK Library'; number of docks a station have refers to dock_count;",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 9102,
   "db_id": "bike_share_1",
   "question": "Calculate the average duration travelled by subscribers that both started and ended their trip in Mountain View City Hall and indicate the date when the station was first installed.",
@@ -21035,16 +20742,6 @@
   "SQL": "SELECT T2.country_name FROM address AS T1 INNER JOIN country AS T2 ON T2.country_id = T1.country_id WHERE T1.street_number = 9 AND T1.street_name = 'Green Ridge Point' AND T1.city = 'Arendal'",
   "label_source": "gold_judged+fixed_evidence",
   "original_evidence": "\"9\" is the street_number; 'Green Reidge Point' is the street_name; 'Arendal' is the city",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 6068,
-  "db_id": "books",
-  "question": "List 10 addresses located in Poland.",
-  "evidence": "\"Poland\" is the country_name; address refers to street_number, street_name, city",
-  "SQL": "SELECT T1.street_number, T1.street_name, T1.city FROM address AS T1 INNER JOIN country AS T2 ON T2.country_id = T1.country_id WHERE T2.country_name = 'Poland' LIMIT 10",
-  "label_source": "gold_judged+fixed_evidence",
-  "original_evidence": "\"Polan\" is the country_name; address refers to street_number, street_name, city",
   "second_judge": "glm-5.3-flash agrees"
  },
  {
@@ -23169,14 +22866,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 8727,
-  "db_id": "chicago_crime",
-  "question": "Please list any three community areas with a population of more than 50,000.",
-  "evidence": "population of more than 50000 refers to Population > 50000; community area refers to community_area_name",
-  "SQL": "SELECT community_area_name FROM Community_Area WHERE population > 50000 LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 8728,
   "db_id": "chicago_crime",
   "question": "What are the communities that are grouped together on the central side?",
@@ -23254,14 +22943,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 8738,
-  "db_id": "chicago_crime",
-  "question": "Please list any three criminal sexual assault cases against persons where the criminals have been arrested.",
-  "evidence": "\"Criminal Sexual Assault\" is the title of crime; against person refers to crime_against = 'Persons'; criminals have been arrested refers to arrest = 'TRUE'; cases refers to case_number",
-  "SQL": "SELECT T2.case_number FROM FBI_Code AS T1 INNER JOIN Crime AS T2 ON T1.fbi_code_no = T2.fbi_code_no WHERE T1.title = 'Criminal Sexual Assault' AND T2.arrest = 'TRUE' AND T1.crime_against = 'Persons' LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 8739,
   "db_id": "chicago_crime",
   "question": "Please state the district name where incident number JB106545 took place.",
@@ -23321,14 +23002,6 @@
   "question": "Give the FBI code for the crime described by \"The killing of one human being by another.\"",
   "evidence": "\"The killing of one human being by another\" is the description; FBI code refers to fbi_code_no",
   "SQL": "SELECT fbi_code_no FROM FBI_Code WHERE description = 'The killing of one human being by another.'",
-  "label_source": "gold"
- },
- {
-  "qid": 8748,
-  "db_id": "chicago_crime",
-  "question": "Provide at least 5 ward office addresses associated with the crimes that happened in the community of Montclare.",
-  "evidence": "\"Montclare\" is the community_area_name",
-  "SQL": "SELECT T3.ward_office_address FROM Community_Area AS T1 INNER JOIN Crime AS T2 ON T1.community_area_no = T2.community_area_no INNER JOIN Ward AS T3 ON T2.ward_no = T3.ward_no WHERE T1.community_area_name = 'Montclare' GROUP BY T3.ward_office_address LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -24277,16 +23950,6 @@
   "evidence": "female refers to gender = 'F'; Hispanic refers to race = 'H'; graduated within 100 percent of expected time refers to grad_100; Pennsylvania State University-Altoona refers to chronname = 'Pennsylvania State University-Altoona';",
   "SQL": "SELECT SUM(T2.grad_100) FROM institution_details AS T1 INNER JOIN institution_grads AS T2 ON T2.unitid = T1.unitid WHERE T1.chronname = 'Pennsylvania State University-Altoona' AND T2.gender = 'F' AND T2.race = 'H'",
   "label_source": "gold_judged"
- },
- {
-  "qid": 3726,
-  "db_id": "college_completion",
-  "question": "Tell the number of 4-year private not-for-profit schools in the home state of \"Brevard Community College\".",
-  "evidence": "4-year refers to level = '4-year'; private not-for-profit refers to control = 'Private not-for-profit'; Brevard Community College refers to chronname = 'Brevard Community College';",
-  "SQL": "SELECT COUNT(*)\nFROM institution_details\nWHERE level = '4-year'\n  AND control = 'Private not-for-profit'\n  AND state = (\n      SELECT state\n      FROM institution_details\n      WHERE chronname = 'Brevard Community College'\n      LIMIT 1\n  )",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT COUNT(T1.chronname) FROM institution_details AS T1 INNER JOIN state_sector_details AS T2 ON T2.state = T1.state WHERE T2.level = '4-year' AND T2.control = 'Private not-for-profit' AND T1.chronname = 'Brevard Community College'",
-  "second_judge": "glm-5.3-flash agrees"
  },
  {
   "qid": 3730,
@@ -27014,14 +26677,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 2761,
-  "db_id": "european_football_1",
-  "question": "Please provide the names of any three away teams that competed in the Italian divisions.",
-  "evidence": "Italian means belong to country = 'Italy\";",
-  "SQL": "SELECT T1.AwayTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div=T2.division WHERE T2.country = 'Italy' LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 2762,
   "db_id": "european_football_1",
   "question": "What is the name of the division that has had the lowest number of draft matches in the 2019 season?",
@@ -27753,14 +27408,6 @@
   "question": "Provide the names, risk categories and descriptions for the eateries with violation type ID of 103111.",
   "evidence": "eateries refer to business_id;",
   "SQL": "SELECT T2.name, T1.risk_category, T1.description FROM violations AS T1 INNER JOIN businesses AS T2 ON T1.business_id = T2.business_id WHERE T1.violation_type_id = '103111'",
-  "label_source": "gold"
- },
- {
-  "qid": 8833,
-  "db_id": "food_inspection",
-  "question": "Among violations on 3rd June, 2014, describe any 5 names, located cities and tax codes of the eateries with high risk category.",
-  "evidence": "eateries with high risk category refer to business_id where risk_category = 'High Risk'; 3rd June, 2014 refers to date = '2014-06-03';",
-  "SQL": "SELECT DISTINCT T2.name, T2.city, T2.tax_code FROM violations AS T1 INNER JOIN businesses AS T2 ON T1.business_id = T2.business_id WHERE T1.risk_category = 'High Risk' AND T1.`date` = '2014-06-03' LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -29831,17 +29478,6 @@
   "SQL": "WITH coach_wins AS (\n    SELECT coachID, SUM(COALESCE(w, 0)) AS total_wins\n    FROM Coaches\n    WHERE lgID = 'NHL'\n    GROUP BY coachID\n),\ntop_coach AS (\n    SELECT coachID\n    FROM coach_wins\n    ORDER BY total_wins DESC\n    LIMIT 1\n),\naward_counts AS (\n    SELECT ac.award, COUNT(*) AS award_count\n    FROM AwardsCoaches ac\n    JOIN top_coach tc ON ac.coachID = tc.coachID\n    WHERE ac.lgID = 'NHL'\n    GROUP BY ac.award\n)\nSELECT award\nFROM award_counts\nORDER BY award_count DESC, award\nLIMIT 1",
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT award FROM Teams AS T1 INNER JOIN AwardsCoaches AS T2 ON T1.lgID = T2.lgID WHERE T1.lgID = 'NHL' GROUP BY T2.coachID, T2.award ORDER BY COUNT(T2.award) DESC LIMIT 1",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 7724,
-  "db_id": "hockey",
-  "question": "What is the power play percentage of the team with the most number of loses?",
-  "evidence": "Power play percentage = PPG / PPC; most number of loses = MAX(L)",
-  "SQL": "SELECT CAST(PPG AS REAL) / NULLIF(CAST(PPC AS REAL), 0) AS power_play_percentage\nFROM Teams\nWHERE L = (SELECT MAX(L) FROM Teams)\nLIMIT 1",
-  "label_source": "relabel_deepseek_majority+fixed_evidence",
-  "original_SQL": "SELECT CAST(SUM(PPG) AS REAL) * 100 / SUM(PPC) FROM Teams GROUP BY tmID ORDER BY SUM(L) DESC LIMIT 1",
-  "original_evidence": "Power play percentage refers to PPG, most number of loses refers to MAX(L)\n\n",
   "second_judge": "glm-5.3-flash agrees"
  },
  {
@@ -32536,16 +32172,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 7601,
-  "db_id": "image_and_language",
-  "question": "Write 10 coordinates with the object class \"pizza.\"",
-  "evidence": "coordinates for the object refer to X, Y, W and H coordinates of the bounding box; object class \"pizza\" refers to OBJ_CLASS = 'pizza';",
-  "SQL": "SELECT io.X, io.Y, io.W, io.H\nFROM IMG_OBJ AS io\nJOIN OBJ_CLASSES AS oc\n  ON io.OBJ_CLASS_ID = oc.OBJ_CLASS_ID\nWHERE oc.OBJ_CLASS = 'pizza'\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T1.IMG_ID, T1.X, T1.Y FROM IMG_OBJ AS T1 INNER JOIN OBJ_CLASSES AS T2 ON T1.OBJ_CLASS_ID = T2.OBJ_CLASS_ID WHERE T2.OBJ_CLASS = 'pizza' LIMIT 10",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 7602,
   "db_id": "image_and_language",
   "question": "What object class is in the X and Y coordinates of 126 and 363?",
@@ -32751,14 +32377,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 5709,
-  "db_id": "language_corpus",
-  "question": "Among the title with single digit word count, list down 5 revision page ID of these titles.",
-  "evidence": "single digit word count refers to words < 10",
-  "SQL": "SELECT revision FROM pages WHERE words < 10 LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 5710,
   "db_id": "language_corpus",
   "question": "List down the page id of titles start with alphabet \"b\".",
@@ -32789,14 +32407,6 @@
   "evidence": "word id \"88\" refers to wid = 88",
   "SQL": "SELECT CASE WHEN COUNT(T1.pid) > 0 THEN 'YES' ELSE 'NO' END AS YORN FROM pages AS T1 INNER JOIN pages_words AS T2 ON T1.pid = T2.pid WHERE T2.wid = 88 AND T1.title = 'Animals'",
   "label_source": "gold_judged"
- },
- {
-  "qid": 5715,
-  "db_id": "language_corpus",
-  "question": "State one biword pair with occurence of 4.",
-  "evidence": "biword pair refers to w1st.word w2nd.word; occurrence of 4 refers to occurrences = 4",
-  "SQL": "SELECT T1.word, T3.word FROM words AS T1 INNER JOIN biwords AS T2 ON T1.wid = T2.w1st INNER JOIN words AS T3 ON T3.wid = T2.w2nd WHERE T2.occurrences = 4 LIMIT 1",
-  "label_source": "gold"
  },
  {
   "qid": 5718,
@@ -32985,14 +32595,6 @@
   "question": "How many Catalan-language Wikipedia pages are there overall?",
   "evidence": "Catalan-language refers to lang = 'ca';",
   "SQL": "SELECT pages FROM langs WHERE lang = 'ca'",
-  "label_source": "gold"
- },
- {
-  "qid": 5745,
-  "db_id": "language_corpus",
-  "question": "Please list any three Wikipedia pages that are written in Catalan, together with their titles and revision page numbers.",
-  "evidence": "in Catalan means in Catalan-language and refers to lid = 1; revision page numbers refer to revision;",
-  "SQL": "SELECT title, revision FROM pages WHERE lid = 1 LIMIT 3",
   "label_source": "gold"
  },
  {
@@ -33813,17 +33415,6 @@
   "SQL": "SELECT sm.facebook, sm.twitter, sm.youtube\nFROM current AS c\nJOIN \"social-media\" AS sm\n  ON sm.bioguide = c.bioguide_id\nWHERE c.official_full_name = 'Adam Kinzinger'",
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT T2.facebook FROM current AS T1 INNER JOIN `social-media` AS T2 ON T2.bioguide = T1.bioguide_id WHERE T1.official_full_name = 'Adam Kinzinger'",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 4778,
-  "db_id": "legislator",
-  "question": "List the official full names of 10 legislators who have a YouTube account but no Instagram account.",
-  "evidence": "have a YouTube account but no Instagram account refers to youtube is not null and youtube <> '' and (instagram is null or instagram = '')",
-  "SQL": "SELECT c.official_full_name\nFROM current AS c\nJOIN \"social-media\" AS s\n  ON c.bioguide_id = s.bioguide\nWHERE s.youtube IS NOT NULL\n  AND s.youtube <> ''\n  AND (s.instagram IS NULL OR s.instagram = '')\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority+fixed_evidence",
-  "original_SQL": "SELECT T2.official_full_name FROM `social-media` AS T1 INNER JOIN current AS T2 ON T1.bioguide = T2.bioguide_id WHERE T1.facebook IS NOT NULL AND (T1.instagram IS NULL OR T1.instagram = '') LIMIT 10",
-  "original_evidence": "have a YouTube account but no Instagram account refers to facebook is not null and (instagram is null or instagram = '')",
   "second_judge": "glm-5.3-flash agrees"
  },
  {
@@ -36729,16 +36320,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 8347,
-  "db_id": "mondial_geo",
-  "question": "Which are the 2 rivers located at Belgrade city? Which river is longer and how by much?",
-  "evidence": "",
-  "SQL": "WITH belgrade_rivers AS (\n    SELECT DISTINCT l.River AS river, r.Length AS length\n    FROM located l\n    JOIN river r ON r.Name = l.River\n    WHERE l.City = 'Belgrade'\n      AND l.River IS NOT NULL\n)\nSELECT\n    a.river AS river1,\n    b.river AS river2,\n    CASE WHEN a.length >= b.length THEN a.river ELSE b.river END AS longer_river,\n    ABS(a.length - b.length) AS length_difference\nFROM belgrade_rivers a\nJOIN belgrade_rivers b ON a.river < b.river\nLIMIT 1",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T1.Name, T1.Length FROM river AS T1 INNER JOIN located AS T2 ON T1.Name = T2.River INNER JOIN city AS T3 ON T3.Name = T2.City WHERE T3.Name = 'Belgrade'",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 8348,
   "db_id": "mondial_geo",
   "question": "Which nations have a 100% Spanish-speaking population?",
@@ -37482,16 +37063,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 8459,
-  "db_id": "mondial_geo",
-  "question": "What proportion of rivers have a length of more than 3,000 miles? Please provide the name of a Russian river that is more than 3,000 miles long.",
-  "evidence": "Proportion of rivers with lengths greater than 3,000 miles = [(Total number of rivers with lengths greater than 3,000 miles) / (Total number of rivers)] * 100%",
-  "SQL": "SELECT\n  (SELECT COUNT(*) FROM river WHERE Length > 3000) * 100.0 /\n  (SELECT COUNT(*) FROM river) AS Proportion,\n  (SELECT r.Name\n   FROM river r\n   JOIN geo_river gr ON gr.River = r.Name\n   JOIN country c ON c.Code = gr.Country\n   WHERE c.Name = 'Russia'\n     AND r.Length > 3000\n   LIMIT 1) AS RussianRiver",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT CAST(SUM(CASE WHEN T1.Length > 3000 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.Name) FROM river AS T1 INNER JOIN located AS T2 ON T1.Name = T2.River INNER JOIN country AS T3 ON T3.Code = T2.Country",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 8460,
   "db_id": "mondial_geo",
   "question": "What is the full name of ABEDA and when was it established?",
@@ -37934,14 +37505,6 @@
   "question": "In which year was the film with the highest replacement cost released?",
   "evidence": "highest replacement_cost refers to Max (replacement_cost); year refers to release_year",
   "SQL": "SELECT DISTINCT release_year FROM film WHERE replacement_cost = ( SELECT MAX(replacement_cost) FROM film )",
-  "label_source": "gold"
- },
- {
-  "qid": 9114,
-  "db_id": "movie_3",
-  "question": "Please list the titles of the top 3 films with the highest replacement cost.",
-  "evidence": "highest replacement_cost refers to Max (replacement_cost); film refers to title",
-  "SQL": "SELECT title FROM film WHERE replacement_cost = ( SELECT MAX(replacement_cost) FROM film ) LIMIT 3",
   "label_source": "gold"
  },
  {
@@ -38581,14 +38144,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 9202,
-  "db_id": "movie_3",
-  "question": "Among the films with the longest duration, list any five title with their descriptions and special features.",
-  "evidence": "longest duration of film refers to Max(length)",
-  "SQL": "SELECT title, description, special_features FROM film WHERE length = ( SELECT MAX(length) FROM film ) LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 9203,
   "db_id": "movie_3",
   "question": "How many films rented on 26th May, 2005 were returned on 30th May, 2005?",
@@ -38647,14 +38202,6 @@
   "evidence": "\"Horror\" is the name of category; PG-13 rated refers to rating = 'PG-13'",
   "SQL": "SELECT COUNT(T1.film_id) FROM film AS T1 INNER JOIN film_category AS T2 ON T1.film_id = T2.film_id INNER JOIN category AS T3 ON T2.category_id = T3.category_id WHERE T3.name = 'Horror' AND T1.rating = 'PG-13'",
   "label_source": "gold"
- },
- {
-  "qid": 9213,
-  "db_id": "movie_3",
-  "question": "Write down any five film names under the documentary category.",
-  "evidence": "\"Documentary\" is the name of category; film name refers to title",
-  "SQL": "SELECT T1.title FROM film AS T1 INNER JOIN film_category AS T2 ON T1.film_id = T2.film_id INNER JOIN category AS T3 ON T2.category_id = T3.category_id WHERE T3.name = 'Documentary' LIMIT 5",
-  "label_source": "gold_judged"
  },
  {
   "qid": 9214,
@@ -39100,14 +38647,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 9287,
-  "db_id": "movie_3",
-  "question": "Please list three types of film along with their IDs and the latest update.",
-  "evidence": "types of film refers to the name of a category; IDs refers to category_id; latest update refers to last_update.",
-  "SQL": "SELECT DISTINCT name, category_id, last_update FROM category LIMIT 3",
-  "label_source": "gold_judged"
- },
- {
   "qid": 9289,
   "db_id": "movie_3",
   "question": "What is the rental price per day for Airplane Sierra?",
@@ -39145,14 +38684,6 @@
   "question": "What is the category of the film Agent Truman?",
   "evidence": "'Agent Truman' is a title of a film; category refers to name",
   "SQL": "SELECT T3.name FROM film AS T1 INNER JOIN film_category AS T2 ON T1.film_id = T2.film_id INNER JOIN category AS T3 ON T2.category_id = T3.category_id WHERE T1.title = 'AGENT TRUMAN'",
-  "label_source": "gold"
- },
- {
-  "qid": 9294,
-  "db_id": "movie_3",
-  "question": "Please list the titles of any three action films.",
-  "evidence": "action is a name of category",
-  "SQL": "SELECT T1.title FROM film AS T1 INNER JOIN film_category AS T2 ON T1.film_id = T2.film_id INNER JOIN category AS T3 ON T2.category_id = T3.category_id WHERE T3.name = 'Action' LIMIT 3",
   "label_source": "gold"
  },
  {
@@ -39828,16 +39359,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 9389,
-  "db_id": "movie_3",
-  "question": "List at least 10 films that the customers can rent for more than 5 days.",
-  "evidence": "film refers to title; rent for more than 5 days refers to rental_duration > 5",
-  "SQL": "SELECT title\nFROM film\nWHERE rental_duration > 5\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T.title FROM ( SELECT T1.title, COUNT(T3.customer_id) AS num FROM film AS T1 INNER JOIN inventory AS T2 ON T1.film_id = T2.film_id INNER JOIN rental AS T3 ON T2.inventory_id = T3.inventory_id WHERE T1.rental_duration > 5 GROUP BY T1.title ) AS T WHERE T.num > 10",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 9390,
   "db_id": "movie_3",
   "question": "List all the cities that belong to United Arab Emirates.",
@@ -40283,14 +39804,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT T2.movieid FROM actors AS T1 INNER JOIN movies2actors AS T2 ON T1.actorid = T2.actorid GROUP BY T2.actorid ORDER BY AVG(T1.a_quality) DESC LIMIT 5",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 2273,
-  "db_id": "movielens",
-  "question": "List down 5 non English adventure movies from UK?",
-  "evidence": "not English refers to isEnglish = 'F'; UK is a country",
-  "SQL": "SELECT T1.movieid FROM movies2directors AS T1 INNER JOIN movies AS T2 ON T1.movieid = T2.movieid WHERE T2.country = 'UK' AND T1.genre = 'Adventure' AND T2.isEnglish = 'F' LIMIT 5",
-  "label_source": "gold"
  },
  {
   "qid": 2276,
@@ -44238,22 +43751,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 3828,
-  "db_id": "public_review_platform",
-  "question": "Please state any three business numbers in AZ state that have received the \"Great experience\" review stars.",
-  "evidence": "business numbers refers to business_id; great experience review stars refers to review_stars = 5;",
-  "SQL": "SELECT DISTINCT T2.business_id FROM Reviews AS T1 INNER JOIN Business AS T2 ON T1.business_id = T2.business_id WHERE T2.state LIKE 'AZ' AND T1.review_stars = 5 LIMIT 3",
-  "label_source": "gold"
- },
- {
-  "qid": 3829,
-  "db_id": "public_review_platform",
-  "question": "Please name one attribute that business number 2 does not have.",
-  "evidence": "business number refers to business_id; business_id = 2; does not have refers to attribute_value = 'none';",
-  "SQL": "SELECT T1.attribute_name FROM Attributes AS T1 INNER JOIN Business_Attributes AS T2 ON T1.attribute_id = T2.attribute_id WHERE T2.attribute_value LIKE 'none' LIMIT 1",
-  "label_source": "gold"
- },
- {
   "qid": 3830,
   "db_id": "public_review_platform",
   "question": "How many \"cool\" compliments did user number 33 receive?",
@@ -44296,14 +43793,6 @@
   "question": "How many businesses are there in Scottsdale city under the category of \"Beauty & Spas\"?",
   "evidence": "category refers to category_name;",
   "SQL": "SELECT COUNT(T2.business_id) FROM Categories AS T1 INNER JOIN Business_Categories AS T2 ON T1.category_id = T2.category_id INNER JOIN Business AS T3 ON T2.business_id = T3.business_id WHERE T3.city LIKE 'Scottsdale' AND T1.category_name LIKE 'Beauty & Spas'",
-  "label_source": "gold"
- },
- {
-  "qid": 3835,
-  "db_id": "public_review_platform",
-  "question": "Please list any two user numbers that have an \"Uber\" number of cute compliments.",
-  "evidence": "user numbers refers to user_id; Uber number refers to number_of_compliments = 'Uber'; cute compliments refers to compliment_type = 'cute';",
-  "SQL": "SELECT T1.user_id FROM Users_Compliments AS T1 INNER JOIN Compliments AS T2 ON T1.compliment_id = T2.compliment_id WHERE T1.number_of_compliments LIKE 'Uber' AND T2.compliment_type LIKE 'cute' LIMIT 2",
   "label_source": "gold"
  },
  {
@@ -45047,16 +44536,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 3937,
-  "db_id": "public_review_platform",
-  "question": "List at least 10 users ID that has 4 as an average ratings of all reviews sent.",
-  "evidence": "4 as an average rating refers to user_average_stars = 4",
-  "SQL": "SELECT user_id\nFROM Users\nWHERE CAST(user_average_stars AS REAL) = 4.0\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT COUNT(user_id) FROM Users WHERE user_average_stars = 4 LIMIT 10",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 3938,
   "db_id": "public_review_platform",
   "question": "What city does the business have a business hour from 10 am to 12 pm on Sunday?",
@@ -45367,14 +44846,6 @@
   "question": "Among the stopped businesses in San Tan Valley city, list down the user ID and review length of who had great experience.",
   "evidence": "stop businesses refers to active = 'false'; great experience refers to review_stars = 5\n\n",
   "SQL": "SELECT T2.user_id, T2.review_length FROM Business AS T1 INNER JOIN Reviews AS T2 ON T1.business_id = T2.business_id WHERE T1.city = 'San Tan Valley' AND T1.active = 'false' AND T2.review_stars = 5",
-  "label_source": "gold"
- },
- {
-  "qid": 3981,
-  "db_id": "public_review_platform",
-  "question": "Under the category name of \"Coffee & Tea\", mention any 5 business ID , their state and city.",
-  "evidence": "",
-  "SQL": "SELECT T2.business_id, T3.state, T3.city FROM Categories AS T1 INNER JOIN Business_Categories AS T2 ON T1.category_id = T2.category_id INNER JOIN Business AS T3 ON T2.business_id = T3.business_id WHERE T1.category_name = 'Coffee & Tea' LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -46002,22 +45473,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 4074,
-  "db_id": "public_review_platform",
-  "question": "List any five of user ID who became elite user in 2006.",
-  "evidence": "year_id = '2006';",
-  "SQL": "SELECT user_id FROM Elite WHERE year_id = 2006 LIMIT 5",
-  "label_source": "gold"
- },
- {
-  "qid": 4075,
-  "db_id": "public_review_platform",
-  "question": "Write down the any five of ID and name of category that starts with alphabet \"P\".",
-  "evidence": "category that starts with alphabet \"P\" refers to category_name like 'P%';",
-  "SQL": "SELECT category_id, category_name FROM Categories WHERE category_name LIKE 'P%' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 4076,
   "db_id": "public_review_platform",
   "question": "Provide the list of user ID along with review star of which has the review length of medium with business ID of 35.",
@@ -46049,14 +45504,6 @@
   "question": "Mention the user ID and their year of joining Yelp who had great experience on business ID 143.",
   "evidence": "year of joining Yelp refers to user_yelping_since_year; great experience refers to Reviews where review_stars = 5;",
   "SQL": "SELECT T2.user_id, T2.user_yelping_since_year FROM Reviews AS T1 INNER JOIN Users AS T2 ON T1.user_id = T2.user_id WHERE T1.business_id = 143 AND T1.review_stars = 5",
-  "label_source": "gold"
- },
- {
-  "qid": 4080,
-  "db_id": "public_review_platform",
-  "question": "Among the user ID with number in compliment of uber on profile, list any 5 user ID and the year when they join Yelp.",
-  "evidence": "when join Yelp refers to user_yelping_since_year; compliment_type = 'profile'; number_of_compliments = 'Uber';",
-  "SQL": "SELECT T3.user_id, T3.user_yelping_since_year FROM Compliments AS T1 INNER JOIN Users_Compliments AS T2 ON T1.compliment_id = T2.compliment_id INNER JOIN Users AS T3 ON T2.user_id = T3.user_id WHERE T1.compliment_type = 'profile' AND T2.number_of_compliments = 'Uber' LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -48204,14 +47651,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 6729,
-  "db_id": "retails",
-  "question": "List any five parts name in Medium Plated Brass.",
-  "evidence": "p_type = 'MEDIUM PLATED BRASS'; parts name refer to p_name;",
-  "SQL": "SELECT p_name FROM part WHERE p_type = 'MEDIUM PLATED BRASS' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 6730,
   "db_id": "retails",
   "question": "Among the orders shipped in November, 1998 by air, how many orders were urgent?",
@@ -48708,14 +48147,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 6800,
-  "db_id": "retails",
-  "question": "Please list any three line item numbers that have 10% off.",
-  "evidence": "line item number refers to l_linenumber; 10% off refers to l_discount = 0.1",
-  "SQL": "SELECT l_linenumber FROM lineitem WHERE l_discount = 0.1 LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 6801,
   "db_id": "retails",
   "question": "How many of the line items that have a quantity greater than 40 have been shipped by air?",
@@ -48748,14 +48179,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 6805,
-  "db_id": "retails",
-  "question": "Please list any three customers with debt.",
-  "evidence": "customer refers to c_name; with debt refers to c_acctbal < 0",
-  "SQL": "SELECT c_name FROM customer WHERE c_acctbal < 0 LIMIT 3",
-  "label_source": "gold"
- },
- {
   "qid": 6807,
   "db_id": "retails",
   "question": "What is the difference between the number of returned items and not returned items with the full price of under 16947.7?",
@@ -48764,22 +48187,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT SUM(IIF(l_returnflag = 'A', 1, 0)) - SUM(IIF(l_returnflag = 'N', 1, 0)) AS diff FROM lineitem WHERE l_extendedprice < 16947.7",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 6809,
-  "db_id": "retails",
-  "question": "Please name any three parts that have an available quantity of more than 9998.",
-  "evidence": "part name refers to p_name; an available quantity of more than 9998 refers to ps_availqty > 9998",
-  "SQL": "SELECT T1.p_name FROM part AS T1 INNER JOIN partsupp AS T2 ON T1.p_partkey = T2.ps_partkey WHERE T2.ps_availqty > 9998 LIMIT 3",
-  "label_source": "gold"
- },
- {
-  "qid": 6810,
-  "db_id": "retails",
-  "question": "Please list any two parts that come with the wrap bag container and have a supply cost of under 10.",
-  "evidence": "part name refers to p_name; wrap bag container refers to p_container = 'WRAP BAG'; supply cost of under 10 refers to ps_supplycost < 10",
-  "SQL": "SELECT T1.p_name FROM part AS T1 INNER JOIN partsupp AS T2 ON T1.p_partkey = T2.ps_partkey WHERE T2.ps_supplycost < 10 AND T1.p_container = 'WRAP BAG' LIMIT 2",
-  "label_source": "gold"
  },
  {
   "qid": 6811,
@@ -51347,14 +50754,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 3014,
-  "db_id": "shakespeare",
-  "question": "List down any 5 titles in the history genre.",
-  "evidence": "in the history genre refers to GenreType = 'History'",
-  "SQL": "SELECT Title FROM works WHERE GenreType = 'History' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 3015,
   "db_id": "shakespeare",
   "question": "How many scenes are there in Act 5 of work ID 9?",
@@ -51528,14 +50927,6 @@
   "question": "What are the character names in paragraph 3?",
   "evidence": "character names refers to CharName; paragraph 3 refers to ParagraphNum = 3",
   "SQL": "SELECT DISTINCT T1.CharName FROM characters AS T1 INNER JOIN paragraphs AS T2 ON T1.id = T2.character_id WHERE T2.ParagraphNum = 3",
-  "label_source": "gold"
- },
- {
-  "qid": 3042,
-  "db_id": "shakespeare",
-  "question": "Please list any two character names in chapter 18708.",
-  "evidence": "character names refers to CharName; chapter 18708 refers to chapter_id = 18708",
-  "SQL": "SELECT T1.CharName FROM characters AS T1 INNER JOIN paragraphs AS T2 ON T1.id = T2.character_id WHERE T2.chapter_id = 18708 LIMIT 2",
   "label_source": "gold"
  },
  {
@@ -53395,14 +52786,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 4267,
-  "db_id": "simpson_episodes",
-  "question": "Please list two people who are the nominees for the \"Outstanding Voice-Over Performance\" award for season 20.",
-  "evidence": "season 20 refers to episode_id LIKE 'S20%'",
-  "SQL": "SELECT person FROM Award WHERE result = 'Nominee' AND award = 'Outstanding Voice-Over Performance' AND episode_id LIKE 'S20%' LIMIT 2;",
-  "label_source": "gold"
- },
- {
   "qid": 4268,
   "db_id": "simpson_episodes",
   "question": "How many executive producers are the nominees for the award of \"Outstanding Animated Program (For Programming Less Than One Hour)\"?",
@@ -53433,16 +52816,6 @@
   "evidence": "prospective recipients refers to result = 'Nominee'",
   "SQL": "SELECT COUNT(*) FROM Award WHERE award = 'Animation' AND result = 'Nominee';",
   "label_source": "gold"
- },
- {
-  "qid": 4272,
-  "db_id": "simpson_episodes",
-  "question": "Please list any three episodes that have an excellent rating.",
-  "evidence": "an excellent rating refers to 7 < rating < = 10",
-  "SQL": "SELECT episode_id, title\nFROM Episode\nWHERE rating > 7 AND rating <= 10\nLIMIT 3",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT title FROM Episode WHERE rating BETWEEN 7 AND 10 LIMIT 3;",
-  "second_judge": "glm-5.3-flash agrees"
  },
  {
   "qid": 4273,
@@ -53476,14 +52849,6 @@
   "question": "What are the keywords of the episode \"Take My Life, Please\"?",
   "evidence": "episode \"Take My Life, Please\" refers to title = 'Take My Life, Please'",
   "SQL": "SELECT T2.keyword FROM Episode AS T1 INNER JOIN Keyword AS T2 ON T1.episode_id = T2.episode_id WHERE T1.title = 'Take My Life, Please';",
-  "label_source": "gold"
- },
- {
-  "qid": 4278,
-  "db_id": "simpson_episodes",
-  "question": "Please provide any two episodes' names that have the same keyword of \"1930s to 2020s\".",
-  "evidence": "",
-  "SQL": "SELECT T1.title FROM Episode AS T1 INNER JOIN Keyword AS T2 ON T1.episode_id = T2.episode_id WHERE T2.keyword = '1930s to 2020s' LIMIT 2;",
   "label_source": "gold"
  },
  {
@@ -54931,24 +54296,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 4393,
-  "db_id": "student_loan",
-  "question": "List 10 students that have no due payments and are not males.",
-  "evidence": "no due payments refers to bool = 'neg'; not males refers to not in male table",
-  "SQL": "SELECT p.name\nFROM person p\nJOIN no_payment_due n ON n.name = p.name\nWHERE n.bool = 'neg'\n  AND p.name NOT IN (SELECT name FROM male)\nLIMIT 10",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT T1.name FROM no_payment_due AS T1 INNER JOIN person AS T2 ON T1.`name` = T2.`name` WHERE T2.`name` NOT IN ( SELECT name FROM male ) AND T1.bool = 'neg'",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 4394,
-  "db_id": "student_loan",
-  "question": "Name 5 students with due payments that are enlisted alongside which organization they were enlisted.",
-  "evidence": "with due payments refers to bool = 'pos'; organization refers to organ",
-  "SQL": "SELECT T2.organ, T1.name FROM no_payment_due AS T1 INNER JOIN enlist AS T2 ON T1.`name` = T2.`name` WHERE T1.bool = 'pos' LIMIT 5",
-  "label_source": "gold_judged"
- },
- {
   "qid": 4395,
   "db_id": "student_loan",
   "question": "Name all disabled students that are enrolled in SMC.",
@@ -55522,14 +54869,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 4471,
-  "db_id": "student_loan",
-  "question": "List at least 10 students who have no payment due and are enlisted in Fire Department organization.",
-  "evidence": "no payment due refers to bool = 'neg'; organization refers to organ; organ = 'fire_department';",
-  "SQL": "SELECT T1.name FROM no_payment_due AS T1 INNER JOIN enlist AS T2 ON T2.name = T1.name WHERE T1.bool = 'neg' AND T2.organ = 'fire_department' LIMIT 10",
-  "label_source": "gold"
- },
- {
   "qid": 4472,
   "db_id": "student_loan",
   "question": "How many female students are enlisted in the Navy organization?",
@@ -55552,16 +54891,6 @@
   "evidence": "have payment due refers to bool = 'pos';",
   "SQL": "SELECT COUNT(T1.name) FROM no_payment_due AS T1 INNER JOIN unemployed AS T2 ON T2.name = T1.name WHERE T1.bool = 'pos'",
   "label_source": "gold"
- },
- {
-  "qid": 4475,
-  "db_id": "student_loan",
-  "question": "List at least 5 students who have payment due and are enlisted in Peace Corps organization?",
-  "evidence": "have payment due refers to bool = 'pos'; organization refers to organ; organ = 'peace_corps';",
-  "SQL": "SELECT T1.name FROM no_payment_due AS T1 INNER JOIN enlist AS T2 ON T2.name = T1.name WHERE T2.organ = 'peace_corps' AND T1.bool = 'pos' LIMIT 5",
-  "label_source": "gold_judged+fixed_evidence",
-  "original_evidence": "have payment due refers to bool = 'pos'; organization refers to organ; organ = 'Peace Corps';",
-  "second_judge": "glm-5.3-flash agrees"
  },
  {
   "qid": 4476,
@@ -55644,14 +54973,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 4489,
-  "db_id": "student_loan",
-  "question": "List any five female students' names who enlisted for the air force.",
-  "evidence": "female students refers to enlist.name who are NOT in male.name; air force refers to organ = 'air_force';",
-  "SQL": "SELECT T1.name FROM enlist AS T1 LEFT JOIN male AS T2 ON T2.name = T1.name WHERE T2.name IS NULL AND T1.organ = 'air_force' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 4490,
   "db_id": "student_loan",
   "question": "Calculate the number of students who are not disabled.",
@@ -55668,27 +54989,11 @@
   "label_source": "gold_judged"
  },
  {
-  "qid": 4492,
-  "db_id": "student_loan",
-  "question": "Among the students with disabilities, list any five students' names who are unemployed.",
-  "evidence": "students with disabilities who are unemployed refers to disabled.name who are IN unemployed.name;",
-  "SQL": "SELECT T1.name FROM disabled AS T1 INNER JOIN unemployed AS T2 ON T2.name = T1.name LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 4493,
   "db_id": "student_loan",
   "question": "How many unemployed students filed for bankruptcy?",
   "evidence": "unemployed students who filed for bankruptcy refers to unemployed.name who are IN filed_for_bankrupcy.name;",
   "SQL": "SELECT COUNT(T1.name) FROM unemployed AS T1 INNER JOIN filed_for_bankrupcy AS T2 ON T2.name = T1.name",
-  "label_source": "gold"
- },
- {
-  "qid": 4494,
-  "db_id": "student_loan",
-  "question": "Among the students who have been absent for four months, provide any five students' names and enlisted organizations.",
-  "evidence": "absent for four months refers to month = 4; enlisted organizations refers to organ;",
-  "SQL": "SELECT T2.name, T2.organ FROM longest_absense_from_school AS T1 INNER JOIN enlist AS T2 ON T2.name = T1.name WHERE T1.month = 4 LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -55705,14 +55010,6 @@
   "question": "Provide the enlisted organizations of student160 and status of his/her payment due.",
   "evidence": "enlisted organizations refers to organ; student160 is a name of student; status of his or her payment due is mentioned in no_payment_due; bool = 'pos' means the student has payment due; bool = 'neg' means the student has no payment due;",
   "SQL": "SELECT T1.organ, T2.bool FROM enlist AS T1 INNER JOIN no_payment_due AS T2 ON T2.name = T1.name WHERE T1.name = 'student160'",
-  "label_source": "gold"
- },
- {
-  "qid": 4497,
-  "db_id": "student_loan",
-  "question": "List any ten male students who enlisted for foreign legion.",
-  "evidence": "male students are mentioned in male.name; foreign legion refers to organ = 'foreign_legion';",
-  "SQL": "SELECT T1.name FROM enlist AS T1 INNER JOIN male AS T2 ON T2.name = T1.name WHERE T1.organ = 'foreign_legion' LIMIT 10",
   "label_source": "gold"
  },
  {
@@ -56468,27 +55765,11 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 2368,
-  "db_id": "superstore",
-  "question": "Name 10 products that were shipped first class from the East region.",
-  "evidence": "shipped first class refers to \"Ship Mode\" = 'First Class'; Region = 'East'",
-  "SQL": "SELECT T2.`Product Name` FROM east_superstore AS T1 INNER JOIN product AS T2 ON T1.`Product ID` = T2.`Product ID` WHERE T1.`Ship Mode` = 'First Class' AND T2.Region = 'East' LIMIT 10",
-  "label_source": "gold"
- },
- {
   "qid": 2369,
   "db_id": "superstore",
   "question": "List the products ordered by Becky Martin around the Central region.",
   "evidence": "ordered by Becky Martin refers to \"Customer Name\" = 'Becky Martin'; Region = 'Central'; products refers to \"Product Name\"",
   "SQL": "SELECT DISTINCT T3.`Product Name` FROM people AS T1 INNER JOIN central_superstore AS T2 ON T1.`Customer ID` = T2.`Customer ID` INNER JOIN product AS T3 ON T3.`Product ID` = T2.`Product ID` WHERE T1.`Customer Name` = 'Becky Martin' AND T3.Region = 'Central'",
-  "label_source": "gold"
- },
- {
-  "qid": 2370,
-  "db_id": "superstore",
-  "question": "List 5 customers in the West region who had their item shipped 'Second Class.'",
-  "evidence": "shipped 'Second Class.' refers to \"Ship Mode\" = 'Second Class'; customers refers to \"Customer Name\"; Region = 'West'",
-  "SQL": "SELECT DISTINCT T2.`Customer Name` FROM west_superstore AS T1 INNER JOIN people AS T2 ON T1.`Customer ID` = T2.`Customer ID` WHERE T1.Region = 'West' AND T1.`Ship Mode` = 'Second Class' LIMIT 5",
   "label_source": "gold"
  },
  {
@@ -56959,16 +56240,6 @@
   "SQL": "SELECT COUNT(DISTINCT \"Order ID\")\nFROM (\n    SELECT \"Order ID\", \"Ship Mode\", Quantity FROM central_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Ship Mode\", Quantity FROM east_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Ship Mode\", Quantity FROM south_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Ship Mode\", Quantity FROM west_superstore\n)\nWHERE Quantity > 5\n  AND \"Ship Mode\" = 'First Class'",
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT COUNT(DISTINCT `Order ID`) FROM central_superstore WHERE Quantity > 5 AND `Ship Mode` = 'First Class'",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 2430,
-  "db_id": "superstore",
-  "question": "Please list any three orders that caused a loss to the company.",
-  "evidence": "caused a loss to the company refers to Profit < 0",
-  "SQL": "SELECT DISTINCT \"Order ID\"\nFROM (\n    SELECT \"Order ID\", Profit FROM central_superstore\n    UNION ALL\n    SELECT \"Order ID\", Profit FROM east_superstore\n    UNION ALL\n    SELECT \"Order ID\", Profit FROM south_superstore\n    UNION ALL\n    SELECT \"Order ID\", Profit FROM west_superstore\n)\nWHERE Profit < 0\nLIMIT 3",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT `Order ID` FROM central_superstore WHERE Profit < 0 LIMIT 3",
   "second_judge": "glm-5.3-flash agrees"
  },
  {
@@ -59082,14 +58353,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 3390,
-  "db_id": "video_games",
-  "question": "Provide any five games and release year under the sports genre.",
-  "evidence": "game refers to game_name; under the sports genre refers to genre_name = 'Sports'",
-  "SQL": "SELECT T3.game_name, T1.release_year FROM game_platform AS T1 INNER JOIN game_publisher AS T2 ON T1.game_publisher_id = T2.id INNER JOIN game AS T3 ON T2.game_id = T3.id INNER JOIN genre AS T4 ON T3.genre_id = T4.id WHERE T4.genre_name = 'Sports' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 3391,
   "db_id": "video_games",
   "question": "Mention the genre of the 2Xtreme.",
@@ -59950,14 +59213,6 @@
   "question": "Calculate the total number of sales in North America.",
   "evidence": "total number of sales = MULTIPLY(SUM(num_sales), 100000); North America refers to region_name = 'North America';",
   "SQL": "SELECT SUM(T2.num_sales) * 100000 AS nums FROM region AS T1 INNER JOIN region_sales AS T2 ON T1.id = T2.region_id WHERE T1.region_name = 'North America'",
-  "label_source": "gold"
- },
- {
-  "qid": 3500,
-  "db_id": "video_games",
-  "question": "List down at least five publishers of the games with number of sales less than 10000.",
-  "evidence": "publishers refers to publisher_name; number of sales less than 10000 refers to num_sales < 0.1;",
-  "SQL": "SELECT T.publisher_name FROM ( SELECT DISTINCT T5.publisher_name FROM region AS T1 INNER JOIN region_sales AS T2 ON T1.id = T2.region_id INNER JOIN game_platform AS T3 ON T2.game_platform_id = T3.id INNER JOIN game_publisher AS T4 ON T3.game_publisher_id = T4.id INNER JOIN publisher AS T5 ON T4.publisher_id = T5.id WHERE T1.region_name = 'North America' AND T2.num_sales * 100000 < 10000 LIMIT 5 ) t",
   "label_source": "gold"
  },
  {
@@ -62282,16 +61537,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 7337,
-  "db_id": "works_cycles",
-  "question": "Please provide the IDs of any three AdventureWorks product subcategories.",
-  "evidence": "",
-  "SQL": "SELECT ProductSubcategoryID\nFROM ProductSubcategory\nLIMIT 3",
-  "label_source": "relabel_deepseek_majority",
-  "original_SQL": "SELECT DISTINCT ProductCategoryID FROM ProductSubcategory LIMIT 3",
-  "second_judge": "glm-5.3-flash agrees"
- },
- {
   "qid": 7338,
   "db_id": "works_cycles",
   "question": "What are the differences between the 288th salesperson's predicted annual sales and his or her actual sales thus far?",
@@ -62359,14 +61604,6 @@
   "question": "Which work order transaction number has the highest product quantity?",
   "evidence": "work order transaction refers to TransactionType = 'W';",
   "SQL": "SELECT TransactionID FROM TransactionHistory WHERE TransactionType = 'W' ORDER BY Quantity DESC LIMIT 1",
-  "label_source": "gold"
- },
- {
-  "qid": 7348,
-  "db_id": "works_cycles",
-  "question": "Please list any 3 vendors that are not recommended by Adventure Works.",
-  "evidence": "not recommended refers to PreferredVendorStatus = 0;",
-  "SQL": "SELECT Name FROM Vendor WHERE PreferredVendorStatus = 0 LIMIT 3",
   "label_source": "gold"
  },
  {
@@ -62470,14 +61707,6 @@
   "evidence": "12th business refers to BusinessEntityID = 12;",
   "SQL": "SELECT T1.AddressLine1 FROM Address AS T1 INNER JOIN BusinessEntityAddress AS T2 ON T1.AddressID = T2.AddressID WHERE T2.BusinessEntityID = 12",
   "label_source": "gold"
- },
- {
-  "qid": 7363,
-  "db_id": "works_cycles",
-  "question": "Please list any three businesses with their IDs that are located in Dallas City.",
-  "evidence": "business with ther ID refers to BusinessEntityID",
-  "SQL": "SELECT T2.BusinessEntityID FROM Address AS T1 INNER JOIN BusinessEntityAddress AS T2 ON T1.AddressID = T2.AddressID WHERE T1.City = 'Dallas' LIMIT 3",
-  "label_source": "gold_judged"
  },
  {
   "qid": 7364,
@@ -63248,14 +62477,6 @@
   "second_judge": "glm-5.3-flash agrees"
  },
  {
-  "qid": 7820,
-  "db_id": "world",
-  "question": "List any five countries which use English as an official language.",
-  "evidence": "English as an official language refers to `Language` = 'English' AND IsOfficial = 'T';",
-  "SQL": "SELECT T1.Name FROM Country AS T1 INNER JOIN CountryLanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.IsOfficial = 'T' LIMIT 5",
-  "label_source": "gold"
- },
- {
   "qid": 7821,
   "db_id": "world",
   "question": "Calculate the average population per city in Karnataka district.",
@@ -63326,14 +62547,6 @@
   "label_source": "relabel_deepseek_majority",
   "original_SQL": "SELECT T1.Name, T1.Capital, T2.Language FROM Country AS T1 INNER JOIN CountryLanguage AS T2 ON T1.Code = T2.CountryCode INNER JOIN City AS T3 ON T1.Code = T3.CountryCode WHERE T2.IsOfficial = 'T' ORDER BY T1.LifeExpectancy DESC LIMIT 1",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 7830,
-  "db_id": "world",
-  "question": "List any five countries which use English as an official language.",
-  "evidence": "English as an official language refers to `Language` = 'English' AND IsOfficial = 'T';",
-  "SQL": "SELECT T1.Name FROM Country AS T1 INNER JOIN CountryLanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.IsOfficial = 'T' LIMIT 5",
-  "label_source": "gold"
  },
  {
   "qid": 7831,
@@ -63853,14 +63066,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 7907,
-  "db_id": "world",
-  "question": "What is the GNP of the country where district \"Entre Rios\" belongs?",
-  "evidence": "",
-  "SQL": "SELECT T2.GNP FROM City AS T1 INNER JOIN Country AS T2 ON T1.CountryCode = T2.Code WHERE T1.District = 'Entre Rios' LIMIT 1",
-  "label_source": "gold"
- },
- {
   "qid": 7908,
   "db_id": "world",
   "question": "What is the local name of the country where \"The Valley\" city belongs?",
@@ -64036,14 +63241,6 @@
   "original_SQL": "SELECT DISTINCT T1.CountryCode, T2.CountryName FROM Country AS T1 INNER JOIN Indicators AS T2 ON T1.CountryCode = T2.CountryCode WHERE T1.IncomeGroup = 'High income: nonOECD'",
   "original_evidence": "high income: non-OECD' refer to IncomeGroup;",
   "second_judge": "glm-5.3-flash agrees"
- },
- {
-  "qid": 2161,
-  "db_id": "world_development_indicators",
-  "question": "List down 10 country codes and it's short names.",
-  "evidence": "",
-  "SQL": "SELECT CountryCode, ShortName FROM Country LIMIT 10",
-  "label_source": "gold"
  },
  {
   "qid": 2162,
@@ -64280,14 +63477,6 @@
   "label_source": "gold"
  },
  {
-  "qid": 2198,
-  "db_id": "world_development_indicators",
-  "question": "Please provide full name of any two countries using special trade system.",
-  "evidence": "full name refers to longname; using special trade system refers to systemoftrade = 'Special trade system'",
-  "SQL": "SELECT LongName FROM Country WHERE SystemOfTrade = 'Special trade system' LIMIT 2",
-  "label_source": "gold"
- },
- {
   "qid": 2199,
   "db_id": "world_development_indicators",
   "question": "Which country has had the highest proportion of CO2 emissions from transport?",
@@ -64353,14 +63542,6 @@
   "question": "From 1961 to 1980, what was the highest percentage of land used for agriculture in the Republic of Benin?",
   "evidence": "from 1961 to 1980 refers to year between '1961' and '1980'; the highest percentage of land used for agriculture refers to max(value where IndicatorName = 'Agricultural land (% of land area)'); in the Republic of Benin refers to longname = 'Republic of Benin'",
   "SQL": "SELECT MAX(T1.Value) FROM Indicators AS T1 INNER JOIN Country AS T2 ON T1.CountryCode = T2.CountryCode WHERE T1.Year >= 1961 AND T1.Year < 1981 AND T1.IndicatorName LIKE 'Agricultural land (% of land area)' AND T2.LongName = 'Republic of Benin'",
-  "label_source": "gold"
- },
- {
-  "qid": 2208,
-  "db_id": "world_development_indicators",
-  "question": "Please list the full names of any three countries that have their series code with a description of UN Energy Statistics (2014).",
-  "evidence": "full name refers to longname",
-  "SQL": "SELECT DISTINCT T2.LongName FROM CountryNotes AS T1 INNER JOIN Country AS T2 ON T1.Countrycode = T2.CountryCode WHERE T1.Description = 'Sources: UN Energy Statistics (2014)' LIMIT 3",
   "label_source": "gold"
  },
  {
