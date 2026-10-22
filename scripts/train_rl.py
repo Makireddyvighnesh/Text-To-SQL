@@ -109,5 +109,11 @@ async def cli_main(cfg: CLIConfig):
 
 
 if __name__ == "__main__":
+    # The cookbook writes HTML rollout traces with the platform default encoding; on Windows (cp1252) a single
+    # non-Latin character in a model answer crashes training. Re-run under Python's UTF-8 mode if needed.
+    if not sys.flags.utf8_mode:
+        import subprocess
+
+        sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
     load_dotenv()
     asyncio.run(cli_main(chz.entrypoint(CLIConfig)))
