@@ -329,10 +329,15 @@ def phase_crosscheck():
             reason = f"second_judge_disagrees_relabel ({g['verdict']})"
         elif src.startswith("gold_judged") and g["verdict"] not in ("gold_correct", "both_acceptable"):
             reason = f"second_judge_disagrees_gold ({g['verdict']})"
-        elif src.endswith("fixed_evidence") and not g["evidence_problem"]:
-            reason = "second_judge_sees_no_evidence_problem"
         else:
+            if src.endswith("fixed_evidence") and not g["evidence_problem"]:
+                # SQL change confirmed but the evidence edit is not: keep the original evidence
+                c["evidence"] = c.pop("original_evidence")
+                c["label_source"] = src = src.replace("+fixed_evidence", "")
+                why["evidence_edit_reverted"] += 1
             c["second_judge"] = "glm-5.3-flash agrees"
+            if src == "gold_judged":  # only the evidence was changed and that edit was reverted
+                c.pop("second_judge")
             kept.append(c)
             continue
         moved += 1
@@ -349,7 +354,8 @@ def phase_crosscheck():
         "changed_checked": sum(1 for c in clean if c["label_source"] not in ("gold", "gold_judged")),
         "confirmed": sum(1 for c in kept if c.get("second_judge")),
         "moved_to_review": moved,
-        "moved_by_reason": dict(why.most_common()),
+        "moved_by_reason": {k: v for k, v in why.most_common() if k != "evidence_edit_reverted"},
+        "evidence_edits_reverted": why["evidence_edit_reverted"],
         "clean_total": len(kept),
         "review_total": len(review),
         "clean_by_source": dict(collections.Counter(c["label_source"] for c in kept).most_common()),

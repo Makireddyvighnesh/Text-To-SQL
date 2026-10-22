@@ -67,3 +67,11 @@
   - review (out of train, `labels/train_review.json`): gold empty 280, correction unverified 233, no verdict 202, evidence problem unfixed 69, gold all-NULL 53, ambiguous 48, relabel not confident 17, gold timeout 17, gold error 14.
 - Files: `labels/train_clean.json` (fixed rows keep `original_SQL` / `original_evidence`), `labels/train_review.json` (reason + judge notes).
 - Caveat: DeepSeek judged DeepSeek's own answers (identity hidden). 2,231 vs 360 for gold suggests possible self-preference; needs spot check (`docs/spot_check_labels.md`) and ideally a second judge model on a sample.
+
+### Second-opinion judge: GLM-5.3-Flash on the 2,391 changed labels (2026-10-22)
+- Same blind prompt, max reasoning, 8k cap. 5.9M output tokens, ~36 min, ~$23. Verdicts: candidate_correct 1,721, gold_correct 220, both_acceptable 176, neither_correct 29, no verdict 245 (262 hit the cap).
+- Rule (`--phase crosscheck`): a changed label stays only if GLM confirms the SQL decision; if GLM confirms the SQL but not the evidence edit, keep the original evidence (244 reverted).
+- Moved to review: 517 (GLM no verdict 245, GLM disagrees with relabel 239, GLM disagrees gold is right 33).
+- **Final: 7,585 clean / 1,450 review** of 9,035 (plus 393 excluded earlier for broken schema/gold).
+  - clean: gold 5,360; gold confirmed by both judges 378 (+134 with evidence fixed); relabeled to DeepSeek SQL 1,403 (+244 with evidence fixed); judge-written SQL verified by execution 50 (+16).
+  - 1,713 relabeled SQL and 394 fixed evidence, all confirmed by two different models (DeepSeek V4.1 Flash + GLM-5.3-Flash), with execution results shown.
