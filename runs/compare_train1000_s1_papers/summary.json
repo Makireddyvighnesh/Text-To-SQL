@@ -1,0 +1,64 @@
+{
+  "split": "train",
+  "n": 1000,
+  "seed": 1,
+  "model": "Qwen/Qwen3-8B",
+  "variants": {
+    "cot:list_v2": {
+      "ex": 71.7,
+      "correct": 717,
+      "pred_errors": 77,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 445.4,
+      "truncated": 0
+    },
+    "dc:list_v2": {
+      "ex": 69.4,
+      "correct": 694,
+      "pred_errors": 85,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 393.2,
+      "truncated": 0
+    },
+    "qp:list_v2": {
+      "ex": 63.7,
+      "correct": 637,
+      "pred_errors": 136,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 119.0,
+      "truncated": 1
+    },
+    "din:list_v2": {
+      "ex": 67.2,
+      "correct": 672,
+      "pred_errors": 92,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 317.3,
+      "truncated": 1
+    },
+    "esql:list_v2": {
+      "ex": 65.8,
+      "correct": 658,
+      "pred_errors": 93,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 193.6,
+      "truncated": 0
+    },
+    "cot_fs:list_v2": {
+      "ex": 69.1,
+      "correct": 691,
+      "pred_errors": 109,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 437.6,
+      "truncated": 0
+    },
+    "cot+fix:list_v2": {
+      "ex": 74.2,
+      "correct": 742,
+      "pred_errors": 39,
+      "mean_schema_chars": 9562,
+      "mean_output_tokens": 483.3,
+      "truncated": 0
+    }
+  }
+}
