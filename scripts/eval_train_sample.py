@@ -58,6 +58,7 @@ def main():
     p.add_argument("--renderer", default="qwen3_disable_thinking")
     p.add_argument("--prompt", default="cot")
     p.add_argument("--system-prompt-file", default=None)
+    p.add_argument("--schema-style", choices=["list", "list_v2"], default="list")
     p.add_argument("--n", type=int, default=1000)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-tokens", type=int, default=4096)
@@ -69,13 +70,19 @@ def main():
 
     system = Path(args.system_prompt_file).read_text(encoding="utf-8") if args.system_prompt_file else PROMPTS[args.prompt]
     clean = json.loads((ROOT / "labels" / "train_clean.json").read_text(encoding="utf-8"))
+    if args.seed:  # validation samples never overlap the analysed seed-0 set
+        analysed = ROOT / "data" / "analysis" / "train1000_Qwen3-8B_qwen3_disable_thinking_cot_list" / "all.jsonl"
+        seen = {json.loads(line)["qid"] for line in analysed.read_text(encoding="utf-8").splitlines()}
+        clean = [d for d in clean if d["qid"] not in seen]
     sample = stratified(clean, args.n, args.seed)
     print(f"analysis set: {len(sample)} questions over {len({d['db_id'] for d in sample})} databases", flush=True)
     t0 = time.time()
-    schemas = load_schemas(TRAIN_DBS, ROOT / "data" / "cache" / "train_schemas_list.json", style="list")
+    cache = "train_schemas_list.json" if args.schema_style == "list" else f"train_schemas_{args.schema_style}.json"
+    schemas = load_schemas(TRAIN_DBS, ROOT / "data" / "cache" / cache, style=args.schema_style)
     print(f"schemas ready ({time.time() - t0:.0f}s)", flush=True)
 
-    run = args.run_name or f"train{args.n}_{args.model.split('/')[-1]}_{args.renderer}_{args.prompt}_list"
+    run = args.run_name or (f"train{args.n}_s{args.seed}_{args.model.split('/')[-1]}_{args.renderer}_{args.prompt}_{args.schema_style}"
+                            if args.seed else f"train{args.n}_{args.model.split('/')[-1]}_{args.renderer}_{args.prompt}_list")
     sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=0.0)
     gens = []
     for start in range(0, len(sample), 256):
@@ -106,7 +113,7 @@ def main():
             fa.write(json.dumps(rec, ensure_ascii=False) + "\n")
             if not r["correct"]:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    summary = {"model": args.model, "renderer": args.renderer, "prompt": args.system_prompt_file or args.prompt,
+    summary = {"model": args.model, "renderer": args.renderer, "prompt": args.system_prompt_file or args.prompt, "schema_style": args.schema_style, "seed": args.seed,
                "n": len(sample), "ex": round(100 * n_ok / len(sample), 2), "failures": len(sample) - n_ok,
                "pred_errors": sum(r["pred_error"] is not None for r in res),
                "per_db_ex": {db: round(100 * c / n, 1) for db, (c, n) in sorted(per_db.items())}}

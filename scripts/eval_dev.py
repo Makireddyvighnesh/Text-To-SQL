@@ -110,9 +110,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="Qwen/Qwen3.5-4B")
     p.add_argument("--renderer", default="qwen3_5_disable_thinking")
-    p.add_argument("--prompt", choices=["direct", "cot"], default="direct")
+    p.add_argument("--prompt", choices=["direct", "cot", "cot_v2"], default="direct")
     p.add_argument("--system-prompt-file", default=None, help="overrides --prompt, e.g. a GEPA-optimized prompt")
-    p.add_argument("--schema-style", choices=["ddl", "list"], default="ddl")
+    p.add_argument("--schema-style", choices=["ddl", "list", "list_v2"], default="ddl")
     p.add_argument("--max-tokens", type=int, default=1024)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--concurrency", type=int, default=64)
@@ -129,8 +129,9 @@ def main():
     items = json.loads((DEV / "dev.json").read_text(encoding="utf-8"))
     if args.limit:
         items = items[: args.limit]
-    if args.schema_style == "list":
-        schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas_list.json", style="list")
+    if args.schema_style in ("list", "list_v2"):
+        cache = "dev_schemas_list.json" if args.schema_style == "list" else f"dev_schemas_{args.schema_style}.json"
+        schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / cache, style=args.schema_style)
         args.user_fn = user_prompt_md
     else:
         schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / "dev_schemas.json")
