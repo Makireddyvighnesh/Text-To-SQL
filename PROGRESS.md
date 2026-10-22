@@ -76,3 +76,4 @@
   - clean: gold 5,360; gold confirmed by both judges 378 (+134 with evidence fixed); relabeled to DeepSeek SQL 1,403 (+244 with evidence fixed); judge-written SQL verified by execution 50 (+16).
   - 1,713 relabeled SQL and 394 fixed evidence, all confirmed by two different models (DeepSeek V4.1 Flash + GLM-5.3-Flash), with execution results shown.
 - Manual review of 20 random changed labels (`docs/manual_review_20.md`): 16 clear fixes, 3 ambiguous, 1 questionable, 0 regressions. Some relabels add extra columns, so the RL reward should probably accept column superset/subset matches.
+- Manual review of 30 more, risky groups (`docs/manual_review_30_risky.md`): 25 correct, 3 ambiguous, 2 problems fixed by hand (q1466 evidence rewrite reverted, q6767 SQL aligned with evidence). Across 50 reviewed: 41 correct, 6 ambiguous, 3 problems, 1 regression. Estimated ~5% wrong + ~12% ambiguous among changed labels, vs the original gold being wrong in nearly all reviewed rows.

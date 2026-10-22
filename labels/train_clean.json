@@ -10121,11 +10121,11 @@
   "qid": 1466,
   "db_id": "synthea",
   "question": "Give me the immunization codes and dates on which Ms. Jacquelyn Shanahan was immunized with influenza seasonal injectable preservative-free vaccine.",
-  "evidence": "immunization codes refers to immunizations.CODE; immunization dates refers to immunizations.DATE; immunized with influenza seasonal injectable preservative-free vaccine refers to immunizations.DESCRIPTION = 'Influenza  seasonal  injectable  preservative free'; Ms. Jacquelyn Shanahan refers to patients.prefix = 'Ms.' AND patients.first = 'Jacquelyn' AND patients.last = 'Shanahan'",
+  "evidence": "immunization codes refers to immunizations.CODE; immunization dates refers to immunizations.DATE; immunized with influenza seasonal injectable preservative-free vaccine refers to immunizations.DESCRIPTION = 'Influenza seasonal injectable preservative free'; 4 consecutive years refers to 4 succeeding years;",
   "SQL": "SELECT DISTINCT T2.CODE, T2.DATE FROM patients AS T1 INNER JOIN immunizations AS T2 ON T1.patient = T2.PATIENT WHERE T1.prefix = 'Ms.' AND T1.first = 'Jacquelyn' AND T1.last = 'Shanahan' AND T2.DESCRIPTION = 'Influenza  seasonal  injectable  preservative free'",
-  "label_source": "gold_judged+fixed_evidence",
-  "original_evidence": "immunization codes refers to immunizations.CODE; immunization dates refers to immunizations.DATE; immunized with influenza seasonal injectable preservative-free vaccine refers to immunizations.DESCRIPTION = 'Influenza seasonal injectable preservative free'; 4 consecutive years refers to 4 succeeding years;",
-  "second_judge": "glm-5.3-flash agrees"
+  "label_source": "gold_judged",
+  "second_judge": "glm-5.3-flash agrees",
+  "manual_fix": "reverted evidence rewrite"
  },
  {
   "qid": 1467,
@@ -48494,10 +48494,11 @@
   "db_id": "retails",
   "question": "How many customers who are not in debt ordered an urgent order?",
   "evidence": "customers who are not in debt refer to c_custkey where c_acctbal > 0; the order is urgent if o_orderpriority = '1-URGENT' ;",
-  "SQL": "SELECT COUNT(DISTINCT c.c_custkey)\nFROM customer AS c\nJOIN orders AS o\n  ON c.c_custkey = o.o_custkey\nWHERE c.c_acctbal >= 0\n  AND o.o_orderpriority = '1-URGENT'",
+  "SQL": "SELECT COUNT(DISTINCT c.c_custkey)\nFROM customer AS c\nJOIN orders AS o\n  ON c.c_custkey = o.o_custkey\nWHERE c.c_acctbal > 0\n  AND o.o_orderpriority = '1-URGENT'",
   "label_source": "relabel_judge_verified",
   "original_SQL": "SELECT COUNT(T2.c_custkey) FROM orders AS T1 INNER JOIN customer AS T2 ON T1.o_custkey = T2.c_custkey WHERE T2.c_acctbal > 0 AND T1.o_orderpriority = '1-URGENT'",
-  "second_judge": "glm-5.3-flash agrees"
+  "second_judge": "glm-5.3-flash agrees",
+  "manual_fix": "align SQL with evidence (> 0)"
  },
  {
   "qid": 6768,
