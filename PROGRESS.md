@@ -80,3 +80,6 @@
 - Final review of 50 uniformly random clean labels (`docs/manual_review_50_random.md`): 47 correct, 1 ambiguous, 2 wrong (both untouched gold, fixed: q5129 `> 40`, q1293 DESC). All 13 changed labels in the sample were correct or defensible.
 - Moved 97 labels with LIMIT but no ORDER BY to review (`nondeterministic_limit`): the execution match is arbitrary for them.
 - Across all 100 reviewed: 88 correct, 7 ambiguous, 5 wrong (4 fixed). **Clean set now 7,488; review 1,547.**
+
+### RL plan (2026-10-22, planning only)
+- `docs/rl_plan.md`: plain Tinker env first, then OpenEnv server (shareable + cloud SQL execution), Harbor only for later agent eval. Tinker default (mean-centered advantages, token-sum IS loss) is already Dr. GRPO. Ablations: std-norm, dynamic sampling, DAPO clip-higher, CISPO, gold-only vs clean, thinking on/off. About $1/step at 32x8; schema prompt length is the main cost lever. OPAL not applicable to Tinker (needs a local PyTorch optimizer).
