@@ -50,7 +50,8 @@ def fmt_result(rows, err, k=10):
 
 def run_candidate(task):
     qid, db, sqls, matches = task
-    runs = {s: execute(db_path(db), s, timeout_s=30) for s in set(sqls) if s}
+    # only the rollouts that disagreed with gold can be the alternative; 10 s cap since slow wrong SQL burns CPU
+    runs = {s: execute(db_path(db), s, timeout_s=10) for s in {s for s, m in zip(sqls, matches) if s and not m}}
     counts, rep = collections.Counter(), {}
     for s, m in zip(sqls, matches):
         rows, err = runs.get(s, (None, "no sql"))
@@ -70,15 +71,31 @@ def phase_prepare(workers):
     scores = [json.loads(line) for line in (AUDIT / "deepseek_scores.jsonl").read_text(encoding="utf-8").splitlines()]
     solves = {json.loads(line)["qid"]: json.loads(line) for line in (AUDIT / "deepseek_solve.jsonl").read_text(encoding="utf-8").splitlines()}
     pool = sorted((s for s in scores if s["bucket"] in ("suspect", "uncertain")), key=lambda s: s["db_id"])
-    tasks = [(s["qid"], s["db_id"], solves[s["qid"]]["sqls"], s["matches"]) for s in pool]
-    print(f"prepare: executing candidate SQL for {len(tasks)} questions", flush=True)
+    part_path = AUDIT / "judge_candidates.partial.pkl"  # appended one pickle per question, so a restart resumes
+    cands = {}
+    if part_path.exists():
+        with part_path.open("rb") as f:
+            while True:
+                try:
+                    c = pickle.load(f)
+                except (EOFError, pickle.UnpicklingError):
+                    break
+                cands[c["qid"]] = c
+    todo = [s for s in pool if s["qid"] not in cands]
+    tasks = [(s["qid"], s["db_id"], solves[s["qid"]]["sqls"], s["matches"]) for s in todo]
+    print(f"prepare: {len(cands)} cached, executing candidate SQL for {len(tasks)} questions", flush=True)
     t0 = time.time()
-    with ProcessPoolExecutor(workers) as ex:
-        cands = list(ex.map(run_candidate, tasks, chunksize=2))
-    for c, s in zip(cands, pool):
-        c["bucket"], c["db_id"] = s["bucket"], s["db_id"]
-    (AUDIT / "judge_candidates.pkl").write_bytes(pickle.dumps(cands))
-    print(f"prepared {len(cands)} in {time.time() - t0:.0f}s; no candidate: {sum(c['cand_sql'] is None for c in cands)}")
+    with part_path.open("ab") as f, ProcessPoolExecutor(workers) as ex:
+        for k, (c, s) in enumerate(zip(ex.map(run_candidate, tasks, chunksize=2), todo)):
+            c["bucket"], c["db_id"] = s["bucket"], s["db_id"]
+            cands[c["qid"]] = c
+            pickle.dump(c, f)
+            f.flush()
+            if (k + 1) % 100 == 0:
+                print(f"  prepared {k + 1}/{len(tasks)} ({time.time() - t0:.0f}s)", flush=True)
+    ordered = [cands[s["qid"]] for s in pool]
+    (AUDIT / "judge_candidates.pkl").write_bytes(pickle.dumps(ordered))
+    print(f"prepared {len(ordered)} in {time.time() - t0:.0f}s; no candidate: {sum(c['cand_sql'] is None for c in ordered)}")
 
 
 def parse_verdict(text):
@@ -93,11 +110,24 @@ def parse_verdict(text):
 def phase_judge(args):
     from text2sql_env.tinker_sampler import ChatSampler
 
-    cands = pickle.loads((AUDIT / "judge_candidates.pkl").read_bytes())
+    full = AUDIT / "judge_candidates.pkl"
+    if full.exists():
+        cands = pickle.loads(full.read_bytes())
+    else:  # smoke tests while prepare is still running
+        cands = []
+        with (AUDIT / "judge_candidates.partial.pkl").open("rb") as fh:
+            while True:
+                try:
+                    cands.append(pickle.load(fh))
+                except (EOFError, pickle.UnpicklingError):
+                    break
+    if args.limit:
+        cands = cands[: args.limit]
+    out_name = "judge_smoke.jsonl" if args.limit else "judge.jsonl"
     gold = pickle.loads((AUDIT / "train_gold_full.pkl").read_bytes())
     items = json.loads((TRAIN / "train.json").read_text(encoding="utf-8"))
     schemas = load_schemas(TRAIN / "train_databases", ROOT / "data" / "cache" / "train_schemas.json")
-    out_path = AUDIT / "judge.jsonl"
+    out_path = AUDIT / out_name
     done = set()
     if out_path.exists():
         done = {json.loads(line)["qid"] for line in out_path.read_text(encoding="utf-8").splitlines()}
@@ -186,6 +216,7 @@ def main():
     p.add_argument("--max-tokens", type=int, default=16384)
     p.add_argument("--chunk", type=int, default=256)
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--limit", type=int, default=0, help="judge only the first N (writes judge_smoke.jsonl)")
     args = p.parse_args()
     load_dotenv()
     if args.phase == "prepare":
