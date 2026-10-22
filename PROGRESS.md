@@ -192,3 +192,7 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - This is the **upper bound** for table-level schema linking. A real linker gets less, because any missed table is a guaranteed failure.
 - Noise finding: re-running the identical full-schema v2 variant gave 71.2% vs 72.4% earlier, and 50/1000 questions flipped. Tinker greedy decoding isn't bit-for-bit deterministic, so differences of about 1 pt between single runs are noise; use paired gained/lost counts.
 - About $1.
+
+### Schema linker (2026-10-22)
+- `text2sql_env/linker.py` + `scripts/link_schema.py`. Per-DB SQLite FTS5 index of every distinct text value (up to 20k per column, length 80 or less) and of column names/descriptions (porter stemming); FK graph. Signals, unioned: (1) value hits, where question/evidence literals (quoted strings, 1-4-grams) exactly equal a stored value; (2) table/column name mentions in question/evidence; (3) BM25 top-6 columns' tables; (4) optional Qwen3-8B table filter (recall-first prompt, JSON list). Then shortest-path FK closure. DBs with fewer than 5 tables keep everything. Index build for 68 train DBs: 218 s.
+- **Rule-based only, all 7,464 train+holdout questions: table recall 97.04%** (gold tables taken from the gold SQL), keeping 67% of tables and **60% of schema characters** (oracle: 35%). Single-signal recall on linked questions: BM25 67.9%, mentions 65.5%, values 33.4%, so the union matters. 1,821 questions are on small DBs (kept whole).
