@@ -33,8 +33,12 @@ Decide which query correctly answers the question as literally asked, given the 
 
 Also report whether the evidence itself is wrong or contradicts the schema or the question.
 
-Think it through, then end your answer with a single JSON object on its own line:
-{"verdict": "query1_correct" | "query2_correct" | "both_acceptable" | "neither_correct" | "ambiguous_question", "evidence_problem": true | false, "reason": "<one sentence>"}"""
+If neither query is fully correct, write the correct SQLite query. If the evidence is wrong, write corrected evidence in the same style (short hints mapping phrases in the question to columns, values or formulas).
+
+Be concise in your reasoning. Then finish with:
+1. Only if you wrote a corrected query: a line "CORRECTED_SQL:" followed by the query in a ```sql code block.
+2. A single JSON object on its own final line:
+{"verdict": "query1_correct" | "query2_correct" | "both_acceptable" | "neither_correct" | "ambiguous_question", "confidence": "high" | "medium" | "low", "evidence_problem": true | false, "corrected_evidence": "<new evidence, or empty string if it is fine>", "reason": "<one sentence>"}"""
 
 
 def db_path(db):
@@ -107,6 +111,14 @@ def parse_verdict(text):
     return None
 
 
+def parse_corrected_sql(text):
+    i = text.rfind("CORRECTED_SQL:")
+    if i < 0:
+        return None
+    m = re.search(r"```(?:sql|sqlite)?\s*(.*?)```", text[i:], re.S | re.I)
+    return m.group(1).strip().rstrip(";").strip() if m else None
+
+
 def phase_judge(args):
     from text2sql_env.tinker_sampler import ChatSampler
 
@@ -168,7 +180,11 @@ def phase_judge(args):
                 }
                 verdict = mapping.get(raw, raw or "parse_failed")
                 rec = {"qid": c["qid"], "db_id": c["db_id"], "bucket": c["bucket"], "verdict": verdict,
-                       "evidence_problem": bool(v.get("evidence_problem", False)), "reason": v.get("reason", ""),
+                       "confidence": v.get("confidence", "low"),
+                       "evidence_problem": bool(v.get("evidence_problem", False)),
+                       "corrected_evidence": (v.get("corrected_evidence") or "").strip(),
+                       "corrected_sql": parse_corrected_sql(res["text"]),
+                       "truncated": res["truncated"], "reason": v.get("reason", ""),
                        "gold_first": gold_first, "cand_sql": c["cand_sql"], "output_tokens": res["output_tokens"],
                        "tail": res["text"][-800:]}
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -213,7 +229,7 @@ def main():
     p.add_argument("--phase", choices=["prepare", "judge", "finalize"], required=True)
     p.add_argument("--model", default="deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144")
     p.add_argument("--renderer", default="deepseekv4_1")
-    p.add_argument("--max-tokens", type=int, default=16384)
+    p.add_argument("--max-tokens", type=int, default=8192)
     p.add_argument("--chunk", type=int, default=256)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--limit", type=int, default=0, help="judge only the first N (writes judge_smoke.jsonl)")
