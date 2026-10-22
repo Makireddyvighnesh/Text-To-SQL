@@ -170,3 +170,9 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - RL data prepared (`scripts/prepare_rl_data.py`): 7,288 / 200 split, 24 labels dropped for failing or empty gold, giving **7,266 train / 198 holdout**. works_cycles uses the v1 schema to fit the 32k context.
 - **Smoke test passed** (`train_rl.py groups_per_batch=4 group_size=4 max_steps=2`): rollouts, SQL reward, a Tinker train step and a checkpoint save all work. About 19 s/step at this tiny size; mean reward 0.69 on 16 episodes; prompt about 4.7k tokens, about 450 output tokens; cookbook LR for Qwen3-8B LoRA r32 = 4.73e-4; sampler/learner KL about 2e-4. Cost: cents.
 - Estimated pilot cost at 32 x 8 with schema v2: about $0.68/step (training on prompt + completion tokens dominates), so about $35 for 50 steps.
+
+### RL pilot: Dr. GRPO, 50 steps (2026-10-22, started)
+- Pre-launch script review fixed one real bug: the default LR came from `hyperparam_utils.get_lr()` (4.7e-4), which is the cookbook's SFT LoRA LR. The cookbook's RL recipes use 1e-5 to 4e-5, so the default is now **4e-5**.
+- Made runs resumable: stable run names (no timestamp), `behavior_if_log_dir_exists=resume` by default, checkpoints every 10 steps plus rolling ones every 5. The cookbook restores optimizer state and the batch index, and the data order is seeded, so re-running the same command continues exactly where it stopped.
+- Added `scripts/monitor_rl.py`: per-step reward, relaxed/strict accuracy, format, exec errors, output length, mixed/all-bad/all-good group fractions, entropy, KL, step time, holdout evals, and a first-vs-last trend with entropy-collapse and high-KL warnings.
+- Command: `scripts/train_rl.py max_steps=50 run_name=pilot-drgrpo` (Qwen3-8B, thinking off, CoT + schema v2, 32 questions x 8 rollouts, LR 4e-5, LoRA r32, importance_sampling loss, no KL, T=1.0, max 2,048 tokens, holdout of 198 every 10 steps). Estimated cost about $35.
