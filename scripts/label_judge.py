@@ -133,9 +133,12 @@ def phase_judge(args):
                     cands.append(pickle.load(fh))
                 except (EOFError, pickle.UnpicklingError):
                     break
+    if args.qids_file:  # e.g. second-opinion judge on changed labels only
+        wanted = set(json.loads(Path(args.qids_file).read_text(encoding="utf-8")))
+        cands = [c for c in cands if c["qid"] in wanted]
     if args.limit:
         cands = cands[: args.limit]
-    out_name = "judge_smoke.jsonl" if args.limit else "judge.jsonl"
+    out_name = args.out_name or ("judge_smoke.jsonl" if args.limit else "judge.jsonl")
     gold = pickle.loads((AUDIT / "train_gold_full.pkl").read_bytes())
     items = json.loads((TRAIN / "train.json").read_text(encoding="utf-8"))
     schemas = load_schemas(TRAIN / "train_databases", ROOT / "data" / "cache" / "train_schemas.json")
@@ -302,23 +305,81 @@ def phase_finalize(workers):
     print(json.dumps(summary, indent=2))
 
 
+def phase_crosscheck():
+    """Keep a changed label only if the second judge (GLM) independently confirms the change."""
+    out = ROOT / "labels"
+    clean = json.loads((out / "train_clean.json").read_text(encoding="utf-8"))
+    review = json.loads((out / "train_review.json").read_text(encoding="utf-8"))
+    glm = {json.loads(line)["qid"]: json.loads(line) for line in (AUDIT / "judge_glm.jsonl").read_text(encoding="utf-8").splitlines()}
+    gold_wrong = ("candidate_correct", "neither_correct")
+    kept, moved, why = [], 0, collections.Counter()
+    for c in clean:
+        src = c["label_source"]
+        if src in ("gold", "gold_judged"):
+            kept.append(c)
+            continue
+        g = glm.get(c["qid"])
+        if g is None or g["verdict"] == "parse_failed":
+            reason = "second_judge_no_verdict"
+        elif g["confidence"] == "low":
+            reason = "second_judge_low_confidence"
+        elif src.startswith("relabel_deepseek_majority") and g["verdict"] != "candidate_correct":
+            reason = f"second_judge_disagrees_relabel ({g['verdict']})"
+        elif src.startswith("relabel_judge_verified") and g["verdict"] not in gold_wrong:
+            reason = f"second_judge_disagrees_relabel ({g['verdict']})"
+        elif src.startswith("gold_judged") and g["verdict"] not in ("gold_correct", "both_acceptable"):
+            reason = f"second_judge_disagrees_gold ({g['verdict']})"
+        elif src.endswith("fixed_evidence") and not g["evidence_problem"]:
+            reason = "second_judge_sees_no_evidence_problem"
+        else:
+            c["second_judge"] = "glm-5.3-flash agrees"
+            kept.append(c)
+            continue
+        moved += 1
+        why[reason.split(" (")[0]] += 1
+        review.append({"qid": c["qid"], "db_id": c["db_id"], "question": c["question"], "reason": reason,
+                       "evidence": c.get("original_evidence", c["evidence"]), "proposed_evidence": c["evidence"],
+                       "gold_sql": c.get("original_SQL", c["SQL"]), "proposed_sql": c["SQL"],
+                       "first_judge_source": src,
+                       "second_judge": None if g is None else {k: g.get(k) for k in (
+                           "verdict", "confidence", "evidence_problem", "corrected_evidence", "corrected_sql", "reason")}})
+    (out / "train_clean.json").write_text(json.dumps(kept, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out / "train_review.json").write_text(json.dumps(review, indent=1, ensure_ascii=False), encoding="utf-8")
+    summary = {
+        "changed_checked": sum(1 for c in clean if c["label_source"] not in ("gold", "gold_judged")),
+        "confirmed": sum(1 for c in kept if c.get("second_judge")),
+        "moved_to_review": moved,
+        "moved_by_reason": dict(why.most_common()),
+        "clean_total": len(kept),
+        "review_total": len(review),
+        "clean_by_source": dict(collections.Counter(c["label_source"] for c in kept).most_common()),
+        "glm_verdicts": dict(collections.Counter(g["verdict"] for g in glm.values())),
+    }
+    (ROOT / "runs" / "label_clean" / "crosscheck_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--phase", choices=["prepare", "judge", "finalize"], required=True)
+    p.add_argument("--phase", choices=["prepare", "judge", "finalize", "crosscheck"], required=True)
     p.add_argument("--model", default="deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144")
     p.add_argument("--renderer", default="deepseekv4_1")
     p.add_argument("--max-tokens", type=int, default=8192)
     p.add_argument("--chunk", type=int, default=256)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--limit", type=int, default=0, help="judge only the first N (writes judge_smoke.jsonl)")
+    p.add_argument("--qids-file", default=None, help="JSON list of question ids to judge")
+    p.add_argument("--out-name", default=None, help="output file name in data/audit/")
     args = p.parse_args()
     load_dotenv()
     if args.phase == "prepare":
         phase_prepare(args.workers)
     elif args.phase == "judge":
         phase_judge(args)
-    else:
+    elif args.phase == "finalize":
         phase_finalize(args.workers)
+    else:
+        phase_crosscheck()
 
 
 if __name__ == "__main__":
