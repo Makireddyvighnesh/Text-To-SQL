@@ -9,12 +9,15 @@ from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 class ChatSampler:
     def __init__(
-        self, model: str, renderer: str, max_tokens: int = 4096, temperature: float = 0.0, request_timeout: float = 300
+        self, model: str, renderer: str, max_tokens: int = 4096, temperature: float = 0.0, request_timeout: float = 300,
+        model_path: str | None = None,
     ):
         self.model, self.request_timeout = model, request_timeout
         self._tok_lock = threading.Lock()  # HF fast tokenizers are not thread-safe
         self.renderer = renderers.get_renderer(renderer, get_tokenizer(model), model_name=model)
-        self.client = tinker.ServiceClient().create_sampling_client(base_model=model)
+        # model_path = a trained checkpoint, e.g. tinker://.../sampler_weights/final; model still picks the tokenizer
+        self.client = (tinker.ServiceClient().create_sampling_client(model_path=model_path) if model_path
+                       else tinker.ServiceClient().create_sampling_client(base_model=model))
         self.params = tinker.SamplingParams(
             max_tokens=max_tokens, temperature=temperature, stop=self.renderer.get_stop_sequences()
         )

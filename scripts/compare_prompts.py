@@ -63,6 +63,7 @@ def main():
     p.add_argument("--variants", nargs="+", required=True, help="prompt:schema_style pairs, e.g. cot_v2:list_v2")
     p.add_argument("--model", default="Qwen/Qwen3-8B")
     p.add_argument("--renderer", default="qwen3_disable_thinking")
+    p.add_argument("--model-path", default=None, help="trained checkpoint (tinker://.../sampler_weights/...)")
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--name", default=None)
@@ -89,7 +90,7 @@ def main():
         print("list_v2 falls back to list for:", [db for db in fitted if fitted[db] is not schemas["list_v2"][db]], flush=True)
         schemas["list_v2"] = fitted
 
-    sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=0.0)
+    sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=0.0, model_path=args.model_path)
 
     def sample_variant(v):
         prompt, st = v.split(":")

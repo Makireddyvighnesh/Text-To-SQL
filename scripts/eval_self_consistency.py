@@ -50,6 +50,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="Qwen/Qwen3-8B")
     p.add_argument("--renderer", default="qwen3_disable_thinking")
+    p.add_argument("--model-path", default=None, help="trained checkpoint (tinker://.../sampler_weights/...)")
+    p.add_argument("--tag", default="")
     p.add_argument("--prompt", default="cot")
     p.add_argument("--schema-style", default="list_v2")
     p.add_argument("--k", type=int, default=8)
@@ -63,10 +65,11 @@ def main():
     items = json.loads((DEV / "dev.json").read_text(encoding="utf-8"))
     cache = "dev_schemas_list.json" if args.schema_style == "list" else f"dev_schemas_{args.schema_style}.json"
     schemas = load_schemas(DEV / "dev_databases", ROOT / "data" / "cache" / cache, style=args.schema_style)
-    run_dir = ROOT / "runs" / f"sc{args.k}_{args.model.split('/')[-1]}_{args.prompt}_{args.schema_style}_t{args.temperature}"
+    run_dir = ROOT / "runs" / f"sc{args.k}_{args.model.split('/')[-1]}{args.tag}_{args.prompt}_{args.schema_style}_t{args.temperature}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=args.temperature)
+    sampler = ChatSampler(args.model, args.renderer, max_tokens=args.max_tokens, temperature=args.temperature,
+                          model_path=args.model_path)
     convs = [[{"role": "system", "content": PROMPTS[args.prompt]},
               {"role": "user", "content": user_prompt_md(schemas[d["db_id"]], d["question"], d["evidence"])}] for d in items]
     t0 = time.time()
