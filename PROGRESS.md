@@ -21,6 +21,8 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B + RL pilot (step 30) | CoT, schema v2 | greedy | 57.17 |
 | **Qwen3-8B + RL, 1 epoch (227 steps, Dr. GRPO)** | **CoT, schema v2** | **greedy** | **59.84** |
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 + schema linking | greedy | 59.32 |
+| Qwen3-8B + RL, 1 epoch | CoT, schema v2 | self-consistency, 8 samples (T=0.7) | 61.21 |
+| Qwen3-8B + RL, 1 epoch | CoT, schema v2 | pass@8, T=0.7 | 69.75 (oracle) |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
 
@@ -217,3 +219,8 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - **Dev EX over training (greedy, full dev, full schema v2; monitoring only, the reported number is the final checkpoint):** step 0 (base) 55.80, 30: 57.17, 50: 56.65, 100: 58.41, 150: 59.13, 200: 58.15, **227 (final): 59.84**. `scripts/eval_checkpoints.py` scores saved sampler checkpoints greedy on dev (about $1.80 each; `--watch --every 50` follows a live run) and appends to `<run>/dev_evals.jsonl`. The dashboard now plots it and shows the latest value as a KPI.
 - Input/speed: steps 0-49 averaged 4,834 prompt + 445 output tokens per rollout, 65 s/step (median 55). Steps 50-226 (linked schema, trained episodes only) averaged 3,557 prompt + 541 output tokens, 63 of 256 episodes trained per step, 48 s/step (median 46).
 - Example rollout group from the final checkpoint (holdout q5216, mixed 3 correct / 1 wrong, with Dr. GRPO advantages): `docs/example_rollout.md`.
+
+### Self-consistency on the RL model (dev, measured once, about $5)
+- Epoch-1 checkpoint, 8 samples at T=0.7, majority vote: **k=1 59.45, k=2 59.71, k=4 60.95, k=8 61.21**, pass@8 69.75. Base model with the same setup: k=1 54.50, k=8 61.54, pass@8 70.53.
+- **RL moved most of the voting gain into a single answer:** single-sample accuracy +5.0 (54.5 -> 59.5) while SC@8 is unchanged (61.5 -> 61.2) and pass@8 is slightly lower (70.5 -> 69.8). This is the usual RL "sharpening": the policy concentrates on answers it already could produce, with less diversity, so voting adds only +1.8 on top of RL (vs +7.0 for the base model).
+- Implication: further gains need the model to solve questions it currently never gets right (pass@8 ~70%), e.g. more epochs on mixed/hard questions, better schema linking/values, or thinking mode, not only sharpening.
