@@ -25,6 +25,9 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3-8B + RL, 1 epoch | CoT, schema v2 | pass@8, T=0.7 | 69.75 (oracle) |
 | Qwen3-8B (base) | CoT + execution-feedback fixer, schema v2 | greedy + 1 repair round | 58.41 |
 | **Qwen3-8B + RL, 1 epoch** | **CoT + execution-feedback fixer, schema v2** | **greedy + 1 repair round** | **60.69** |
+| Qwen3.6-35B-A3B (base, thinking off) | CoT, schema v2 | greedy | 65.06 |
+| **Qwen3.6-35B-A3B (base, thinking off)** | **CoT + fixer, schema v2** | **greedy + 1 repair round** | **67.14** |
+| Qwen3.6-35B-A3B (base) | CoT, schema v2 | self-consistency 8 (T=0.7) / pass@8 | 66.36 / 75.62 (oracle) |
 | DeepSeek V4.1 Flash (thinking on, reference) | CoT, schema v2 | 1 rollout, greedy | 66.49 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
@@ -239,3 +242,9 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - **Bala's structured prompt `cot_v3`** (relevant tables -> join keys + one-to-many duplicates (DISTINCT/EXISTS) -> plan -> draft -> re-check & modify -> final), same fresh 1,000 train: cot 70.7; **cot+fix 74.8 (+45/-4)**; cot_v3 66.6 (+62/-103); cot_v3+fix 71.0. Making the table/join/duplicate steps explicit hurts this 8B model (shorter, less careful outputs: 389 vs 446 tokens; more failing SQL 99 vs 85). The execution-feedback fixer is again the clear win.
 - Running cot vs cot+fix once on dev for both the base model and the RL epoch-1 model.
 - **Dev (measured once), execution-feedback fixer:** base Qwen3-8B cot 55.48 -> **cot+fix 58.41 (+2.9; +66/-21)**, repairing 227 answers, non-executing SQL 171 -> 63. RL epoch-1 model cot 59.58 -> **cot+fix 60.69 (+1.1; +35/-18)**, 107 repaired, non-executing 41 -> 15. RL already removed most errors, so the fixer helps it less, but they still stack: **60.69% is the best single-answer result so far** (one generation + one repair call only for failing/empty SQL).
+
+### Bigger single model: Qwen3.6-35B-A3B (base, thinking off; dev measured once; 2026-10-23)
+- Bala: use only one model (no DeepSeek in the pipeline). Tested the MoE Qwen3.6-35B-A3B (`qwen3_5_disable_thinking`), with the same CoT + schema v2.
+- Greedy **65.06%** (simple 71.0, moderate 58.6, challenging 47.6), 27 non-executing, about 790 output tokens. **+ fixer: 67.14%** (77 repaired, 5 non-executing). Self-consistency (T=0.7): k=1 65.06, k=4 66.36, k=8 66.36; **pass@8 75.62%**.
+- Before any RL, it already beats the RL-trained Qwen3-8B (60.7 with fixer) and matches DeepSeek V4.1 Flash. pass@8 is above 75, so 75% is inside its reach if RL and selection can convert coverage into first answers.
+- Price (per 1M): prefill 0.45, sample 1.335, train 1.177. Estimated RL cost with linked schema + dynamic sampling about $0.6-0.7/step, so about $150/epoch (MoE is priced by active params). About $8 for these evals.
