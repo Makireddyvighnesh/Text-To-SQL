@@ -28,6 +28,9 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3.6-35B-A3B (base, thinking off) | CoT, schema v2 | greedy | 65.06 |
 | **Qwen3.6-35B-A3B (base, thinking off)** | **CoT + fixer, schema v2** | **greedy + 1 repair round** | **67.14** |
 | Qwen3.6-35B-A3B (base) | CoT, schema v2 | self-consistency 8 (T=0.7) / pass@8 | 66.36 / 75.62 (oracle) |
+| Qwen3.8-27B (base, thinking off) | CoT, schema v2 | greedy | 67.73 |
+| **Qwen3.8-27B (base, thinking off)** | **CoT + fixer, schema v2** | **greedy + 1 repair round** | **69.36** |
+| Qwen3.8-27B (base) | CoT, schema v2 | self-consistency 8 (T=0.7) / pass@8 | 68.84 / 75.49 (oracle) |
 | DeepSeek V4.1 Flash (thinking on, reference) | CoT, schema v2 | 1 rollout, greedy | 66.49 |
 
 For reference, the BIRD leaderboard top is about 77% with much larger models and multi-candidate pipelines.
@@ -248,3 +251,7 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - Greedy **65.06%** (simple 71.0, moderate 58.6, challenging 47.6), 27 non-executing, about 790 output tokens. **+ fixer: 67.14%** (77 repaired, 5 non-executing). Self-consistency (T=0.7): k=1 65.06, k=4 66.36, k=8 66.36; **pass@8 75.62%**.
 - Before any RL, it already beats the RL-trained Qwen3-8B (60.7 with fixer) and matches DeepSeek V4.1 Flash. pass@8 is above 75, so 75% is inside its reach if RL and selection can convert coverage into first answers.
 - Price (per 1M): prefill 0.45, sample 1.335, train 1.177. Estimated RL cost with linked schema + dynamic sampling about $0.6-0.7/step, so about $150/epoch (MoE is priced by active params). About $8 for these evals.
+
+### Qwen3.8-27B (dense, base, thinking off; dev measured once; 2026-10-23)
+- Greedy **67.73%** (simple 73.0, moderate 60.1, **challenging 58.6**), 17 non-executing; **+ fixer 69.36%** (58 repaired, 2 non-executing). Self-consistency T=0.7: k=1 66.75, k=4 68.45, k=8 68.84; **pass@8 75.49%**.
+- Best base model so far: +2.7 greedy over Qwen3.6-35B-A3B, and +11 on challenging. Same 248k tokenizer as Qwen3.6-35B-A3B and Qwen3.5-4B (verified identical vocab), so it can serve as an OPD teacher for the 4B. Price per 1M: prefill 0.70, sample 5.60, train 4.10, which makes RL roughly 3-4x the 35B-A3B's cost.
