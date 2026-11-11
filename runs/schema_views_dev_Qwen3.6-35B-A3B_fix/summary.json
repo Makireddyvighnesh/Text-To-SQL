@@ -1,0 +1,56 @@
+{
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "fix": true,
+  "mean_schema_chars": {
+    "focused_min": 7774,
+    "focused_max": 14742,
+    "full_min": 9737,
+    "full_max": 19275,
+    "focused_v2": 10393
+  },
+  "results": {
+    "all": {
+      "focused_min": 65.51,
+      "focused_max": 66.88,
+      "full_min": 65.19,
+      "full_max": 66.88,
+      "focused_v2": 66.56,
+      "vote5": 68.06,
+      "any5": 73.92
+    },
+    "simple": {
+      "focused_min": 71.35,
+      "focused_max": 72.43,
+      "full_min": 71.14,
+      "full_max": 72.97,
+      "focused_v2": 72.65,
+      "vote5": 73.51,
+      "any5": 79.35
+    },
+    "moderate": {
+      "focused_min": 57.97,
+      "focused_max": 59.7,
+      "full_min": 57.76,
+      "full_max": 58.41,
+      "focused_v2": 58.41,
+      "vote5": 60.99,
+      "any5": 66.38
+    },
+    "challenging": {
+      "focused_min": 52.41,
+      "focused_max": 54.48,
+      "full_min": 51.03,
+      "full_max": 55.17,
+      "focused_v2": 53.79,
+      "vote5": 55.86,
+      "any5": 63.45
+    }
+  },
+  "non_executing": {
+    "focused_min": 6,
+    "focused_max": 4,
+    "full_min": 6,
+    "full_max": 5,
+    "focused_v2": 8
+  }
+}

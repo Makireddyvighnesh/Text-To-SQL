@@ -28,6 +28,7 @@ Dev was never used for tuning: prompt choices were made on train samples and eac
 | Qwen3.6-35B-A3B (base, thinking off) | CoT, schema v2 | greedy | 65.06 |
 | **Qwen3.6-35B-A3B (base, thinking off)** | **CoT + fixer, schema v2** | **greedy + 1 repair round** | **67.14** |
 | Qwen3.6-35B-A3B (base) | CoT, schema v2 | self-consistency 8 (T=0.7) / pass@8 | 66.36 / 75.62 (oracle) |
+| **Qwen3.6-35B-A3B (base)** | **CoT + fixer, 5 schema views (LLM descriptions), majority vote** | **5 greedy + repairs** | **68.06** |
 | Qwen3.8-27B (base, thinking off) | CoT, schema v2 | greedy | 67.73 |
 | **Qwen3.8-27B (base, thinking off)** | **CoT + fixer, schema v2** | **greedy + 1 repair round** | **69.36** |
 | Qwen3.8-27B (base) | CoT, schema v2 | self-consistency 8 (T=0.7) / pass@8 | 68.84 / 75.49 (oracle) |
@@ -255,3 +256,9 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 ### Qwen3.8-27B (dense, base, thinking off; dev measured once; 2026-10-23)
 - Greedy **67.73%** (simple 73.0, moderate 60.1, **challenging 58.6**), 17 non-executing; **+ fixer 69.36%** (58 repaired, 2 non-executing). Self-consistency T=0.7: k=1 66.75, k=4 68.45, k=8 68.84; **pass@8 75.49%**.
 - Best base model so far: +2.7 greedy over Qwen3.6-35B-A3B, and +11 on challenging. Same 248k tokenizer as Qwen3.6-35B-A3B and Qwen3.5-4B (verified identical vocab), so it can serve as an OPD teacher for the 4B. Price per 1M: prefill 0.70, sample 5.60, train 4.10, which makes RL roughly 3-4x the 35B-A3B's cost.
+
+### Schema views + LLM-summarized metadata (arXiv 2505.19988), single model Qwen3.6-35B-A3B (dev, measured once; 2026-11-11)
+- Bala: try the paper's ideas with the cheap 35B (Tinker's "Qwen3.5-35B" options are Qwen3.6-35B-A3B and a base-only Qwen3.5-35B-A3B-Base, so I used Qwen3.6-35B-A3B). Everything uses that one model: table linking re-run with it (`dev_links_llm.json`, recall 98.5%; the old Qwen3-8B links are saved as `dev_links_llm_qwen3-8b.json`), column descriptions, SQL and repair.
+- `scripts/schema_views.py`: (1) per table, the model turns each column's v2 metadata + profile into a short description (meaning + format) and a long one (literals, casts, values), covering 609 columns in 73 of 75 tables, cached in `data/cache/llm_desc/`; (2) five views: focused/full schema x minimal (short) / maximal (short + long), plus focused + original v2 metadata; (3) one greedy CoT SQL per view + one execution-feedback repair; (4) majority vote over result sets (ties: focused_v2, full_max, focused_max, full_min, focused_min).
+- Per view (with repair): focused_min 65.51, **focused_max 66.88**, full_min 65.19, **full_max 66.88**, focused_v2 66.56 (single-view full v2 + fixer earlier: 67.14, noise about 1 pt). **5-view vote: 68.06%** (simple 73.5, moderate 61.0, challenging 55.9). Any view correct: 73.92%.
+- Takeaways: LLM-written descriptions are as good as our hand-built v2 metadata, with minimal (short) descriptions about 1.4 pts worse than maximal. Voting across schema views (5 calls) beats temperature self-consistency (66.36 with 8 calls), but adds only about +1 over the best single view; the gap to 75% is still about 7 pts. One long pause during `full_min` sampling (Tinker or network) didn't affect results.
