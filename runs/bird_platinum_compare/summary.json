@@ -1,0 +1,45 @@
+{
+  "n": 2463,
+  "confusion": {
+    "TM: original gold OK": {
+      "kept original gold": 1353,
+      "relabeled": 59,
+      "review (dropped)": 121,
+      "excluded (broken schema/gold)": 4,
+      "not in clean set": 0
+    },
+    "TM: original gold wrong": {
+      "kept original gold": 166,
+      "relabeled": 413,
+      "review (dropped)": 305,
+      "excluded (broken schema/gold)": 42,
+      "not in clean set": 0
+    }
+  },
+  "confusion_question_and_evidence_unchanged": {
+    "TM: original gold OK": {
+      "kept original gold": 1100,
+      "relabeled": 16,
+      "review (dropped)": 53,
+      "excluded (broken schema/gold)": 3,
+      "not in clean set": 0
+    },
+    "TM: original gold wrong": {
+      "kept original gold": 51,
+      "relabeled": 259,
+      "review (dropped)": 105,
+      "excluded (broken schema/gold)": 4,
+      "not in clean set": 0
+    }
+  },
+  "relabeled_vs_tm": {
+    "TM: original gold OK / differs": 45,
+    "TM: original gold OK / relaxed match": 14,
+    "TM: original gold wrong / differs": 99,
+    "TM: original gold wrong / our SQL == TM SQL": 296,
+    "TM: original gold wrong / relaxed match": 18
+  },
+  "tm_sql_errors": 5,
+  "question_changed": 631,
+  "evidence_changed": 470
+}

@@ -262,3 +262,17 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
 - `scripts/schema_views.py`: (1) per table, the model turns each column's v2 metadata + profile into a short description (meaning + format) and a long one (literals, casts, values), covering 609 columns in 73 of 75 tables, cached in `data/cache/llm_desc/`; (2) five views: focused/full schema x minimal (short) / maximal (short + long), plus focused + original v2 metadata; (3) one greedy CoT SQL per view + one execution-feedback repair; (4) majority vote over result sets (ties: focused_v2, full_max, focused_max, full_min, focused_min).
 - Per view (with repair): focused_min 65.51, **focused_max 66.88**, full_min 65.19, **full_max 66.88**, focused_v2 66.56 (single-view full v2 + fixer earlier: 67.14, noise about 1 pt). **5-view vote: 68.06%** (simple 73.5, moderate 61.0, challenging 55.9). Any view correct: 73.92%.
 - Takeaways: LLM-written descriptions are as good as our hand-built v2 metadata, with minimal (short) descriptions about 1.4 pts worse than maximal. Voting across schema views (5 calls) beats temperature self-consistency (66.36 with 8 calls), but adds only about +1 over the best single view; the gap to 75% is still about 7 pts. One long pause during `full_min` sampling (Tinker or network) didn't affect results.
+
+### Our label cleaning vs BIRD-Platinum (2026-11-18, analysis only)
+- BIRD-Platinum (Thinking Machines / UIUC Kang lab, `uiuc-kang-lab/ReViSQL`, `data/bird-plat-2.5k-v1.json`): 2,463 BIRD-train questions audited by o3 + experts. `question_id` = index into BIRD `train.json` (so it equals our qid); 631 questions and 470 evidence entries were rewritten. Downloaded to `data/external/bird_platinum/` (gitignored). Script: `scripts/compare_bird_platinum.py`, compared by execution: "TM: original gold wrong" means their gold SQL returns a different result than the original BIRD gold.
+- Their labels change the original result on **926 / 2,463 (37.6%)**.
+
+| | we kept original gold | we relabeled | we sent to review | we excluded (broken DB/gold) |
+|---|---|---|---|---|
+| TM: original gold OK (1,537) | **1,353** | 59 | 121 | 4 |
+| TM: original gold wrong (926) | 166 | **413** | **305** | **42** |
+
+- **Recall of their errors: 760 / 926 = 82%** caught (relabeled, reviewed or excluded); 166 wrong golds slipped through as "kept". **Precision of our flags: 760 / 944 = 81%** of what we changed or dropped was also wrong per TM. Kept labels agree with TM 89% of the time (1,353 / 1,519).
+- **Our relabels vs their corrected SQL (EX): 296 / 413 identical results (72%), +18 relaxed (column-subset) matches**; 87.5% of our relabels (413 / 472) are on questions TM also found wrong.
+- On the cleaner subset where TM didn't rewrite question or evidence: kept-original agrees 1,100 / 1,151 (95.6%); relabels hit TM-wrong 259 / 275 (94%) and match TM's SQL by EX 233 / 259 (90%).
+- Takeaway: our two-judge pipeline finds most of what experts find, and when it relabels it usually lands on the same answer. Its main misses are subtle errors where DeepSeek agreed with the wrong gold (166), and many disagreements involve TM rewriting the question itself, which we never did.
