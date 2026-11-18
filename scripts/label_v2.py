@@ -345,6 +345,7 @@ def phase_analyze(args):
     if args.set == "test" and not args.final:
         sys.exit("the test split is scored once, with --final and a fixed rule")
     train = json.loads((TRAIN / "train.json").read_text(encoding="utf-8"))
+    plat = {int(p["question_id"]): p for p in json.loads(PLAT.read_text(encoding="utf-8"))}
     qids = qids_for(args.set)
     rec = collect(qids)
     ex = pickle.loads((OUT / "exec.pkl").read_bytes())
@@ -353,11 +354,15 @@ def phase_analyze(args):
         if q not in ex:
             continue
         f = features(q, rec[q], ex[q])
-        rows.append({"qid": q, "db": train[q]["db_id"], "wrong": not ex[q]["gold_equals_tm"], "f": f})
+        same_q = s(plat[q]["question"]) == s(train[q]["question"]) and s(plat[q]["evidence"]) == s(train[q]["evidence"])
+        rows.append({"qid": q, "db": train[q]["db_id"], "wrong": not ex[q]["gold_equals_tm"], "same_q": same_q, "f": f})
     complete = [r for r in rows if not r["f"]["missing"]]
     print(f"{args.set}: {len(rows)} executed, {len(complete)} with all jobs; "
           f"{sum(r['wrong'] for r in complete)} labels wrong per Platinum ({100 * sum(r['wrong'] for r in complete) / max(len(complete), 1):.1f}%)")
-    report = {"n": len(complete), "wrong": sum(r["wrong"] for r in complete), "flag_rules": {}, "relabel_rules": {}}
+    report = {"n": len(complete), "wrong": sum(r["wrong"] for r in complete),
+              "question_or_evidence_rewritten_by_platinum": sum(not r["same_q"] for r in complete),
+              "wrong_and_rewritten": sum(r["wrong"] and not r["same_q"] for r in complete),
+              "flag_rules": {}, "relabel_rules": {}}
     for name, rule in RULES.items():
         report["flag_rules"][name] = metrics(complete, rule)
     # solver quality vs gold and vs Platinum
@@ -374,13 +379,18 @@ def phase_analyze(args):
     report["signals"] = sq
     for name, rule in RELABEL.items():
         sel = [r for r in complete if rule(r["f"])]
-        agree = 0
+        agree = agree_same = 0
         for r in sel:
             fix = candidate_fix(r["f"], rec[r["qid"]], ex[r["qid"]])
-            agree += bool(fix and ex[r["qid"]]["sql"][fix]["tm"])
+            hit = bool(fix and ex[r["qid"]]["sql"][fix]["tm"])
+            agree += hit
+            agree_same += hit and r["same_q"]
+        n_same = sum(r["same_q"] for r in sel)
         report["relabel_rules"][name] = {"relabeled": len(sel), "label_was_wrong": sum(r["wrong"] for r in sel),
                                          "fix_matches_platinum": agree,
-                                         "fix_accuracy": round(agree / max(len(sel), 1), 3)}
+                                         "fix_accuracy": round(agree / max(len(sel), 1), 3),
+                                         "relabeled_question_unchanged": n_same,
+                                         "fix_accuracy_question_unchanged": round(agree_same / max(n_same, 1), 3)}
     out = ROOT / "runs" / "label_v2"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"analysis_{args.set}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
