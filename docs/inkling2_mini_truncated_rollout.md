@@ -3,7 +3,7 @@
 Run: `runs/dev_inkling2_mini` (BIRD dev, CoT + schema v2, greedy, thinking effort 0.9). This is the first such rollout in question order.
 
 - **Question 3** (`california_schools`, simple): What is the unabbreviated mailing street address of the school with the highest FRPM count for K-12 students?
-- **Evidence:** 
+- **Evidence:** (none)
 - **Gold SQL:** `SELECT T2.MailStreet FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`FRPM Count (K-12)` DESC LIMIT 1`
 - **Prompt:** 6,842 tokens (system prompt + schema v2 + evidence + question); **output:** 16,384 tokens (cap), 53,284 characters, no SQL block produced.
 - The loop ("Need maybe mention ... filter. Good.") starts at character 4,178 (8% of the way in) and runs to the end.
