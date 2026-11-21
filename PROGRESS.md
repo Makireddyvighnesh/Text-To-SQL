@@ -290,3 +290,9 @@ About $175 total: DeepSeek label solve ~$89, DeepSeek judge ~$40, GLM judge ~$23
   - Per-rollout agreement with Platinum is about 60% for all four solver configs (with evidence: DeepSeek 61.2, Inkling 60.0; without: 62.0, 58.5).
   - Flag rules: v1-like (DeepSeek with evidence <= 2 of 4) precision 0.68 / recall 0.85; **all 16 rollouts match gold <= 8: precision 0.70 / recall 0.93, kept labels 93.6% correct**; either audit says wrong: 0.73 / 0.83; both audits: 0.78 / 0.73.
   - Relabel from the cross-family alternative cluster alone matches Platinum's SQL only 37-47% (50-68% when the question wasn't rewritten). So a judge step that picks between candidates (incl. audit fixes) is still needed, and rewritten questions need their own path.
+
+### Inkling-2-Mini on BIRD dev (1 rollout, measured once; 2026-11-21)
+- Bala: evaluate Thinking Machines' new Inkling-2-Mini (26B-A5B MoE) on dev, one rollout per question. Same setup as the DeepSeek reference: `compare_prompts.py --split dev --variants cot:list_v2 --model thinkingmachines/Inkling-2-Mini --renderer tml_v0 --max-tokens 16384`, greedy, thinking effort 0.9 (high), run in WSL.
+- First run scored 0%: the 2026-11-17 cookbook mapped Inkling-2-Mini to the Inkling-1 tokenizer (o200k) and the model produced garbage. Updated `third_party/tinker-cookbook` to 8bf7dd6 (after Release 2026-11-20), which maps it to h200k; re-ran.
+- **EX 56.06%** (860 / 1,534; simple 63.6, moderate 45.9, challenging 40.7). 175 non-executing, mostly the 137 answers that hit the 16k-token cap (greedy reasoning loops); mean output 3,264 tokens.
+- Context: Qwen3-8B base 55.5, Qwen3-8B + RL 59.84, Qwen3.6-35B-A3B 65.06, Qwen3.8-27B 67.73, DeepSeek V4.1 Flash 66.49. Inkling-2-Mini is about level with the base Qwen3-8B, and its truncations cost about 9 points of coverage.
