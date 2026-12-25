@@ -1,0 +1,15 @@
+{
+  "split": "train",
+  "llm": true,
+  "n": 7464,
+  "table_recall": 99.42,
+  "small_db_keep_all": 1821,
+  "no_signal_keep_all": 0,
+  "mean_fraction_of_tables_kept": 0.69,
+  "single_signal_recall_on_linked": {
+    "value": 33.7,
+    "mention": 65.7,
+    "bm25": 67.7,
+    "llm": 89.7
+  }
+}

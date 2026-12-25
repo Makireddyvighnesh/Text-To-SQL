@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "llm": true,
+  "n": 1534,
+  "table_recall": 98.5,
+  "small_db_keep_all": 397,
+  "no_signal_keep_all": 0,
+  "mean_fraction_of_tables_kept": 0.684,
+  "single_signal_recall_on_linked": {
+    "value": 30.6,
+    "mention": 67.6,
+    "bm25": 77.6,
+    "llm": 89.2
+  }
+}

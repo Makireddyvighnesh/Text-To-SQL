@@ -1,0 +1,7 @@
+{"step": 0, "ex": 55.8, "variant": "cot:list_v2", "note": "base Qwen3-8B, runs/compare_dev_linked"}
+{"step": 30, "ex": 57.17, "variant": "cot:list_v2", "note": "runs/dev_rl_pilot_step30"}
+{"step": 50, "ex": 56.65, "variant": "cot:list_v2", "note": "runs/dev_rl_pilot_step50"}
+{"step": 227, "ex": 59.84, "variant": "cot:list_v2", "note": "runs/dev_rl_epoch1_final"}
+{"step": 100, "ex": 58.41, "pred_errors": 89, "mean_output_tokens": 492.7, "variant": "cot:list_v2", "sampler_path": "tinker://a0065033-fff1-5d7d-8b88-b3b4d581b5c9:train:0/sampler_weights/000100"}
+{"step": 150, "ex": 59.13, "pred_errors": 49, "mean_output_tokens": 507.0, "variant": "cot:list_v2", "sampler_path": "tinker://a0065033-fff1-5d7d-8b88-b3b4d581b5c9:train:0/sampler_weights/000150"}
+{"step": 200, "ex": 58.15, "pred_errors": 40, "mean_output_tokens": 490.4, "variant": "cot:list_v2", "sampler_path": "tinker://f5544fb2-f6c7-5e7a-87f5-26851d0d6739:train:0/sampler_weights/000200"}

@@ -1,0 +1,2608 @@
+{
+ "california_schools": {
+  "frpm": {
+   "CDSCode": {
+    "short": "The unique California Department of Education School Code for the school, stored as a 14-character text string.",
+    "long": "This is the primary key and a foreign key referencing schools.CDSCode. Values are 14-digit numbers stored as TEXT (e.g., '01100170109835'). For numeric comparisons or sorting, cast to REAL using CAST(CDSCode AS REAL)."
+   },
+   "Academic Year": {
+    "short": "The academic year for which the data is reported, stored as a text string in 'YYYY-YYYY' format.",
+    "long": "All values are in the exact format '2014-2015'. No other years are present in this dataset."
+   },
+   "County Code": {
+    "short": "The numeric code identifying the county, stored as a two-digit text string.",
+    "long": "Values are two-digit numbers stored as TEXT (e.g., '01', '02'). For numeric comparisons or sorting, cast to REAL using CAST(County Code AS REAL)."
+   },
+   "District Code": {
+    "short": "The numeric code identifying the school district, stored as an integer.",
+    "long": "Values are integers ranging from 10017 to 76901 (e.g., 10017, 31609)."
+   },
+   "School Code": {
+    "short": "The numeric code identifying the specific school within the district, stored as a text string.",
+    "long": "Values are numbers stored as TEXT (e.g., '0109835', '0112607'). For numeric comparisons or sorting, cast to REAL using CAST(School Code AS REAL)."
+   },
+   "County Name": {
+    "short": "The name of the county where the school is located.",
+    "long": "Text values corresponding to the County Code (e.g., 'Alameda', 'Alpine', 'Amador')."
+   },
+   "District Name": {
+    "short": "The name of the school district or educational agency.",
+    "long": "Text values representing the district name (e.g., 'Alameda County Office of Education', 'California School for the Blind (State ...')."
+   },
+   "School Name": {
+    "short": "The name of the specific school.",
+    "long": "Text values representing the school name (e.g., 'FAME Public Charter', 'Envision Academy for Arts & Technology')."
+   },
+   "District Type": {
+    "short": "The classification type of the school district.",
+    "long": "Exact case values are: 'County Office of Education (COE)', 'Elementary School District', 'High School District', 'Non-School Locations', 'State Board of Education', 'State Special Schools', 'Statewide Benefit Charter', 'Unified School District'."
+   },
+   "School Type": {
+    "short": "The classification type of the school.",
+    "long": "Exact case values include: 'Alternative Schools of Choice', 'Continuation High Schools', 'County Community', 'District Community Day Schools', 'Elemen Schools In 1 School Dist. (Public)', 'Elementary Schools (Public)', 'High Schools (Public)', 'High Schools In 1 School Dist. (Public)', 'Intermediate/Middle Schools (Public)', 'Junior High Schools (Public)', 'Juvenile Court Schools', 'K-12 Schools (Public)', 'Opportunity Schools', 'Preschool', 'Special Education Schools (Public)', 'State Special Schools', 'Youth Authority Facilities'. No NULLs."
+   },
+   "Educational Option Type": {
+    "short": "The type of educational option or program offered by the school.",
+    "long": "Exact case values include: 'Alternative School of Choice', 'Community Day School', 'Continuation School', 'County Community School', 'District Special Education Consortia School', 'Home and Hospital', 'Juvenile Court School', 'Opportunity School', 'Special Education School', 'State Special School', 'Traditional', 'Youth Authority School'. No NULLs."
+   },
+   "NSLP Provision Status": {
+    "short": "The National School Lunch Program (NSLP) provision status of the school.",
+    "long": "Exact case values are: 'Breakfast Provision 2', 'CEP', 'Lunch Provision 2', 'Multiple Provision Types', 'Provision 1', 'Provision 2', 'Provision 3'. 82% of values are NULL."
+   },
+   "Charter School (Y/N)": {
+    "short": "A binary indicator of whether the school is a charter school.",
+    "long": "Integer values: 0 represents 'N' (No), 1 represents 'Y' (Yes). Range is 0 to 1. No NULLs."
+   },
+   "Charter School Number": {
+    "short": "The specific charter school identification number.",
+    "long": "Text values representing the charter number (e.g., '0728', '0811'). 88% of values are NULL."
+   },
+   "Charter Funding Type": {
+    "short": "The funding type for charter schools.",
+    "long": "Exact case values are: 'Directly funded', 'Locally funded', 'Not in CS funding model'. 88% of values are NULL."
+   },
+   "IRC": {
+    "short": "An integer indicator, noted as not useful.",
+    "long": "Integer values: 0 or 1. Range is 0 to 1. No NULLs."
+   },
+   "Low Grade": {
+    "short": "The lowest grade level served by the school.",
+    "long": "Exact case values are: '1', '10', '11', '12', '2', '3', '4', '5', '6', '7', '8', '9', 'Adult', 'K', 'P'. Stored as TEXT."
+   },
+   "High Grade": {
+    "short": "The highest grade level served by the school.",
+    "long": "Exact case values are: '1', '10', '11', '12', '13', '2', '3', '4', '5', '6', '7', '8', '9', 'Adult', 'K', 'P', 'Post Secondary'. Stored as TEXT."
+   },
+   "Enrollment (K-12)": {
+    "short": "The total student enrollment for grades K-12.",
+    "long": "Real numbers representing the count of students in grades 1st through 12th (and K). Range is 1.0 to 5333.0."
+   },
+   "Free Meal Count (K-12)": {
+    "short": "The number of students eligible for free meals in grades K-12.",
+    "long": "Real numbers representing the count of students eligible for free meals. Range is 1.0 to 3927.0. 1% of values are NULL. Eligible free rate is calculated as Free Meal Count / Enrollment."
+   },
+   "Percent (%) Eligible Free (K-12)": {
+    "short": "The percentage of K-12 students eligible for free meals.",
+    "long": "Real numbers representing the proportion of eligible students (e.g., 0.519779208831647). Range is 0.00176056338028169 to 1.0. 1% of values are NULL."
+   },
+   "FRPM Count (K-12)": {
+    "short": "The number of students eligible for Free or Reduced Price Meals (FRPM) in grades K-12.",
+    "long": "Real numbers representing the count of students eligible for FRPM. Range is 1.0 to 4419.0. 1% of values are NULL. Eligible FRPM rate is calculated as FRPM Count / Enrollment."
+   },
+   "Percent (%) Eligible FRPM (K-12)": {
+    "short": "The percentage of K-12 students eligible for Free or Reduced Price Meals (FRPM).",
+    "long": "Real numbers representing the proportion of eligible students (e.g., 0.657773689052438). Range is 0.00220507166482911 to 1.0. 1% of values are NULL."
+   },
+   "Enrollment (Ages 5-17)": {
+    "short": "The total student enrollment for students aged 5 to 17.",
+    "long": "Real numbers representing the count of students in this age range. Range is 1.0 to 5271.0. No NULLs."
+   },
+   "Free Meal Count (Ages 5-17)": {
+    "short": "The number of students aged 5-17 eligible for free meals.",
+    "long": "Real numbers representing the count of students eligible for free meals. Range is 1.0 to 3864.0. 1% of values are NULL. Eligible free rate is calculated as Free Meal Count / Enrollment."
+   },
+   "Percent (%) Eligible Free (Ages 5-17)": {
+    "short": "The percentage of students aged 5-17 eligible for free meals.",
+    "long": "Real numbers representing the proportion of eligible students (e.g., 0.516822429906542). Range is 0.00179856115107914 to 1.0. 1% of values are NULL."
+   },
+   "FRPM Count (Ages 5-17)": {
+    "short": "The number of students aged 5-17 eligible for Free or Reduced Price Meals (FRPM).",
+    "long": "Real numbers representing the count of students eligible for FRPM. Range is 1.0 to 4347.0. 1% of values are NULL."
+   },
+   "Percent (%) Eligible FRPM (Ages 5-17)": {
+    "short": "The percentage of students aged 5-17 eligible for Free or Reduced Price Meals (FRPM).",
+    "long": "Real numbers representing the proportion of eligible students (e.g., 0.65607476635514). Range is 0.00220507166482911 to 1.0. 1% of values are NULL."
+   },
+   "2013-14 CALPADS Fall 1 Certification Status": {
+    "short": "The CALPADS Fall 1 Certification Status for the 2013-14 academic year.",
+    "long": "Integer values. All examples show 1, with a range of 1 to 1."
+   }
+  },
+  "satscores": {
+   "cds": {
+    "short": "The California Department of Schools code, stored as a 14-digit numeric string.",
+    "long": "The California Department of Schools code, stored as a 14-digit numeric string (e.g., '10101080000000'). Since it is stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "rtype": {
+    "short": "The school type, represented by a single uppercase letter.",
+    "long": "The school type, represented by a single uppercase letter. Valid values are 'D' and 'S'."
+   },
+   "sname": {
+    "short": "The full name of the school.",
+    "long": "The full name of the school. This column contains 23% NULL values."
+   },
+   "dname": {
+    "short": "The full name of the school district.",
+    "long": "The full name of the school district (e.g., 'Alameda County Office of Education', 'Alameda Unified')."
+   },
+   "cname": {
+    "short": "The name of the county.",
+    "long": "The name of the county (e.g., 'Alameda', 'Amador', 'Butte')."
+   },
+   "enroll12": {
+    "short": "The total enrollment for grades 1 through 12.",
+    "long": "The total enrollment for grades 1 through 12. It is an INTEGER with a range from 0 to 43324."
+   },
+   "NumTstTakr": {
+    "short": "The number of students who took the SAT.",
+    "long": "The number of students who took the SAT in this school. It is an INTEGER with a range from 0 to 24305."
+   },
+   "AvgScrRead": {
+    "short": "The average SAT Reading score.",
+    "long": "The average SAT Reading score. It is an INTEGER with a range from 308 to 653. This column contains 26% NULL values."
+   },
+   "AvgScrMath": {
+    "short": "The average SAT Math score.",
+    "long": "The average SAT Math score. It is an INTEGER with a range from 289 to 699. This column contains 26% NULL values."
+   },
+   "AvgScrWrite": {
+    "short": "The average SAT Writing score.",
+    "long": "The average SAT Writing score. It is an INTEGER with a range from 312 to 671. This column contains 26% NULL values."
+   },
+   "NumGE1500": {
+    "short": "The number of test takers with a total SAT score of 1500 or higher.",
+    "long": "The number of test takers with a total SAT score of 1500 or higher. It is an INTEGER with a range from 0 to 5837. This column contains 26% NULL values. Note: Excellence Rate is calculated as NumGE1500 / NumTstTakr."
+   }
+  },
+  "schools": {
+   "CDSCode": {
+    "short": "The unique California Department of Education school identifier, stored as a 14-digit text string.",
+    "long": "The unique California Department of Education school identifier, stored as a 14-digit text string. Examples include '01100170000000'. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "NCESDist": {
+    "short": "The 7-digit National Center for Educational Statistics school district identification number, stored as text.",
+    "long": "The 7-digit National Center for Educational Statistics school district identification number, stored as text. The first 2 digits identify the state and the last 5 digits identify the district. Examples include '0691051'. 6% of values are NULL. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "NCESSchool": {
+    "short": "The 5-digit National Center for Educational Statistics school identification number, stored as text.",
+    "long": "The 5-digit National Center for Educational Statistics school identification number, stored as text. Combined with NCESDist, it forms a unique 12-digit ID. Examples include '10546'. 28% of values are NULL. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "StatusType": {
+    "short": "The operational status of the district, stored as a specific text code.",
+    "long": "The operational status of the district, stored as a specific text code. Valid exact case values are 'Active' (in operation), 'Closed' (not in operation), 'Merged' (district has merged), and 'Pending'. No NULLs are indicated in the examples, but the field is TEXT."
+   },
+   "County": {
+    "short": "The name of the county where the school is located, stored as text.",
+    "long": "The name of the county where the school is located, stored as text. Examples include 'Alameda', 'Alpine', and 'Amador'. No NULL percentage is specified, but it is a TEXT field."
+   },
+   "District": {
+    "short": "The name of the school district or administrative authority, stored as text.",
+    "long": "The name of the school district or administrative authority, stored as text. Examples include 'Alameda County Office of Education' and 'California School for the Blind (State ...)'. No NULL percentage is specified, but it is a TEXT field."
+   },
+   "School": {
+    "short": "The name of the school, stored as text.",
+    "long": "The name of the school, stored as text. Examples include 'FAME Public Charter' and 'Envision Academy for Arts & Technology'. 8% of values are NULL."
+   },
+   "Street": {
+    "short": "The physical street address of the school, stored as text.",
+    "long": "The physical street address of the school, stored as text. Examples include '313 West Winton Avenue' and '39899 Balentine Drive, Suite 335'. 2% of values are NULL."
+   },
+   "StreetAbr": {
+    "short": "The abbreviated physical street address, stored as text.",
+    "long": "The abbreviated physical street address of the school, district, or administrative authority’s physical location, stored as text. Examples include '313 West Winton Ave.' and '39899 Balentine Dr., Ste. 335'. Some records (primarily closed/retired) may be NULL. 2% of values are NULL."
+   },
+   "City": {
+    "short": "The city of the school's location, stored as text.",
+    "long": "The city of the school's location, stored as text. Examples include 'Hayward', 'Newark', and 'Oakland'. 2% of values are NULL."
+   },
+   "Zip": {
+    "short": "The ZIP code of the school's location, stored as text.",
+    "long": "The ZIP code of the school's location, stored as text. Examples include '94544-1136' and '94560-5359'. 2% of values are NULL."
+   },
+   "State": {
+    "short": "The state abbreviation for the school's location, stored as text.",
+    "long": "The state abbreviation for the school's location, stored as text. All non-NULL values are exactly 'CA'. 2% of values are NULL."
+   },
+   "MailStreet": {
+    "short": "The unabbreviated mailing street address, stored as text.",
+    "long": "The unabbreviated mailing street address of the school, district, or administrative authority, stored as text. Some entities (primarily closed/retired) or active entities without provided mailing addresses may be NULL. Examples include '313 West Winton Avenue'. 2% of values are NULL."
+   },
+   "MailStrAbr": {
+    "short": "The abbreviated mailing street address, stored as text.",
+    "long": "The abbreviated mailing street address of the school, district, or administrative authority, stored as text. Many active entities may not have provided this, and unpopulated cells are filled with StreetAbr data. Examples include '313 West Winton Ave.'. 2% of values are NULL."
+   },
+   "MailCity": {
+    "short": "The city of the mailing address, stored as text.",
+    "long": "The city associated with the mailing address, stored as text. Many entities may not have provided this, and unpopulated cells are filled with City data. Examples include 'Hayward'. 2% of values are NULL."
+   },
+   "MailZip": {
+    "short": "The ZIP code of the mailing address, stored as text.",
+    "long": "The ZIP code associated with the mailing address, stored as text. Many entities may not have provided this, and unpopulated cells are filled with Zip data. Examples include '94544-1136'. 2% of values are NULL."
+   },
+   "MailState": {
+    "short": "The state of the mailing address, stored as text.",
+    "long": "The state within the mailing address, stored as text. Unpopulated cells are filled with State data. All non-NULL values are exactly 'CA'. 2% of values are NULL."
+   },
+   "Phone": {
+    "short": "The phone number of the school, stored as text.",
+    "long": "The phone number of the school, stored as text. Examples include '(510) 887-0152' and '(510) 596-8901'. 34% of values are NULL."
+   },
+   "Ext": {
+    "short": "The phone number extension, stored as text.",
+    "long": "The phone number extension of the school, district, or administrative authority, stored as text. Examples include '130' and '1240'. 97% of values are NULL. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "Website": {
+    "short": "The website address of the school, stored as text.",
+    "long": "The website address of the school, district, or administrative authority, stored as text. Examples include 'www.acoe.org' and 'www.envisionacademy.org/'. 61% of values are NULL."
+   },
+   "OpenDate": {
+    "short": "The date the school opened, stored as a date in YYYY-MM-DD format.",
+    "long": "The date the school opened, stored as a date in YYYY-MM-DD format. Examples include '2005-08-29' and '2006-08-28'. 8% of values are NULL."
+   },
+   "ClosedDate": {
+    "short": "The date the school closed, stored as a date in YYYY-MM-DD format.",
+    "long": "The date the school closed, stored as a date in YYYY-MM-DD format. Examples include '2015-07-31' and '2015-06-30'. 68% of values are NULL."
+   },
+   "Charter": {
+    "short": "A flag indicating if the school is a charter school, stored as an integer 0 or 1.",
+    "long": "A flag indicating if the school is a charter school, stored as an integer. 1 = The school is a charter, 0 = The school is not a charter. Range is 0 to 1. 8% of values are NULL."
+   },
+   "CharterNum": {
+    "short": "The 4-digit charter school number, stored as text.",
+    "long": "The 4-digit charter school number, stored as text. Examples include '0728' and '0811'. 90% of values are NULL."
+   },
+   "FundingType": {
+    "short": "The charter school funding type, stored as specific text codes.",
+    "long": "The charter school funding type, stored as specific text codes. Exact case values are 'Not in CS funding model', 'Locally funded', and 'Directly funded'. 91% of values are NULL."
+   },
+   "DOC": {
+    "short": "The District Ownership Code identifying the administrative authority category, stored as a 2-digit text code.",
+    "long": "The District Ownership Code identifying the administrative authority category, stored as a 2-digit text code. Exact case values are '00', '02', '03', '31', '34', '42', '52', '54', '56', '58', '98', '99'. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "DOCType": {
+    "short": "The text description of the District Ownership Code category, stored as text.",
+    "long": "The text description of the District Ownership Code category, stored as text. Exact case values include 'Administration Only', 'Community College District', 'County Office of Education (COE)', 'Elementary School District', 'High School District', 'Joint Powers Authority (JPA)', 'Non-School Locations', 'Regional Occupation Center/Program (ROC/P)', 'State Board of Education', 'State Special Schools', 'Statewide Benefit Charter', and 'Unified School District'."
+   },
+   "SOC": {
+    "short": "The School Ownership Code identifying the type of school, stored as a 2-digit text code.",
+    "long": "The School Ownership Code identifying the type of school, stored as a 2-digit text code. Exact case values include '08', '09', '10', '11', '13', '14', '15', '31', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '98'. 8% of values are NULL. Since numbers are stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "SOCType": {
+    "short": "The text description of the School Ownership Code type, stored as text.",
+    "long": "The text description of the School Ownership Code type, stored as text. Exact case values include 'Adult Education Centers', 'Alternative Schools of Choice', 'Continuation High Schools', 'County Community', 'District Community Day Schools', 'Elemen Schools In 1 School Dist. (Public)', 'Elementary Schools (Public)', 'High Schools (Public)', 'High Schools In 1 School Dist. (Public)', 'Intermediate/Middle Schools (Public)', 'Junior High Schools (Public)', 'Juvenile Court Schools', 'K-12 Schools (Public)', 'Opportunity Schools', 'Other County Or District Programs', 'Preschool', 'ROC/ROP', 'Special Education Schools (Public)', 'State Special Schools', and 'Youth Authority Facilities'. 8% of values are NULL."
+   },
+   "EdOpsCode": {
+    "short": "The Education Option Code describing the type of education offered, stored as a text code.",
+    "long": "The Education Option Code describing the type of education offered, stored as a text code. Exact case values include 'ALTSOC', 'COMM', 'COMMDAY', 'CON', 'HOMHOS', 'JUV', 'OPP', 'ROP', 'SPEC', 'SPECON', 'SSS', 'TRAD', 'YTH'. 32% of values are NULL."
+   },
+   "EdOpsName": {
+    "short": "The Educational Option Name describing the type of education offered, stored as text.",
+    "long": "The Educational Option Name describing the type of education offered, stored as text. Exact case values include 'Alternative School of Choice', 'Community Day School', 'Continuation School', 'County Community School', 'District Special Education Consortia School', 'Home and Hospital', 'Juvenile Court School', 'Opportunity School', 'ROP', 'Special Education School', 'State Special School', 'Traditional', and 'Youth Authority School'. 32% of values are NULL."
+   },
+   "EILCode": {
+    "short": "The Educational Instruction Level Code describing the grade range served, stored as a text code.",
+    "long": "The Educational Instruction Level Code describing the grade range served, stored as a text code. Exact case values include 'A', 'ELEM', 'ELEMHIGH', 'HS', 'INTMIDJR', 'PS', 'UG'. 8% of values are NULL."
+   },
+   "EILName": {
+    "short": "The Educational Instruction Level Name describing the grade range served, stored as text.",
+    "long": "The Educational Instruction Level Name describing the grade range served, stored as text. Exact case values include 'Adult', 'Elementary', 'Elementary-High Combination', 'High School', 'Intermediate/Middle/Junior High', 'Preschool', and 'Ungraded'. 8% of values are NULL."
+   },
+   "GSoffered": {
+    "short": "The grade span offered by the school, stored as text.",
+    "long": "The grade span offered by the school, district, or administrative authority, stored as text. Examples include 'K-12', '9-12', and 'K-8'. 22% of values are NULL."
+   },
+   "GSserved": {
+    "short": "The grade span served by the school based on enrollment, stored as text.",
+    "long": "The grade span served by the school based on enrollment as reported in CALPADS, stored as text. Examples include 'K-12', '9-12', and 'K-7'. 32% of values are NULL."
+   },
+   "Virtual": {
+    "short": "The type of virtual instruction offered, stored as a single character code.",
+    "long": "The type of virtual instruction offered, stored as a single character code. Exact case values are 'F' (Exclusively Virtual), 'N' (Not Virtual), and 'P' (Primarily Virtual). 39% of values are NULL."
+   },
+   "Magnet": {
+    "short": "A flag indicating if the school is a magnet school, stored as an integer 0 or 1.",
+    "long": "A flag indicating if the school is a magnet school, stored as an integer. 1 = Magnet, 0 = Not Magnet. Range is 0 to 1. 40% of values are NULL."
+   },
+   "Latitude": {
+    "short": "The latitude of the school's location, stored as a real number.",
+    "long": "The latitude of the school's location, stored as a real number. Range is 32.547737 to 44.219305. Examples include 37.658212. 27% of values are NULL."
+   },
+   "Longitude": {
+    "short": "The longitude of the school's location, stored as a real number.",
+    "long": "The longitude of the school's location, stored as a real number. Range is -124.28481 to -83.781133. Examples include -122.09713. 27% of values are NULL."
+   },
+   "AdmFName1": {
+    "short": "The first name of the primary administrator, stored as text.",
+    "long": "The first name of the superintendent or principal, stored as text. Only active and pending districts and schools will display this information. Examples include 'L Karen' and 'Laura'. 34% of values are NULL."
+   },
+   "AdmLName1": {
+    "short": "The last name of the primary administrator, stored as text.",
+    "long": "The last name of the superintendent or principal, stored as text. Only active and pending districts and schools will display this information. Examples include 'Monroe' and 'Robell'. 34% of values are NULL."
+   },
+   "AdmEmail1": {
+    "short": "The email address of the primary administrator, stored as text.",
+    "long": "The email address of the superintendent or principal, stored as text. Only active and pending districts and schools will display this information. Examples include 'lkmonroe@acoe.org'. 34% of values are NULL."
+   },
+   "AdmFName2": {
+    "short": "The first name of the secondary administrator, stored as text.",
+    "long": "The first name of the secondary administrator, stored as text. Examples include 'Sau-Lim (Lance)' and 'Jennifer'. 98% of values are NULL."
+   },
+   "AdmLName2": {
+    "short": "The last name of the secondary administrator, stored as text.",
+    "long": "The last name of the secondary administrator, stored as text. Examples include 'Tsang' and 'Koelling'. 98% of values are NULL."
+   },
+   "AdmEmail2": {
+    "short": "The email address of the secondary administrator, stored as text.",
+    "long": "The email address of the secondary administrator, stored as text. Examples include 'stsang@unityhigh.org'. 98% of values are NULL."
+   },
+   "AdmFName3": {
+    "short": "The first name of the tertiary administrator, stored as text.",
+    "long": "The first name of the tertiary administrator, stored as text. Examples include 'Drew' and 'Irma'. 100% of values are NULL."
+   },
+   "AdmLName3": {
+    "short": "The last name of the tertiary administrator, stored as text.",
+    "long": "The last name of the tertiary administrator, stored as text. Examples include 'Sarratore' and 'Munoz'. 100% of values are NULL."
+   },
+   "AdmEmail3": {
+    "short": "The email address of the tertiary administrator, stored as text.",
+    "long": "The email address of the tertiary administrator, stored as text. Examples include 'dsarratore@vincentacademy.org'. 100% of values are NULL."
+   },
+   "LastUpdate": {
+    "short": "The date the record was last updated, stored as a date in YYYY-MM-DD format.",
+    "long": "The date the record was last updated, stored as a date in YYYY-MM-DD format. Examples include '2015-06-23' and '2015-09-01'."
+   }
+  }
+ },
+ "card_games": {
+  "cards": {},
+  "foreign_data": {
+   "id": {
+    "short": "A unique integer identifier for each row in the table, ranging from 1 to 100000.",
+    "long": "An INTEGER primary key representing the unique row ID. Values are integers in the range 1 to 100000. No NULLs allowed as it is the primary key."
+   },
+   "flavorText": {
+    "short": "The flavor text of the card in the foreign language, stored as a TEXT string.",
+    "long": "A TEXT column containing the card's flavor text. Values are strings that may include special characters and punctuation specific to the language (e.g., German quotes „...“, Spanish quotes «...»). No specific format constraints other than being valid text."
+   },
+   "language": {
+    "short": "The language of the card's foreign data, stored as a specific English string.",
+    "long": "A TEXT column indicating the language. Must match one of the exact case-sensitive values: 'Chinese Simplified', 'Chinese Traditional', 'French', 'German', 'Italian', 'Japanese', 'Korean', 'Portuguese (Brazil)', 'Russian', or 'Spanish'."
+   },
+   "multiverseid": {
+    "short": "The multiverse identifier for the card in the foreign database, stored as an INTEGER.",
+    "long": "An INTEGER column representing the multiverse ID. Values range from 75476 to 503604. Approximately 14% of values are NULL."
+   },
+   "name": {
+    "short": "The name of the card in the foreign language, stored as a TEXT string.",
+    "long": "A TEXT column containing the card's name in the foreign language. Values are strings that may include accented characters and special symbols (e.g., 'Élu de l'Ancêtre'). No specific format constraints other than being valid text."
+   },
+   "text": {
+    "short": "The ruling text of the card in the foreign language, stored as a TEXT string.",
+    "long": "A TEXT column containing the card's ruling text. Values are strings that may include special characters, punctuation, and abbreviations specific to the language (e.g., 'Erstschlag', 'Daña primero'). No specific format constraints other than being valid text."
+   },
+   "type": {
+    "short": "The card type in the foreign language, including supertypes and subtypes, stored as a TEXT string.",
+    "long": "A TEXT column containing the card's type information. Values are strings that may include special characters, punctuation, and separators specific to the language (e.g., 'Kreatur — Mensch, Kleriker', 'Créature : humain et clerc'). No specific format constraints other than being valid text."
+   },
+   "uuid": {
+    "short": "A universally unique identifier linking the foreign data to the main cards table, stored as a TEXT string.",
+    "long": "A TEXT column containing a UUID string in the format 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' (8-4-4-4-12 hexadecimal digits). It serves as a foreign key referencing the 'uuid' column in the 'cards' table. Examples: '5f8287b1-5bb6-5f4c-ad17-316a40d5bb0c'."
+   }
+  },
+  "legalities": {
+   "id": {
+    "short": "A unique integer identifier for each legality record, ranging from 1 to 100000.",
+    "long": "An INTEGER primary key representing a unique ID for the legality entry. Values are integers in the range 1 to 100000. No specific literal format is required other than standard integer syntax."
+   },
+   "format": {
+    "short": "The specific format of play, stored as a lowercase text string.",
+    "long": "A TEXT column containing the format of play. Values are lowercase strings. Common exact values include: 'brawl', 'commander', 'duel', 'future', 'gladiator', 'historic', 'legacy', 'modern', 'oldschool', 'pauper', 'penny', 'pioneer', 'premodern', 'standard', 'vintage'. When filtering, use these exact lowercase strings."
+   },
+   "status": {
+    "short": "The legality status of a card in a format, stored as a capitalized text string.",
+    "long": "A TEXT column indicating the status. Values are capitalized strings. Common exact values are: 'Banned', 'Legal', 'Restricted'. When filtering, use these exact capitalized strings."
+   },
+   "uuid": {
+    "short": "A unique identifier for the card, stored as a standard UUID string.",
+    "long": "A TEXT column containing a UUID (Universally Unique Identifier) that links to the cards table. Values are strings in the format 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' (8-4-4-4-12 hexadecimal characters). Examples: '5f8287b1-5bb6-5f4c-ad17-316a40d5bb0c'. Use this exact string format for joins or filters."
+   }
+  },
+  "rulings": {
+   "id": {
+    "short": "A unique integer identifier for each ruling, ranging from 1 to 87769.",
+    "long": "An INTEGER primary key representing a unique ID for each ruling; values are integers in the range 1 to 87769."
+   },
+   "date": {
+    "short": "The date the ruling was issued, formatted as YYYY-MM-DD.",
+    "long": "A DATE column storing dates in the exact format 'YYYY-MM-DD' (e.g., '2007-07-15'); use this format for SQL date literals and filters."
+   },
+   "text": {
+    "short": "A text description explaining the details of the ruling.",
+    "long": "A TEXT column containing the ruling's description; values are arbitrary strings (e.g., 'You draw the card when Bandage resolves...') and may be truncated in examples but should be treated as full text strings in SQL."
+   },
+   "uuid": {
+    "short": "A UUID string linking the ruling to a specific card.",
+    "long": "A TEXT column containing a UUID in the standard format 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' (e.g., '6d268c95-c176-5766-9a46-c14f739aba1c'); used as a foreign key to join with the cards table via cards.uuid."
+   }
+  },
+  "set_translations": {
+   "id": {
+    "short": "A unique integer identifier for the set translation record, ranging from 1 to 1210.",
+    "long": "An INTEGER primary key representing the unique ID for this set translation; values are integers in the range 1 to 1210."
+   },
+   "language": {
+    "short": "The language of the card set translation, stored as a specific English string.",
+    "long": "A TEXT column containing the language name; exact case-sensitive values are 'Chinese Simplified', 'Chinese Traditional', 'French', 'German', 'Italian', 'Japanese', 'Korean', 'Portuguese (Brazil)', 'Russian', or 'Spanish'."
+   },
+   "setCode": {
+    "short": "The code identifying the specific card set, stored as a text string.",
+    "long": "A TEXT foreign key referencing sets.code; contains the set code as a string (e.g., '10E', '4ED', '5DN')."
+   },
+   "translation": {
+    "short": "The translated name of the card set in the specified language, which may be NULL.",
+    "long": "A TEXT column containing the translated set name (e.g., '核心系列第十版', 'Dixième édition'); approximately 19% of values are NULL."
+   }
+  },
+  "sets": {
+   "id": {
+    "short": "A unique integer identifier for the set, ranging from 1 to 551.",
+    "long": "An INTEGER primary key representing the unique ID for the set. Values are integers in the range 1 to 551."
+   },
+   "baseSetSize": {
+    "short": "An integer representing the number of cards in the base set.",
+    "long": "An INTEGER storing the count of cards in the set. Values are integers in the range 0 to 1694."
+   },
+   "block": {
+    "short": "A text string indicating the block name the set belongs to, or NULL if not applicable.",
+    "long": "A TEXT column containing the block name (e.g., 'Core Set', 'Mirrodin', 'Kaladesh'). 51% of values are NULL."
+   },
+   "booster": {
+    "short": "A text string describing the contents and weights of cards in a booster pack, or NULL if not available.",
+    "long": "A TEXT column containing a JSON-like structure detailing booster pack possibilities (e.g., \"{'default': {'boosters': [{'contents': ...'\"). 75% of values are NULL."
+   },
+   "code": {
+    "short": "A text string representing the official set code.",
+    "long": "A TEXT column containing the set code (e.g., '10E', '2ED', '2XM')."
+   },
+   "isFoilOnly": {
+    "short": "An integer flag indicating if the set is foil-only (1) or not (0).",
+    "long": "An INTEGER column where 1 indicates the set is only available in foil, and 0 indicates it is not. Values are restricted to 0 or 1."
+   },
+   "isForeignOnly": {
+    "short": "An integer flag indicating if the set is available only outside the USA (1) or not (0).",
+    "long": "An INTEGER column where 1 indicates the set is available only outside the United States of America, and 0 indicates it is not. Values are restricted to 0 or 1."
+   },
+   "isNonFoilOnly": {
+    "short": "An integer flag indicating if the set is non-foil-only (1) or not (0).",
+    "long": "An INTEGER column where 1 indicates the set is only available in non-foil, and 0 indicates it is not. Values are restricted to 0 or 1."
+   },
+   "isOnlineOnly": {
+    "short": "An integer flag indicating if the set is online-only (1) or not (0).",
+    "long": "An INTEGER column where 1 indicates the set is only available in online game variations, and 0 indicates it is not. Values are restricted to 0 or 1."
+   },
+   "isPartialPreview": {
+    "short": "An integer flag indicating if the set is a partial preview (1) or not (0).",
+    "long": "An INTEGER column where 1 indicates the set is still in preview (spoiled) and does not have complete data, and 0 indicates it is not. Values are restricted to 0 or 1."
+   },
+   "keyruneCode": {
+    "short": "A text string representing the Keyrune code for set image icons.",
+    "long": "A TEXT column containing the matching Keyrune code for set image icons (e.g., '10E', '2ED', '2XM')."
+   },
+   "mcmId": {
+    "short": "An integer identifier for the set on Magic Card Market, or NULL if not available.",
+    "long": "An INTEGER column storing the Magic Card Market set identifier. Values range from 4 to 3660. 64% of values are NULL."
+   },
+   "mcmIdExtras": {
+    "short": "An integer identifier for the second part of a split Magic Card Market set, or NULL if not applicable.",
+    "long": "An INTEGER column representing the second set's identifier if a set is printed in two sets. Values range from 2371 to 3680. 98% of values are NULL."
+   },
+   "mcmName": {
+    "short": "A text string of the set's name on Magic Card Market, or NULL if not available.",
+    "long": "A TEXT column containing the Magic Card Market name for the set (e.g., 'Tenth Edition', 'Double Masters'). 64% of values are NULL."
+   },
+   "mtgoCode": {
+    "short": "A text string representing the set code on Magic: The Gathering Online, or NULL if not available.",
+    "long": "A TEXT column containing the set code as it appears on Magic: The Gathering Online (e.g., '10E', '2XM', '5DN'). If NULL or empty, the set does not appear on MTGO. 71% of values are NULL."
+   },
+   "name": {
+    "short": "A text string representing the full name of the set.",
+    "long": "A TEXT column containing the name of the set (e.g., 'Tenth Edition', 'Unlimited Edition', 'Double Masters')."
+   },
+   "parentCode": {
+    "short": "A text string representing the parent set code for variations, or NULL if not applicable.",
+    "long": "A TEXT column containing the parent set code for set variations like promotions or guild kits (e.g., 'JMP', 'MH1', 'ZNR'). 72% of values are NULL."
+   },
+   "releaseDate": {
+    "short": "A date string in ISO 8601 format (YYYY-MM-DD) indicating the set's release date.",
+    "long": "A DATE column storing the release date in ISO 8601 format. Examples include '2007-07-13', '1993-12-01', '2020-08-07'. Format is strictly YYYY-MM-DD."
+   },
+   "tcgplayerGroupId": {
+    "short": "An integer group identifier for the set on TCGplayer, or NULL if not available.",
+    "long": "An INTEGER column storing the group identifier of the set on TCGplayer. Values range from 1 to 2778. 53% of values are NULL."
+   },
+   "totalSetSize": {
+    "short": "An integer representing the total number of cards in the set, including promotional cards.",
+    "long": "An INTEGER column storing the total number of cards in the set, including promotional and related supplemental products but excluding Alchemy modifications (though those cards are included in the set itself). Values range from 0 to 1694."
+   },
+   "type": {
+    "short": "A text string indicating the expansion type of the set.",
+    "long": "A TEXT column containing the expansion type. Valid values (exact case) are: 'alchemy', 'archenemy', 'arsenal', 'box', 'commander', 'core', 'draft_innovation', 'duel_deck', 'expansion', 'from_the_vault', 'funny', 'masterpiece', 'masters', 'memorabilia', 'planechase', 'premium_deck', 'promo', 'spellbook', 'starter', 'token', 'treasure_chest', 'vanguard'."
+   }
+  }
+ },
+ "codebase_community": {
+  "badges": {
+   "Id": {
+    "short": "The unique integer identifier for the badge, ranging from 1 to 92240.",
+    "long": "The unique integer identifier for the badge, ranging from 1 to 92240."
+   },
+   "UserId": {
+    "short": "The integer ID of the user who obtained the badge, referencing the users table.",
+    "long": "The integer ID of the user who obtained the badge, referencing the users table (users.Id), with values ranging from 2 to 55746."
+   },
+   "Name": {
+    "short": "The name of the badge obtained by the user, stored as text.",
+    "long": "The name of the badge obtained by the user, stored as text, with common values including 'Teacher', 'Student', and 'Editor'."
+   },
+   "Date": {
+    "short": "The date and time the user obtained the badge, stored as a datetime string.",
+    "long": "The date and time the user obtained the badge, stored as a datetime string in the format 'YYYY-MM-DD HH:MM:SS' (e.g., '2010-07-19 19:39:07.0')."
+   }
+  },
+  "comments": {
+   "Id": {
+    "short": "The unique identifier for the comment, stored as an integer ranging from 1 to 123890.",
+    "long": "The unique identifier for the comment, stored as an INTEGER. The values range from 1 to 123890. It is the primary key of the table."
+   },
+   "PostId": {
+    "short": "The unique identifier of the post this comment belongs to, stored as an integer ranging from 1 to 64261.",
+    "long": "The unique identifier of the post this comment belongs to, stored as an INTEGER. It is a foreign key referencing posts.Id. The values range from 1 to 64261."
+   },
+   "Score": {
+    "short": "The rating score of the comment, stored as an integer ranging from 0 to 90.",
+    "long": "The rating score of the comment, stored as an INTEGER. The values range from 0 to 90. A score greater than 60 indicates a positive comment, while a score less than 60 indicates a negative comment."
+   },
+   "Text": {
+    "short": "The detailed content of the comment, stored as text.",
+    "long": "The detailed content of the comment, stored as TEXT. Values are variable-length strings containing the comment body."
+   },
+   "CreationDate": {
+    "short": "The date and time the comment was created, stored as a datetime string in YYYY-MM-DD HH:MM:SS format.",
+    "long": "The date and time the comment was created, stored as DATETIME. The format is 'YYYY-MM-DD HH:MM:SS' (e.g., '2010-07-19 19:15:52.0'). Note that the examples include a trailing '.0' for seconds, so filters should account for this specific string representation or use date functions."
+   },
+   "UserId": {
+    "short": "The unique identifier of the user who posted the comment, stored as an integer ranging from 3 to 43908, with 2% NULL values.",
+    "long": "The unique identifier of the user who posted the comment, stored as an INTEGER. It is a foreign key referencing users.Id. The values range from 3 to 43908. Approximately 2% of values are NULL."
+   },
+   "UserDisplayName": {
+    "short": "The display name of the user who posted the comment, stored as text, with 98% NULL values.",
+    "long": "The display name of the user who posted the comment, stored as TEXT. Approximately 98% of values are NULL. When present, values are strings like 'user28', 'Statprof', or 'jjgibaja'."
+   }
+  },
+  "postHistory": {
+   "Id": {
+    "short": "The unique identifier for the post history record, stored as an integer ranging from 1 to 116645.",
+    "long": "The unique identifier for the post history record, stored as an integer ranging from 1 to 116645. It is the primary key and should be used as an integer literal in SQL queries."
+   },
+   "PostHistoryTypeId": {
+    "short": "The identifier for the type of post history event, stored as an integer ranging from 1 to 38.",
+    "long": "The identifier for the type of post history event, stored as an integer ranging from 1 to 38. Use integer literals for filtering (e.g., WHERE PostHistoryTypeId = 2)."
+   },
+   "PostId": {
+    "short": "The unique identifier of the associated post, stored as an integer ranging from 1 to 36018.",
+    "long": "The unique identifier of the associated post, stored as an integer ranging from 1 to 36018. It is a foreign key referencing posts.Id and should be used as an integer literal in SQL queries."
+   },
+   "RevisionGUID": {
+    "short": "The globally unique identifier for the revision, stored as a text string in standard UUID format.",
+    "long": "The globally unique identifier for the revision, stored as a text string in standard UUID format (e.g., 'e58bf7fd-e60f-4c58-a6e4-dfc91cf98a69'). Use single-quoted strings for filtering."
+   },
+   "CreationDate": {
+    "short": "The date and time the post history record was created, stored as a datetime string in 'YYYY-MM-DD HH:MM:SS' format.",
+    "long": "The date and time the post history record was created, stored as a datetime string in 'YYYY-MM-DD HH:MM:SS' format (e.g., '2010-07-19 19:12:12.0'). Use single-quoted strings for filtering and date comparisons."
+   },
+   "UserId": {
+    "short": "The identifier of the user who created the post history record, stored as an integer ranging from -1 to 55226, with 9% NULL values.",
+    "long": "The identifier of the user who created the post history record, stored as an integer ranging from -1 to 55226. It is a foreign key referencing users.Id. Note that 9% of values are NULL; use IS NULL or IS NOT NULL for filtering. Use integer literals for specific user IDs."
+   },
+   "Text": {
+    "short": "The detailed content of the post history entry, stored as a text string.",
+    "long": "The detailed content of the post history entry, stored as a text string. It may contain HTML tags or plain text. Use single-quoted strings for filtering, ensuring proper escaping of special characters."
+   },
+   "Comment": {
+    "short": "A comment associated with the post history entry, stored as a text string.",
+    "long": "A comment associated with the post history entry, stored as a text string. It may be empty (''). Use single-quoted strings for filtering."
+   },
+   "UserDisplayName": {
+    "short": "The display name of the user who created the post history record, stored as a text string.",
+    "long": "The display name of the user who created the post history record, stored as a text string. It may be empty (''). Use single-quoted strings for filtering."
+   }
+  },
+  "postLinks": {
+   "Id": {
+    "short": "The unique identifier for the post link, stored as an integer ranging from 108 to 3356789.",
+    "long": "The unique identifier for the post link, stored as an INTEGER. Values range from 108 to 3356789. No NULLs are indicated, and it serves as the primary key."
+   },
+   "CreationDate": {
+    "short": "The date and time the post link was created, stored as a DATETIME string in 'YYYY-MM-DD HH:MM:SS.0' format.",
+    "long": "The date and time the post link was created, stored as a DATETIME. Values are strings formatted as 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-21 14:47:33.0'). When filtering or inserting, use this exact string format including the trailing '.0'."
+   },
+   "PostId": {
+    "short": "The ID of the post associated with the link, stored as an integer ranging from 4 to 115360.",
+    "long": "The ID of the post associated with the link, stored as an INTEGER. Values range from 4 to 115360. It is a foreign key referencing posts.Id."
+   },
+   "RelatedPostId": {
+    "short": "The ID of the related post, stored as an integer ranging from 1 to 115163.",
+    "long": "The ID of the related post, stored as an INTEGER. Values range from 1 to 115163. It is a foreign key referencing posts.Id."
+   },
+   "LinkTypeId": {
+    "short": "The ID of the link type, stored as an integer with values ranging from 1 to 3.",
+    "long": "The ID of the link type, stored as an INTEGER. Valid values are integers in the range 1 to 3 (e.g., 1, 3). Use these exact integer values for filtering or insertion."
+   }
+  },
+  "posts": {
+   "Id": {
+    "short": "The unique identifier for the post, stored as an integer ranging from 1 to 115378.",
+    "long": "The unique identifier for the post, stored as an INTEGER. It is the primary key with a range of 1 to 115378. Values are positive integers."
+   },
+   "PostTypeId": {
+    "short": "The ID representing the type of the post, stored as an integer ranging from 1 to 7.",
+    "long": "The ID representing the type of the post, stored as an INTEGER. Valid values are integers in the range 1 to 7. Common types include 1 (Question) and 2 (Answer), though specific type mappings are not provided, only the ID range."
+   },
+   "AcceptedAnswerId": {
+    "short": "The ID of the accepted answer for the post, stored as an integer, with 84% of values being NULL.",
+    "long": "The ID of the accepted answer for the post, stored as an INTEGER. It is NULL for 84% of posts. When present, values range from 5 to 115345. This column typically references the Id of another post in the same table."
+   },
+   "CreaionDate": {
+    "short": "The date and time the post was created, stored as a DATETIME string in 'YYYY-MM-DD HH:MM:SS.0' format.",
+    "long": "The date and time the post was created, stored as a DATETIME. The format is 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-19 19:12:12.0'). There are no NULL values indicated for this column."
+   },
+   "Score": {
+    "short": "The score of the post, stored as an integer ranging from -19 to 192.",
+    "long": "The score of the post, stored as an INTEGER. Values range from -19 to 192. Negative scores are possible."
+   },
+   "ViewCount": {
+    "short": "The number of views the post has received, stored as an integer, with 53% of values being NULL.",
+    "long": "The number of views the post has received, stored as an INTEGER. It is NULL for 53% of posts. When present, values range from 1 to 175495. Higher values indicate higher popularity."
+   },
+   "Body": {
+    "short": "The main content body of the post, stored as TEXT, typically containing HTML tags.",
+    "long": "The main content body of the post, stored as TEXT. It is never NULL. Examples show it contains HTML-formatted text (e.g., '<p>How should I elicit prior distributi...'). No specific range is given, but it is a text field."
+   },
+   "OwnerUserId": {
+    "short": "The ID of the user who owns the post, stored as an integer, with 2% of values being NULL.",
+    "long": "The ID of the user who owns the post, stored as an INTEGER. It is NULL for 2% of posts. When present, values range from -1 to 55746. It is a foreign key referencing users.Id. Note that -1 is a possible value."
+   },
+   "LasActivityDate": {
+    "short": "The date and time of the last activity on the post, stored as a DATETIME string in 'YYYY-MM-DD HH:MM:SS.0' format.",
+    "long": "The date and time of the last activity on the post, stored as a DATETIME. The format is 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-09-15 21:08:26.0'). There are no NULL values indicated for this column."
+   },
+   "Title": {
+    "short": "The title of the post, stored as TEXT, with 53% of values being NULL.",
+    "long": "The title of the post, stored as TEXT. It is NULL for 53% of posts. When present, it is a string (e.g., 'Eliciting priors from experts'). No specific length constraints are provided."
+   },
+   "Tags": {
+    "short": "The tags associated with the post, stored as TEXT in a custom XML-like format, with 53% of values being NULL.",
+    "long": "The tags associated with the post, stored as TEXT. It is NULL for 53% of posts. When present, tags are enclosed in angle brackets and concatenated without separators (e.g., '<bayesian><prior><elicitation>')."
+   },
+   "AnswerCount": {
+    "short": "The total number of answers for the post, stored as an integer, with 53% of values being NULL.",
+    "long": "The total number of answers for the post, stored as an INTEGER. It is NULL for 53% of posts. When present, values range from 0 to 136."
+   },
+   "CommentCount": {
+    "short": "The total number of comments on the post, stored as an integer ranging from 0 to 45.",
+    "long": "The total number of comments on the post, stored as an INTEGER. Values range from 0 to 45. There are no NULL values indicated for this column."
+   },
+   "FavoriteCount": {
+    "short": "The total number of favorites for the post, stored as an integer, with 86% of values being NULL.",
+    "long": "The total number of favorites for the post, stored as an INTEGER. It is NULL for 86% of posts. When present, values range from 0 to 233. Higher values indicate more valuable posts."
+   },
+   "LastEditorUserId": {
+    "short": "The ID of the user who last edited the post, stored as an integer, with 51% of values being NULL.",
+    "long": "The ID of the user who last edited the post, stored as an INTEGER. It is NULL for 51% of posts. When present, values range from -1 to 55733. It is a foreign key referencing users.Id. Note that -1 is a possible value."
+   },
+   "LastEditDate": {
+    "short": "The date and time the post was last edited, stored as a DATETIME string, with 51% of values being NULL.",
+    "long": "The date and time the post was last edited, stored as a DATETIME. It is NULL for 51% of posts. When present, the format is 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-08-07 17:56:44.0')."
+   },
+   "CommunityOwnedDate": {
+    "short": "The date and time the post became community-owned, stored as a DATETIME string, with 97% of values being NULL.",
+    "long": "The date and time the post became community-owned, stored as a DATETIME. It is NULL for 97% of posts. When present, the format is 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-19 19:13:28.0')."
+   },
+   "ParentId": {
+    "short": "The ID of the parent post if this post is a child, stored as an integer, with 48% of values being NULL.",
+    "long": "The ID of the parent post if this post is a child, stored as an INTEGER. It is NULL for 48% of posts (indicating a root post). When present, values range from 1 to 115375. It is a foreign key referencing posts.Id."
+   },
+   "ClosedDate": {
+    "short": "The date and time the post was closed, stored as a DATETIME string, with 98% of values being NULL.",
+    "long": "The date and time the post was closed, stored as a DATETIME. It is NULL for 98% of posts (indicating the post is not closed). When present, the format is 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-19 20:19:46.0')."
+   },
+   "OwnerDisplayName": {
+    "short": "The display name of the post owner, stored as TEXT, with 97% of values being NULL.",
+    "long": "The display name of the post owner, stored as TEXT. It is NULL for 97% of posts. When present, it is a string (e.g., 'user28', 'Michael Bishop')."
+   },
+   "LastEditorDisplayName": {
+    "short": "The display name of the last editor of the post, stored as TEXT, with 99% of values being NULL.",
+    "long": "The display name of the last editor of the post, stored as TEXT. It is NULL for 99% of posts. When present, it is a string (e.g., 'user28', 'sjcockell')."
+   }
+  },
+  "tags": {
+   "Id": {
+    "short": "The unique integer identifier for the tag, ranging from 1 to 1869.",
+    "long": "The unique integer identifier for the tag, ranging from 1 to 1869. It is an INTEGER primary key."
+   },
+   "TagName": {
+    "short": "The full name of the tag, stored as a text string.",
+    "long": "The full name of the tag, stored as a TEXT string. Examples include 'bayesian', 'prior', and 'elicitation'. Values are case-sensitive strings."
+   },
+   "Count": {
+    "short": "The number of posts that contain this tag, stored as an integer.",
+    "long": "The number of posts that contain this tag, stored as an INTEGER. Values range from 1 to 7244, where higher counts indicate more popular tags."
+   },
+   "ExcerptPostId": {
+    "short": "The ID of the post containing the tag's excerpt, stored as an integer or NULL.",
+    "long": "The ID of the post containing the tag's excerpt, stored as an INTEGER. It is a foreign key referencing posts.Id. 42% of values are NULL. Valid non-NULL values range from 2331 to 114058."
+   },
+   "WikiPostId": {
+    "short": "The ID of the post containing the tag's wiki content, stored as an integer or NULL.",
+    "long": "The ID of the post containing the tag's wiki content, stored as an INTEGER. 42% of values are NULL. Valid non-NULL values range from 2254 to 114057."
+   }
+  },
+  "users": {
+   "Id": {
+    "short": "The unique integer identifier for the user, ranging from -1 to 55747.",
+    "long": "The unique integer identifier for the user, ranging from -1 to 55747. Values are integers; no specific NULL handling is mentioned, but -1 is a valid example value."
+   },
+   "Reputation": {
+    "short": "The user's integer reputation score, indicating influence, ranging from 1 to 87393.",
+    "long": "The user's integer reputation score, indicating influence, ranging from 1 to 87393. Values are integers; no NULLs are indicated in the range or examples."
+   },
+   "CreationDate": {
+    "short": "The date and time the user account was created, formatted as 'YYYY-MM-DD HH:MM:SS.0'.",
+    "long": "The date and time the user account was created, formatted as 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-19 06:55:26.0'). Values are DATETIME strings; no NULLs are indicated."
+   },
+   "DisplayName": {
+    "short": "The user's display name as a text string.",
+    "long": "The user's display name as a text string (e.g., 'Community', 'Geoff Dalgas'). Values are TEXT; no NULLs are indicated."
+   },
+   "LastAccessDate": {
+    "short": "The date and time of the user's last access, formatted as 'YYYY-MM-DD HH:MM:SS.0'.",
+    "long": "The date and time of the user's last access, formatted as 'YYYY-MM-DD HH:MM:SS.0' (e.g., '2010-07-19 06:55:26.0'). Values are DATETIME strings; no NULLs are indicated."
+   },
+   "WebsiteUrl": {
+    "short": "The user's website URL as a text string, which is NULL for 80% of users.",
+    "long": "The user's website URL as a text string (e.g., 'http://meta.stackexchange.com/'). 80% of values are NULL. Values are TEXT."
+   },
+   "Location": {
+    "short": "The user's location as a text string, which is NULL for 71% of users.",
+    "long": "The user's location as a text string (e.g., 'on the server farm', 'Corvallis, OR'). 71% of values are NULL. Values are TEXT."
+   },
+   "AboutMe": {
+    "short": "The user's self-introduction in HTML format, which is NULL for 77% of users.",
+    "long": "The user's self-introduction in HTML format (e.g., '<p>Hi, I\\'m not really a person.</p>\\n...'). 77% of values are NULL. Values are TEXT."
+   },
+   "Views": {
+    "short": "The number of views the user has received, ranging from 0 to 20932.",
+    "long": "The number of views the user has received, ranging from 0 to 20932. Values are integers; no NULLs are indicated."
+   },
+   "UpVotes": {
+    "short": "The number of upvotes the user has received, ranging from 0 to 11442.",
+    "long": "The number of upvotes the user has received, ranging from 0 to 11442. Values are integers; no NULLs are indicated."
+   },
+   "DownVotes": {
+    "short": "The number of downvotes the user has received, ranging from 0 to 1920.",
+    "long": "The number of downvotes the user has received, ranging from 0 to 1920. Values are integers; no NULLs are indicated."
+   },
+   "AccountId": {
+    "short": "The unique integer identifier for the account, ranging from -1 to 5027354.",
+    "long": "The unique integer identifier for the account, ranging from -1 to 5027354. Values are integers; no NULLs are indicated."
+   },
+   "Age": {
+    "short": "The user's age in years, ranging from 13 to 94, which is NULL for 79% of users.",
+    "long": "The user's age in years, ranging from 13 to 94. 79% of values are NULL. Values are integers; no specific category codes are stored, just the numeric age."
+   },
+   "ProfileImageUrl": {
+    "short": "The URL to the user's profile image, which is NULL for 59% of users.",
+    "long": "The URL to the user's profile image as a text string (e.g., 'http://i.stack.imgur.com/d1oHX.jpg'). 59% of values are NULL. Values are TEXT."
+   }
+  },
+  "votes": {
+   "Id": {
+    "short": "The unique identifier for the vote, stored as an integer ranging from 1 to 43538.",
+    "long": "The unique identifier for the vote, stored as an INTEGER. Values are integers ranging from 1 to 43538. This column is the primary key and is never NULL."
+   },
+   "PostId": {
+    "short": "The ID of the post that received the vote, stored as an integer ranging from 1 to 16921.",
+    "long": "The ID of the post that received the vote, stored as an INTEGER. Values are integers ranging from 1 to 16921. This column is a foreign key referencing posts.Id and is never NULL."
+   },
+   "VoteTypeId": {
+    "short": "The ID representing the type of vote, stored as an integer ranging from 1 to 16.",
+    "long": "The ID representing the type of vote, stored as an INTEGER. Values are integers ranging from 1 to 16. Common values include 2, 5, and 3. This column is never NULL."
+   },
+   "CreationDate": {
+    "short": "The date the vote was created, stored as a string in YYYY-MM-DD format.",
+    "long": "The date the vote was created, stored as a DATE type but represented as a string literal in the format 'YYYY-MM-DD' (e.g., '2010-07-19'). This column is never NULL."
+   },
+   "UserId": {
+    "short": "The ID of the user who cast the vote, stored as an integer ranging from 5 to 11954, but is NULL in 91% of cases.",
+    "long": "The ID of the user who cast the vote, stored as an INTEGER. Values are integers ranging from 5 to 11954. This column is a foreign key referencing users.Id. It is NULL in 91% of rows, so queries must account for NULLs (e.g., using IS NULL or COALESCE)."
+   },
+   "BountyAmount": {
+    "short": "The bounty amount associated with the vote, stored as an integer ranging from 0 to 200, but is always NULL.",
+    "long": "The bounty amount associated with the vote, stored as an INTEGER. Values range from 0 to 200. However, this column is 100% NULL for all rows, meaning it contains no usable data for filtering or aggregation."
+   }
+  }
+ },
+ "debit_card_specializing": {
+  "customers": {
+   "CustomerID": {
+    "short": "An integer identifier for the customer, ranging from 3 to 53314.",
+    "long": "An INTEGER primary key representing the customer's unique identification. Values are integers within the range of 3 to 53314."
+   },
+   "Segment": {
+    "short": "A text field indicating the client segment, which must be one of 'KAM', 'LAM', or 'SME'.",
+    "long": "A TEXT column storing the full name of the client segment. Valid values are strictly 'KAM', 'LAM', or 'SME' with exact case sensitivity."
+   },
+   "Currency": {
+    "short": "A text field indicating the currency, which must be either 'CZK' or 'EUR'.",
+    "long": "A TEXT column storing the currency code. Valid values are strictly 'CZK' or 'EUR' with exact case sensitivity."
+   }
+  },
+  "gasstations": {
+   "GasStationID": {
+    "short": "An integer primary key uniquely identifying a gas station, with values ranging from 44 to 5772.",
+    "long": "An INTEGER primary key representing the unique ID for each gas station. Values are integers in the range 44 to 5772. No NULLs are expected as it is a primary key."
+   },
+   "ChainID": {
+    "short": "An integer representing the ID of the chain to which the gas station belongs, with values ranging from 1 to 290.",
+    "long": "An INTEGER representing the Chain ID. Values are integers in the range 1 to 290. No NULLs are expected."
+   },
+   "Country": {
+    "short": "A text code indicating the country of the gas station, which is either 'CZE' or 'SVK'.",
+    "long": "A TEXT column containing the country code. The only valid values are the exact strings 'CZE' and 'SVK'. Case-sensitive."
+   },
+   "Segment": {
+    "short": "A text string describing the chain segment, which must be one of 'Discount', 'Noname', 'Other', 'Premium', or 'Value for money'.",
+    "long": "A TEXT column representing the chain segment. The only valid values are the exact strings 'Discount', 'Noname', 'Other', 'Premium', and 'Value for money'. Case-sensitive."
+   }
+  },
+  "products": {
+   "ProductID": {
+    "short": "An integer representing the unique identifier for a product, ranging from 1 to 630.",
+    "long": "An INTEGER primary key used to uniquely identify each product. Values are integers in the range 1 to 630. No NULLs are expected as it is a primary key."
+   },
+   "Description": {
+    "short": "A text string describing the product, such as 'Rucní zadání', 'Nafta', or 'Special'.",
+    "long": "A TEXT column containing human-readable descriptions of the products. Values are stored as UTF-8 strings. Examples include 'Rucní zadání', 'Nafta', and 'Special'. Case sensitivity applies as stored. No specific format constraints other than being a string are indicated."
+   }
+  },
+  "transactions_1k": {
+   "TransactionID": {
+    "short": "An integer primary key uniquely identifying the transaction, ranging from 1 to 1000.",
+    "long": "An INTEGER primary key representing the unique Transaction ID. Values are integers in the range 1 to 1000."
+   },
+   "Date": {
+    "short": "The date of the transaction stored as a DATE type in YYYY-MM-DD format.",
+    "long": "A DATE column storing the transaction date. Values are strings in the exact format 'YYYY-MM-DD' (e.g., '2012-08-24')."
+   },
+   "Time": {
+    "short": "The time of the transaction stored as a TEXT string in HH:MM:SS format.",
+    "long": "A TEXT column storing the transaction time. Values are strings in the exact format 'HH:MM:SS' (e.g., '09:41:00')."
+   },
+   "CustomerID": {
+    "short": "An integer identifier for the customer, ranging from 96 to 49838.",
+    "long": "An INTEGER column representing the Customer ID. Values are integers in the range 96 to 49838."
+   },
+   "CardID": {
+    "short": "An integer identifier for the debit card used, ranging from 26228 to 775970.",
+    "long": "An INTEGER column representing the Card ID. Values are integers in the range 26228 to 775970."
+   },
+   "GasStationID": {
+    "short": "An integer identifier for the gas station, ranging from 48 to 5481.",
+    "long": "An INTEGER column representing the Gas Station ID. Values are integers in the range 48 to 5481."
+   },
+   "ProductID": {
+    "short": "An integer identifier for the product purchased, ranging from 2 to 352.",
+    "long": "An INTEGER column representing the Product ID. Values are integers in the range 2 to 352."
+   },
+   "Amount": {
+    "short": "An integer representing the quantity of the product, ranging from 0 to 264.",
+    "long": "An INTEGER column representing the Amount (quantity). Values are integers in the range 0 to 264."
+   },
+   "Price": {
+    "short": "A real number representing the total price of the transaction, ranging from 1.76 to 5762.49.",
+    "long": "A REAL column representing the Price (total price = Amount x Price). Values are floating-point numbers in the range 1.76 to 5762.49."
+   }
+  },
+  "yearmonth": {
+   "CustomerID": {
+    "short": "An integer representing the unique identifier for a customer, ranging from 6 to 48988.",
+    "long": "An INTEGER foreign key referencing the customers table. Values are integers within the range 6 to 48988. It is part of the composite primary key (Date, CustomerID)."
+   },
+   "Date": {
+    "short": "A text string representing a year and month in YYYYMM format.",
+    "long": "A TEXT column storing dates as 6-digit strings in YYYYMM format (e.g., '201112', '201201'). To perform numeric comparisons or sorting, cast the column as REAL (CAST(Date AS REAL)). It is part of the composite primary key (Date, CustomerID)."
+   },
+   "Consumption": {
+    "short": "A real number representing the consumption amount, ranging from -16041.87 to 2052187.11.",
+    "long": "A REAL column storing consumption values. The range is -16041.87 to 2052187.11. Examples include 528.3, 1598.28, and 1931.36."
+   }
+  }
+ },
+ "european_football_2": {
+  "Country": {
+   "id": {
+    "short": "The unique integer identifier for each country, ranging from 1 to 24558.",
+    "long": "An INTEGER primary key representing the unique ID for countries. The values are integers within the range of 1 to 24558."
+   },
+   "name": {
+    "short": "The name of the country, stored as text with specific capitalization.",
+    "long": "A TEXT column containing country names. The values are strictly limited to the following exact strings with their specific case: 'Belgium', 'England', 'France', 'Germany', 'Italy', 'Netherlands', 'Poland', 'Portugal', 'Scotland', 'Spain', 'Switzerland'."
+   }
+  },
+  "League": {
+   "id": {
+    "short": "The unique integer identifier for each league, ranging from 1 to 24558.",
+    "long": "The unique integer identifier for each league, ranging from 1 to 24558. Values are standard integers."
+   },
+   "country_id": {
+    "short": "The integer foreign key referencing the unique ID of the country associated with the league.",
+    "long": "The integer foreign key referencing the unique ID of the country associated with the league. It links to the 'country' table via 'country.id'. Values are standard integers ranging from 1 to 24558."
+   },
+   "name": {
+    "short": "The full name of the league, stored as text with specific capitalization.",
+    "long": "The full name of the league, stored as text. Values are case-sensitive and include exactly: 'Belgium Jupiler League', 'England Premier League', 'France Ligue 1', 'Germany 1. Bundesliga', 'Italy Serie A', 'Netherlands Eredivisie', 'Poland Ekstraklasa', 'Portugal Liga ZON Sagres', 'Scotland Premier League', 'Spain LIGA BBVA', 'Switzerland Super League'."
+   }
+  },
+  "Match": {},
+  "Player": {
+   "id": {
+    "short": "The unique integer identifier for each player, ranging from 1 to 11075.",
+    "long": "The unique integer identifier for each player, ranging from 1 to 11075. It is the primary key and should be used as an INTEGER in SQL queries."
+   },
+   "player_api_id": {
+    "short": "The integer ID of the player in the API, ranging from 2625 to 750584.",
+    "long": "The integer ID of the player in the API, ranging from 2625 to 750584. It is stored as an INTEGER and should be used as such in SQL queries."
+   },
+   "player_name": {
+    "short": "The full name of the player as a text string.",
+    "long": "The full name of the player as a text string (e.g., 'Aaron Appindangoye'). It is stored as TEXT and should be quoted with single quotes in SQL queries."
+   },
+   "player_fifa_api_id": {
+    "short": "The integer ID of the player in the FIFA API, ranging from 2 to 234141.",
+    "long": "The integer ID of the player in the FIFA API, ranging from 2 to 234141. It is stored as an INTEGER and should be used as such in SQL queries."
+   },
+   "birthday": {
+    "short": "The player's birthday stored as a text string in the format YYYY-MM-DD HH:MM:SS.",
+    "long": "The player's birthday stored as a text string in the format YYYY-MM-DD HH:MM:SS (e.g., '1992-02-29 00:00:00'). It is stored as TEXT, so dates must be quoted with single quotes in SQL queries. Older players have earlier dates."
+   },
+   "height": {
+    "short": "The player's height stored as an integer, with values ranging from 157.48 to 208.28.",
+    "long": "The player's height stored as an INTEGER type, but containing decimal values (e.g., 182.88, 170.18) ranging from 157.48 to 208.28. Although the type is INTEGER, the values include fractional parts, so comparisons should account for this precision."
+   },
+   "weight": {
+    "short": "The player's weight stored as an integer, with values ranging from 117 to 243.",
+    "long": "The player's weight stored as an INTEGER, with values ranging from 117 to 243 (e.g., 187, 146). It is stored as an INTEGER and should be used as such in SQL queries."
+   }
+  },
+  "Player_Attributes": {
+   "id": {
+    "short": "The unique integer identifier for each player record, ranging from 1 to 100000.",
+    "long": "The unique integer identifier for each player record, ranging from 1 to 100000. Use as an INTEGER primary key in SQL filters (e.g., WHERE id = 1)."
+   },
+   "player_fifa_api_id": {
+    "short": "The integer ID of the player in the FIFA API, ranging from 2 to 234141.",
+    "long": "The integer ID of the player in the FIFA API, ranging from 2 to 234141. Use as an INTEGER foreign key in SQL filters (e.g., WHERE player_fifa_api_id = 218353)."
+   },
+   "player_api_id": {
+    "short": "The integer ID of the player in the general API, ranging from 2752 to 750584.",
+    "long": "The integer ID of the player in the general API, ranging from 2752 to 750584. Use as an INTEGER foreign key in SQL filters (e.g., WHERE player_api_id = 505942)."
+   },
+   "date": {
+    "short": "The timestamp of the attribute record in 'YYYY-MM-DD HH:MM:SS' format.",
+    "long": "The timestamp of the attribute record stored as TEXT in 'YYYY-MM-DD HH:MM:SS' format (e.g., '2016-02-18 00:00:00'). Use string literals for filtering (e.g., WHERE date = '2016-02-18 00:00:00' or date LIKE '2016-%')."
+   },
+   "overall_rating": {
+    "short": "The player's overall strength rating as an integer between 33 and 93.",
+    "long": "The player's overall strength rating as an INTEGER between 33 and 93. No NULLs. Use integer literals in SQL filters (e.g., WHERE overall_rating >= 80)."
+   },
+   "potential": {
+    "short": "The player's potential score as an integer between 42 and 95.",
+    "long": "The player's potential score as an INTEGER between 42 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE potential > 85)."
+   },
+   "preferred_foot": {
+    "short": "The player's preferred foot for attacking, stored as 'left' or 'right'.",
+    "long": "The player's preferred foot for attacking, stored as TEXT with exact case values 'left' or 'right'. No NULLs. Use string literals in SQL filters (e.g., WHERE preferred_foot = 'left')."
+   },
+   "attacking_work_rate": {
+    "short": "The player's attacking work rate, stored as text with common values 'high', 'medium', 'low', and others.",
+    "long": "The player's attacking work rate stored as TEXT. Common values include 'high', 'medium', 'low', 'None', 'le', 'norm', 'stoc', 'y', and others. 2% NULL. Use string literals in SQL filters (e.g., WHERE attacking_work_rate = 'high'). Note that values may contain noise or typos."
+   },
+   "defensive_work_rate": {
+    "short": "The player's defensive work rate, stored as text with common values 'high', 'medium', 'low', and others.",
+    "long": "The player's defensive work rate stored as TEXT. Common values include 'high', 'medium', 'low', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '_0', 'ean', 'es', 'o', 'ormal', 'tocky'. No NULLs. Use string literals in SQL filters (e.g., WHERE defensive_work_rate = 'high'). Note that values may contain noise or typos."
+   },
+   "crossing": {
+    "short": "The player's crossing score as an integer between 2 and 95.",
+    "long": "The player's crossing score as an INTEGER between 2 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE crossing >= 80)."
+   },
+   "finishing": {
+    "short": "The player's finishing score as an integer between 1 and 95.",
+    "long": "The player's finishing score as an INTEGER between 1 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE finishing > 70)."
+   },
+   "heading_accuracy": {
+    "short": "The player's heading accuracy score as an integer between 1 and 95.",
+    "long": "The player's heading accuracy score as an INTEGER between 1 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE heading_accuracy >= 80)."
+   },
+   "short_passing": {
+    "short": "The player's short passing score as an integer between 3 and 97.",
+    "long": "The player's short passing score as an INTEGER between 3 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE short_passing > 85)."
+   },
+   "volleys": {
+    "short": "The player's volley score as an integer between 2 and 91.",
+    "long": "The player's volley score as an INTEGER between 2 and 91. 1% NULL. Use integer literals in SQL filters (e.g., WHERE volleys >= 60). Handle NULLs if necessary."
+   },
+   "dribbling": {
+    "short": "The player's dribbling score as an integer between 1 and 97.",
+    "long": "The player's dribbling score as an INTEGER between 1 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE dribbling > 80)."
+   },
+   "curve": {
+    "short": "The player's curve score as an integer between 2 and 94.",
+    "long": "The player's curve score as an INTEGER between 2 and 94. 1% NULL. Use integer literals in SQL filters (e.g., WHERE curve >= 70). Handle NULLs if necessary."
+   },
+   "free_kick_accuracy": {
+    "short": "The player's free kick accuracy score as an integer between 3 and 97.",
+    "long": "The player's free kick accuracy score as an INTEGER between 3 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE free_kick_accuracy > 75)."
+   },
+   "long_passing": {
+    "short": "The player's long passing score as an integer between 3 and 97.",
+    "long": "The player's long passing score as an INTEGER between 3 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE long_passing >= 80)."
+   },
+   "ball_control": {
+    "short": "The player's ball control score as an integer between 6 and 96.",
+    "long": "The player's ball control score as an INTEGER between 6 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE ball_control > 85)."
+   },
+   "acceleration": {
+    "short": "The player's acceleration score as an integer between 13 and 97.",
+    "long": "The player's acceleration score as an INTEGER between 13 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE acceleration >= 90)."
+   },
+   "sprint_speed": {
+    "short": "The player's sprint speed score as an integer between 12 and 97.",
+    "long": "The player's sprint speed score as an INTEGER between 12 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE sprint_speed > 85)."
+   },
+   "agility": {
+    "short": "The player's agility score as an integer between 11 and 96.",
+    "long": "The player's agility score as an INTEGER between 11 and 96. 1% NULL. Use integer literals in SQL filters (e.g., WHERE agility >= 80). Handle NULLs if necessary."
+   },
+   "reactions": {
+    "short": "The player's reactions score as an integer between 20 and 96.",
+    "long": "The player's reactions score as an INTEGER between 20 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE reactions > 80)."
+   },
+   "balance": {
+    "short": "The player's balance score as an integer between 12 and 96.",
+    "long": "The player's balance score as an INTEGER between 12 and 96. 1% NULL. Use integer literals in SQL filters (e.g., WHERE balance >= 70). Handle NULLs if necessary."
+   },
+   "shot_power": {
+    "short": "The player's shot power score as an integer between 2 and 97.",
+    "long": "The player's shot power score as an INTEGER between 2 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE shot_power >= 80)."
+   },
+   "jumping": {
+    "short": "The player's jumping score as an integer between 14 and 96.",
+    "long": "The player's jumping score as an INTEGER between 14 and 96. 1% NULL. Use integer literals in SQL filters (e.g., WHERE jumping > 85). Handle NULLs if necessary."
+   },
+   "stamina": {
+    "short": "The player's stamina score as an integer between 14 and 95.",
+    "long": "The player's stamina score as an INTEGER between 14 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE stamina >= 80)."
+   },
+   "strength": {
+    "short": "The player's strength score as an integer between 16 and 96.",
+    "long": "The player's strength score as an INTEGER between 16 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE strength >= 75)."
+   },
+   "long_shots": {
+    "short": "The player's long shots score as an integer between 1 and 95.",
+    "long": "The player's long shots score as an INTEGER between 1 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE long_shots > 70)."
+   },
+   "aggression": {
+    "short": "The player's aggression score as an integer between 6 and 97.",
+    "long": "The player's aggression score as an INTEGER between 6 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE aggression >= 70)."
+   },
+   "interceptions": {
+    "short": "The player's interceptions score as an integer between 2 and 96.",
+    "long": "The player's interceptions score as an INTEGER between 2 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE interceptions > 75)."
+   },
+   "positioning": {
+    "short": "The player's positioning score as an integer between 2 and 95.",
+    "long": "The player's positioning score as an INTEGER between 2 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE positioning >= 80)."
+   },
+   "vision": {
+    "short": "The player's vision score as an integer between 1 and 96.",
+    "long": "The player's vision score as an INTEGER between 1 and 96. 1% NULL. Use integer literals in SQL filters (e.g., WHERE vision > 80). Handle NULLs if necessary."
+   },
+   "penalties": {
+    "short": "The player's penalties score as an integer between 2 and 95.",
+    "long": "The player's penalties score as an INTEGER between 2 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE penalties >= 80)."
+   },
+   "marking": {
+    "short": "The player's marking score as an integer between 1 and 96.",
+    "long": "The player's marking score as an INTEGER between 1 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE marking >= 70)."
+   },
+   "standing_tackle": {
+    "short": "The player's standing tackle score as an integer between 2 and 95.",
+    "long": "The player's standing tackle score as an INTEGER between 2 and 95. No NULLs. Use integer literals in SQL filters (e.g., WHERE standing_tackle > 75)."
+   },
+   "sliding_tackle": {
+    "short": "The player's sliding tackle score as an integer between 2 and 92.",
+    "long": "The player's sliding tackle score as an INTEGER between 2 and 92. 1% NULL. Use integer literals in SQL filters (e.g., WHERE sliding_tackle >= 70). Handle NULLs if necessary."
+   },
+   "gk_diving": {
+    "short": "The player's goalkeeping diving score as an integer between 1 and 94.",
+    "long": "The player's goalkeeping diving score as an INTEGER between 1 and 94. No NULLs. Use integer literals in SQL filters (e.g., WHERE gk_diving >= 80)."
+   },
+   "gk_handling": {
+    "short": "The player's goalkeeping handling score as an integer between 1 and 93.",
+    "long": "The player's goalkeeping handling score as an INTEGER between 1 and 93. No NULLs. Use integer literals in SQL filters (e.g., WHERE gk_handling >= 75)."
+   },
+   "gk_kicking": {
+    "short": "The player's goalkeeping kicking score as an integer between 1 and 97.",
+    "long": "The player's goalkeeping kicking score as an INTEGER between 1 and 97. No NULLs. Use integer literals in SQL filters (e.g., WHERE gk_kicking >= 70)."
+   },
+   "gk_positioning": {
+    "short": "The player's goalkeeping positioning score as an integer between 1 and 96.",
+    "long": "The player's goalkeeping positioning score as an INTEGER between 1 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE gk_positioning >= 80)."
+   },
+   "gk_reflexes": {
+    "short": "The player's goalkeeping reflexes score as an integer between 1 and 96.",
+    "long": "The player's goalkeeping reflexes score as an INTEGER between 1 and 96. No NULLs. Use integer literals in SQL filters (e.g., WHERE gk_reflexes >= 80)."
+   }
+  },
+  "Team": {
+   "id": {
+    "short": "The unique integer identifier for each team, ranging from 1 to 51606.",
+    "long": "An INTEGER primary key representing the unique ID for teams. Values are integers within the range 1 to 51606. Examples include 31446, 1513, and 31456."
+   },
+   "team_api_id": {
+    "short": "The integer API identifier for the team, ranging from 1601 to 274581.",
+    "long": "An INTEGER storing the team's API ID. Values are integers within the range 1601 to 274581. Examples include 1601, 1773, and 1957."
+   },
+   "team_fifa_api_id": {
+    "short": "The integer FIFA API identifier for the team, which may be NULL.",
+    "long": "An INTEGER storing the team's FIFA API ID. Approximately 4% of values are NULL. Non-null values are integers within the range 1 to 112513. Examples include 673, 675, and 15005."
+   },
+   "team_long_name": {
+    "short": "The full text name of the team, such as 'KRC Genk' or 'Beerschot AC'.",
+    "long": "A TEXT column containing the team's long name. Values are strings. Examples include 'KRC Genk', 'Beerschot AC', and 'SV Zulte-Waregem'."
+   },
+   "team_short_name": {
+    "short": "The abbreviated text name of the team, such as 'GEN' or 'BAC'.",
+    "long": "A TEXT column containing the team's short name. Values are strings. Examples include 'GEN', 'BAC', and 'ZUL'."
+   }
+  },
+  "Team_Attributes": {
+   "id": {
+    "short": "The unique integer identifier for each team record, ranging from 1 to 1458.",
+    "long": "An INTEGER primary key representing the unique id for teams; values are integers in the range 1 to 1458."
+   },
+   "team_fifa_api_id": {
+    "short": "The integer ID of the team in the FIFA API, ranging from 1 to 112513.",
+    "long": "An INTEGER foreign key referencing Team.team_fifa_api_id; values are integers in the range 1 to 112513."
+   },
+   "team_api_id": {
+    "short": "The integer ID of the team in the specific API, ranging from 1601 to 274581.",
+    "long": "An INTEGER foreign key referencing Team.team_api_id; values are integers in the range 1601 to 274581."
+   },
+   "date": {
+    "short": "The timestamp of the attribute record in YYYY-MM-DD HH:MM:SS format.",
+    "long": "A TEXT column storing dates and times in the exact format 'YYYY-MM-DD HH:MM:SS' (e.g., '2010-02-22 00:00:00')."
+   },
+   "buildUpPlaySpeed": {
+    "short": "An integer score between 20 and 80 measuring the speed at which attacks are put together.",
+    "long": "An INTEGER value representing attack speed; valid range is 20 to 80."
+   },
+   "buildUpPlaySpeedClass": {
+    "short": "A text classification of build-up play speed as 'Slow', 'Balanced', or 'Fast'.",
+    "long": "A TEXT column with exact case values 'Slow', 'Balanced', or 'Fast'; corresponds to numeric ranges 1-33 (Slow), 34-66 (Balanced), and 66-100 (Fast)."
+   },
+   "buildUpPlayDribbling": {
+    "short": "An integer score between 24 and 77 indicating the tendency or frequency of dribbling.",
+    "long": "An INTEGER value representing dribbling tendency; valid range is 24 to 77; note that 66% of values are NULL."
+   },
+   "buildUpPlayDribblingClass": {
+    "short": "A text classification of dribbling frequency as 'Little', 'Normal', or 'Lots'.",
+    "long": "A TEXT column with exact case values 'Little', 'Normal', or 'Lots'; corresponds to numeric ranges 1-33 (Little), 34-66 (Normal), and 66-100 (Lots)."
+   },
+   "buildUpPlayPassing": {
+    "short": "An integer score between 20 and 80 affecting passing distance and teammate support.",
+    "long": "An INTEGER value representing passing characteristics; valid range is 20 to 80."
+   },
+   "buildUpPlayPassingClass": {
+    "short": "A text classification of passing style as 'Short', 'Mixed', or 'Long'.",
+    "long": "A TEXT column with exact case values 'Short', 'Mixed', or 'Long'; corresponds to numeric ranges 1-33 (Short), 34-66 (Mixed), and 66-100 (Long)."
+   },
+   "buildUpPlayPositioningClass": {
+    "short": "A text classification of a team's freedom of movement in the first two thirds of the pitch as 'Organised' or 'Free Form'.",
+    "long": "A TEXT column with exact case values 'Organised' or 'Free Form'."
+   },
+   "chanceCreationPassing": {
+    "short": "An integer score between 21 and 80 measuring the amount of risk in pass decisions and run support.",
+    "long": "An INTEGER value representing chance creation passing; valid range is 21 to 80."
+   },
+   "chanceCreationPassingClass": {
+    "short": "A text classification of chance creation passing as 'Safe', 'Normal', or 'Risky'.",
+    "long": "A TEXT column with exact case values 'Safe', 'Normal', or 'Risky'; corresponds to numeric ranges 1-33 (Safe), 34-66 (Normal), and 66-100 (Risky)."
+   },
+   "chanceCreationCrossing": {
+    "short": "An integer score between 20 and 80 indicating the tendency or frequency of crosses into the box.",
+    "long": "An INTEGER value representing crossing tendency; valid range is 20 to 80."
+   },
+   "chanceCreationCrossingClass": {
+    "short": "A text classification of crossing frequency as 'Little', 'Normal', or 'Lots'.",
+    "long": "A TEXT column with exact case values 'Little', 'Normal', or 'Lots'; corresponds to numeric ranges 1-33 (Little), 34-66 (Normal), and 66-100 (Lots)."
+   },
+   "chanceCreationShooting": {
+    "short": "An integer score between 22 and 80 indicating the tendency or frequency of shots taken.",
+    "long": "An INTEGER value representing shooting tendency; valid range is 22 to 80."
+   },
+   "chanceCreationShootingClass": {
+    "short": "A text classification of shooting frequency as 'Little', 'Normal', or 'Lots'.",
+    "long": "A TEXT column with exact case values 'Little', 'Normal', or 'Lots'; corresponds to numeric ranges 1-33 (Little), 34-66 (Normal), and 66-100 (Lots)."
+   },
+   "chanceCreationPositioningClass": {
+    "short": "A text classification of a team's freedom of movement in the final third of the pitch as 'Organised' or 'Free Form'.",
+    "long": "A TEXT column with exact case values 'Organised' or 'Free Form'."
+   },
+   "defencePressure": {
+    "short": "An integer score between 23 and 72 affecting how high up the pitch the team starts pressuring.",
+    "long": "An INTEGER value representing defence pressure; valid range is 23 to 72."
+   },
+   "defencePressureClass": {
+    "short": "A text classification of defence pressure as 'Deep', 'Medium', or 'High'.",
+    "long": "A TEXT column with exact case values 'Deep', 'Medium', or 'High'; corresponds to numeric ranges 1-33 (Deep), 34-66 (Medium), and 66-100 (High)."
+   },
+   "defenceAggression": {
+    "short": "An integer score between 24 and 72 affecting the team's approach to tackling the ball possessor.",
+    "long": "An INTEGER value representing defence aggression; valid range is 24 to 72."
+   },
+   "defenceAggressionClass": {
+    "short": "A text classification of defence aggression as 'Contain', 'Press', or 'Double'.",
+    "long": "A TEXT column with exact case values 'Contain', 'Press', or 'Double'; corresponds to numeric ranges 1-33 (Contain), 34-66 (Press), and 66-100 (Double)."
+   },
+   "defenceTeamWidth": {
+    "short": "An integer score between 29 and 73 affecting how much the team shifts to the ball side.",
+    "long": "An INTEGER value representing defence team width; valid range is 29 to 73."
+   },
+   "defenceTeamWidthClass": {
+    "short": "A text classification of defence team width as 'Narrow', 'Normal', or 'Wide'.",
+    "long": "A TEXT column with exact case values 'Narrow', 'Normal', or 'Wide'; corresponds to numeric ranges 1-33 (Narrow), 34-66 (Normal), and 66-100 (Wide)."
+   },
+   "defenceDefenderLineClass": {
+    "short": "A text classification of the defence shape and strategy as 'Cover' or 'Offside Trap'.",
+    "long": "A TEXT column with exact case values 'Cover' or 'Offside Trap'."
+   }
+  }
+ },
+ "financial": {
+  "account": {
+   "account_id": {
+    "short": "The unique integer identifier for the account, ranging from 1 to 11382.",
+    "long": "The unique integer identifier for the account, ranging from 1 to 11382. It is an INTEGER type and serves as the primary key."
+   },
+   "district_id": {
+    "short": "The integer ID of the district where the account's branch is located, ranging from 1 to 77.",
+    "long": "The integer ID of the district where the account's branch is located, ranging from 1 to 77. It is an INTEGER type and a foreign key referencing district.district_id."
+   },
+   "frequency": {
+    "short": "The frequency of account payments, stored as a specific text string.",
+    "long": "The frequency of account payments, stored as TEXT. The exact case-sensitive values are 'POPLATEK MESICNE', 'POPLATEK PO OBRATU', or 'POPLATEK TYDNE'."
+   },
+   "date": {
+    "short": "The creation date of the account, stored as a date string in YYYY-MM-DD format.",
+    "long": "The creation date of the account, stored as a DATE type. Although the description mentions YYMMDD, the examples and explicit format instruction indicate the values are in YYYY-MM-DD format (e.g., '1995-03-24'). Use this standard SQL date literal format for filters."
+   }
+  },
+  "card": {
+   "card_id": {
+    "short": "An integer representing the unique identifier for a credit card, ranging from 1 to 1247.",
+    "long": "An INTEGER primary key representing the unique ID of a credit card. Values are integers in the range 1 to 1247."
+   },
+   "disp_id": {
+    "short": "An integer foreign key linking the credit card to a specific disposition record, ranging from 9 to 13660.",
+    "long": "An INTEGER foreign key referencing disp.disp_id. Values are integers in the range 9 to 13660."
+   },
+   "type": {
+    "short": "A text string indicating the class of the credit card, which must be one of 'classic', 'gold', or 'junior'.",
+    "long": "A TEXT column storing the card type. Valid values are exactly 'classic', 'gold', or 'junior' (lowercase). Use these exact strings in SQL filters."
+   },
+   "issued": {
+    "short": "A date string representing the issuance date of the credit card in YYYY-MM-DD format.",
+    "long": "A DATE column storing the issuance date. Although the description mentions YYMMDD, the examples and explicit format instruction specify YYYY-MM-DD (e.g., '1998-10-16'). Use standard ISO date strings in SQL filters."
+   }
+  },
+  "client": {
+   "client_id": {
+    "short": "The unique integer identifier for the client, ranging from 1 to 13998.",
+    "long": "An INTEGER primary key representing the unique client ID. Values are integers in the range 1 to 13998. No NULLs are expected as it is a primary key."
+   },
+   "gender": {
+    "short": "The client's gender, stored as a single character text code.",
+    "long": "A TEXT column containing exactly 'F' for female or 'M' for male. The values are case-sensitive and must be used exactly as 'F' or 'M' in SQL filters."
+   },
+   "birth_date": {
+    "short": "The client's date of birth in YYYY-MM-DD format.",
+    "long": "A DATE column storing birth dates as text strings in the format 'YYYY-MM-DD' (e.g., '1970-12-13'). Use this exact format when constructing SQL date literals or filters."
+   },
+   "district_id": {
+    "short": "The integer ID of the district where the client's branch is located.",
+    "long": "An INTEGER foreign key referencing district.district_id. Values are integers in the range 1 to 77. Use these integer values directly in SQL joins or filters."
+   }
+  },
+  "disp": {
+   "disp_id": {
+    "short": "An integer primary key uniquely identifying each row, ranging from 1 to 13690.",
+    "long": "An INTEGER primary key that serves as the unique identifier for the row. Values are integers in the range 1 to 13690."
+   },
+   "client_id": {
+    "short": "An integer foreign key referencing the client's unique ID, ranging from 1 to 13998.",
+    "long": "An INTEGER foreign key linking to the client table. Values are integers in the range 1 to 13998. Use in joins as disp.client_id = client.client_id."
+   },
+   "account_id": {
+    "short": "An integer foreign key referencing the account's unique ID, ranging from 1 to 11382.",
+    "long": "An INTEGER foreign key linking to the account table. Values are integers in the range 1 to 11382. Use in joins as disp.account_id = account.account_id."
+   },
+   "type": {
+    "short": "A text field indicating the disposition type, which can only be 'DISPONENT' or 'OWNER'.",
+    "long": "A TEXT column storing the type of disposition. Valid values are exactly 'DISPONENT' and 'OWNER' (case-sensitive). This field indicates if the account holder has rights to issue permanent orders or apply for loans."
+   }
+  },
+  "district": {
+   "district_id": {
+    "short": "An integer primary key representing the unique identifier for the district location, ranging from 1 to 77.",
+    "long": "An INTEGER primary key representing the unique identifier for the district location. Values are integers ranging from 1 to 77. Use standard integer literals in SQL filters (e.g., WHERE district_id = 5)."
+   },
+   "A2": {
+    "short": "A text string containing the name of the district, such as 'Hl.m. Praha' or 'Benesov'.",
+    "long": "A TEXT column storing the district name. Values are strings like 'Hl.m. Praha', 'Benesov', 'Beroun'. Use single-quoted string literals in SQL filters (e.g., WHERE A2 = 'Benesov'). Case-sensitive matching applies."
+   },
+   "A3": {
+    "short": "A text string indicating the region, with specific exact casing for each value.",
+    "long": "A TEXT column storing the region name. Values are strictly one of the following exact strings: 'Prague', 'central Bohemia', 'east Bohemia', 'north Bohemia', 'north Moravia', 'south Bohemia', 'south Moravia', 'west Bohemia'. Use single-quoted string literals with exact casing in SQL filters (e.g., WHERE A3 = 'Prague')."
+   },
+   "A4": {
+    "short": "A text string representing the number of inhabitants, stored as a numeric string.",
+    "long": "A TEXT column storing the number of inhabitants as a string of digits (e.g., '1204953', '88884'). To perform numeric comparisons or sorting, cast the column to REAL or INTEGER in SQL (e.g., WHERE CAST(A4 AS REAL) > 100000). Do not compare as strings directly."
+   },
+   "A5": {
+    "short": "A text string representing the number of municipalities with fewer than 499 inhabitants, stored as a numeric string.",
+    "long": "A TEXT column storing the count of municipalities with inhabitants < 499 as a string of digits (e.g., '0', '80'). To perform numeric comparisons or sorting, cast the column to REAL or INTEGER in SQL (e.g., WHERE CAST(A5 AS REAL) > 50). Do not compare as strings directly."
+   },
+   "A6": {
+    "short": "A text string representing the number of municipalities with 500-1999 inhabitants, stored as a numeric string.",
+    "long": "A TEXT column storing the count of municipalities with inhabitants between 500 and 1999 as a string of digits (e.g., '0', '26'). To perform numeric comparisons or sorting, cast the column to REAL or INTEGER in SQL (e.g., WHERE CAST(A6 AS REAL) > 20). Do not compare as strings directly."
+   },
+   "A7": {
+    "short": "A text string representing the number of municipalities with 2000-9999 inhabitants, stored as a numeric string.",
+    "long": "A TEXT column storing the count of municipalities with inhabitants between 2000 and 9999 as a string of digits (e.g., '0', '1', '10'). To perform numeric comparisons or sorting, cast the column to REAL or INTEGER in SQL (e.g., WHERE CAST(A7 AS REAL) > 10). Do not compare as strings directly."
+   },
+   "A8": {
+    "short": "An integer representing the number of municipalities with more than 10000 inhabitants, ranging from 0 to 5.",
+    "long": "An INTEGER column storing the count of municipalities with inhabitants > 10000. Values range from 0 to 5. Use standard integer literals in SQL filters (e.g., WHERE A8 = 3)."
+   },
+   "A9": {
+    "short": "An integer value ranging from 1 to 11, noted as not useful for analysis.",
+    "long": "An INTEGER column with values ranging from 1 to 11. The documentation states this column is 'not useful', so it may be ignored in most queries. Use standard integer literals if filtering is required (e.g., WHERE A9 = 5)."
+   },
+   "A10": {
+    "short": "A real number representing the ratio of urban inhabitants, ranging from 33.9 to 100.0.",
+    "long": "A REAL column storing the percentage or ratio of urban inhabitants. Values are floating-point numbers ranging from 33.9 to 100.0. Use standard numeric literals in SQL filters (e.g., WHERE A10 > 50.0)."
+   },
+   "A11": {
+    "short": "An integer representing the average salary, ranging from 8110 to 12541.",
+    "long": "An INTEGER column storing the average salary. Values range from 8110 to 12541. Use standard integer literals in SQL filters (e.g., WHERE A11 > 10000)."
+   },
+   "A12": {
+    "short": "A real number representing the unemployment rate in 1995, ranging from 0.2 to 7.3, with 1% NULL values.",
+    "long": "A REAL column storing the unemployment rate for 1995. Values range from 0.2 to 7.3. Approximately 1% of values are NULL. Handle NULLs explicitly in SQL (e.g., WHERE A12 IS NOT NULL AND A12 > 2.0)."
+   },
+   "A13": {
+    "short": "A real number representing the unemployment rate in 1996, ranging from 0.43 to 9.4.",
+    "long": "A REAL column storing the unemployment rate for 1996. Values range from 0.43 to 9.4. Use standard numeric literals in SQL filters (e.g., WHERE A13 < 5.0)."
+   },
+   "A14": {
+    "short": "An integer representing the number of entrepreneurs per 1000 inhabitants, ranging from 81 to 167.",
+    "long": "An INTEGER column storing the number of entrepreneurs per 1000 inhabitants. Values range from 81 to 167. Use standard integer literals in SQL filters (e.g., WHERE A14 > 150)."
+   },
+   "A15": {
+    "short": "An integer representing the number of committed crimes in 1995, ranging from 818 to 85677, with 1% NULL values.",
+    "long": "An INTEGER column storing the number of committed crimes in 1995. Values range from 818 to 85677. Approximately 1% of values are NULL. Handle NULLs explicitly in SQL (e.g., WHERE A15 IS NOT NULL AND A15 > 5000)."
+   },
+   "A16": {
+    "short": "An integer representing the number of committed crimes in 1996, ranging from 888 to 99107.",
+    "long": "An INTEGER column storing the number of committed crimes in 1996. Values range from 888 to 99107. Use standard integer literals in SQL filters (e.g., WHERE A16 > 10000)."
+   }
+  },
+  "loan": {
+   "loan_id": {
+    "short": "An integer primary key uniquely identifying each loan record, ranging from 4959 to 7308.",
+    "long": "An INTEGER primary key uniquely identifying each loan record; values are integers ranging from 4959 to 7308."
+   },
+   "account_id": {
+    "short": "An integer foreign key referencing the account.account_id, ranging from 2 to 11362.",
+    "long": "An INTEGER foreign key referencing account.account_id; values are integers ranging from 2 to 11362."
+   },
+   "date": {
+    "short": "A DATE representing the loan approval date in YYYY-MM-DD format.",
+    "long": "A DATE representing the loan approval date; values are stored as text strings in the exact format 'YYYY-MM-DD' (e.g., '1994-01-05')."
+   },
+   "amount": {
+    "short": "An integer representing the approved loan amount in US dollars, ranging from 4980 to 590820.",
+    "long": "An INTEGER representing the approved loan amount in US dollars; values are integers ranging from 4980 to 590820."
+   },
+   "duration": {
+    "short": "An integer representing the loan duration in months, ranging from 12 to 60.",
+    "long": "An INTEGER representing the loan duration in months; values are integers ranging from 12 to 60."
+   },
+   "payments": {
+    "short": "A real number representing the monthly payment amount, ranging from 304.0 to 9910.0.",
+    "long": "A REAL representing the monthly payment amount; values are floating-point numbers ranging from 304.0 to 9910.0."
+   },
+   "status": {
+    "short": "A text code indicating the repayment status, which must be one of 'A', 'B', 'C', or 'D'.",
+    "long": "A TEXT code indicating the repayment status; exact case-sensitive values are 'A' (contract finished, no problems), 'B' (contract finished, loan not paid), 'C' (running contract, OK so far), and 'D' (running contract, client in debt)."
+   }
+  },
+  "order": {
+   "order_id": {
+    "short": "An integer primary key uniquely identifying the order, ranging from 29401 to 46338.",
+    "long": "An INTEGER primary key uniquely identifying the order. Values are integers in the range 29401 to 46338. No NULLs allowed."
+   },
+   "account_id": {
+    "short": "An integer foreign key referencing the account.account_id, ranging from 1 to 11362.",
+    "long": "An INTEGER foreign key referencing account.account_id. Values are integers in the range 1 to 11362. No NULLs allowed."
+   },
+   "bank_to": {
+    "short": "A text field containing the exact two-letter code of the recipient's bank.",
+    "long": "A TEXT field containing the full name (exact case) of the recipient's bank. Valid values are exactly: 'AB', 'CD', 'EF', 'GH', 'IJ', 'KL', 'MN', 'OP', 'QR', 'ST', 'UV', 'WX', 'YZ'. No NULLs allowed."
+   },
+   "account_to": {
+    "short": "An integer representing the recipient's account number, ranging from 399 to 99994199.",
+    "long": "An INTEGER representing the recipient's account number. Values are integers in the range 399 to 99994199. No NULLs allowed."
+   },
+   "amount": {
+    "short": "A real number representing the debited amount, ranging from 1.0 to 14882.0.",
+    "long": "A REAL number representing the debited amount. Values are floating-point numbers in the range 1.0 to 14882.0. No NULLs allowed."
+   },
+   "k_symbol": {
+    "short": "A text field characterizing the payment purpose, which can be empty or one of four specific codes.",
+    "long": "A TEXT field characterizing the payment purpose. Valid values are exactly: '' (empty string), 'LEASING', 'POJISTNE', 'SIPO', 'UVER'. Note that 'POJISTNE' stands for insurance payment, 'SIPO' for household payment, 'LEASING' for leasing, and 'UVER' for loan payment. No NULLs allowed."
+   }
+  },
+  "trans": {
+   "trans_id": {
+    "short": "The unique integer identifier for the transaction, ranging from 1 to 160739.",
+    "long": "The unique integer identifier for the transaction, ranging from 1 to 160739. Use as an INTEGER in SQL filters (e.g., WHERE trans_id = 1)."
+   },
+   "account_id": {
+    "short": "The integer foreign key linking the transaction to the account, ranging from 1 to 539.",
+    "long": "The integer foreign key linking the transaction to the account, ranging from 1 to 539. Use as an INTEGER in SQL filters and joins (e.g., WHERE account_id = 1)."
+   },
+   "date": {
+    "short": "The date of the transaction stored as a string in YYYY-MM-DD format.",
+    "long": "The date of the transaction stored as a string in YYYY-MM-DD format (e.g., '1995-03-24'). Use as a TEXT literal in SQL filters (e.g., WHERE date = '1995-03-24')."
+   },
+   "type": {
+    "short": "The transaction type indicating credit or withdrawal, stored as text with specific case-sensitive codes.",
+    "long": "The transaction type indicating credit or withdrawal, stored as text. Common values are 'PRIJEM' (credit), 'VYBER' (withdrawal), and 'VYDAJ' (withdrawal). Use exact case in SQL filters (e.g., WHERE type = 'PRIJEM')."
+   },
+   "operation": {
+    "short": "The mode of the transaction, stored as text with specific case-sensitive codes.",
+    "long": "The mode of the transaction, stored as text. Common values are 'PREVOD NA UCET', 'PREVOD Z UCTU', 'VKLAD', 'VYBER', and 'VYBER KARTOU'. Use exact case in SQL filters (e.g., WHERE operation = 'VKLAD')."
+   },
+   "amount": {
+    "short": "The amount of money in USD stored as an integer.",
+    "long": "The amount of money in USD stored as an integer, ranging from 2 to 80400. Use as an INTEGER in SQL filters (e.g., WHERE amount = 1000)."
+   },
+   "balance": {
+    "short": "The account balance after the transaction in USD, stored as an integer.",
+    "long": "The account balance after the transaction in USD, stored as an integer, ranging from -17036 to 179943. Use as an INTEGER in SQL filters (e.g., WHERE balance = 1000)."
+   },
+   "k_symbol": {
+    "short": "A text characterization of the transaction, which may be NULL.",
+    "long": "A text characterization of the transaction, which may be NULL (54% NULL). Common values are ' ', 'DUCHOD', 'POJISTNE', 'SIPO', 'SLUZBY', and 'UVER'. Use exact case in SQL filters (e.g., WHERE k_symbol = 'DUCHOD') or check for NULL (WHERE k_symbol IS NULL)."
+   },
+   "bank": {
+    "short": "The two-letter code of the partner bank, which may be NULL.",
+    "long": "The two-letter code of the partner bank, which may be NULL (66% NULL). Common values are 'AB', 'CD', 'EF', 'GH', 'IJ', 'KL', 'MN', 'OP', 'QR', 'ST', 'UV', 'WX', and 'YZ'. Use exact case in SQL filters (e.g., WHERE bank = 'AB') or check for NULL (WHERE bank IS NULL)."
+   },
+   "account": {
+    "short": "The partner's account number, which may be NULL.",
+    "long": "The partner's account number, which may be NULL (64% NULL), ranging from 0 to 99959903. Use as an INTEGER in SQL filters (e.g., WHERE account = 41403269) or check for NULL (WHERE account IS NULL)."
+   }
+  }
+ },
+ "formula_1": {
+  "circuits": {
+   "circuitId": {
+    "short": "An integer primary key uniquely identifying the circuit, ranging from 2 to 73.",
+    "long": "An INTEGER primary key serving as the unique identification number for the circuit. Values are integers within the range of 2 to 73."
+   },
+   "circuitRef": {
+    "short": "A text reference name for the circuit, typically a lowercase slug.",
+    "long": "A TEXT column containing the reference name for the circuit. Examples include 'sepang', 'bahrain', and 'catalunya', which appear to be lowercase, space-free slugs."
+   },
+   "name": {
+    "short": "The full official name of the circuit as a text string.",
+    "long": "A TEXT column containing the full name of the circuit. Examples include 'Sepang International Circuit', 'Bahrain International Circuit', and 'Circuit de Barcelona-Catalunya', preserving standard capitalization and punctuation."
+   },
+   "location": {
+    "short": "The city or locality where the circuit is located as a text string.",
+    "long": "A TEXT column indicating the location of the circuit. Examples include 'Kuala Lumpur', 'Sakhir', and 'Montmeló', which may contain special characters like accents."
+   },
+   "country": {
+    "short": "The country where the circuit is located as a text string.",
+    "long": "A TEXT column specifying the country of the circuit. Examples include 'Malaysia', 'Bahrain', and 'Spain', using standard English country names with initial capitalization."
+   },
+   "lat": {
+    "short": "The latitude of the circuit's location as a floating-point number.",
+    "long": "A REAL column storing the latitude of the circuit's location. Values are floating-point numbers ranging from -34.9272 to 57.2653. Examples include 2.76083, 26.0325, and 41.57."
+   },
+   "lng": {
+    "short": "The longitude of the circuit's location as a floating-point number.",
+    "long": "A REAL column storing the longitude of the circuit's location. Values are floating-point numbers ranging from -118.189 to 138.927. Examples include 101.738, 50.5106, and 2.26111."
+   },
+   "alt": {
+    "short": "A column for altitude which contains only NULL values.",
+    "long": "An INTEGER column intended for altitude data, but all values are NULL (100% NULL). It should be ignored for filtering or data retrieval."
+   },
+   "url": {
+    "short": "A text string containing a Wikipedia URL for the circuit.",
+    "long": "A TEXT column containing URLs pointing to Wikipedia articles about the circuit. Examples include 'http://en.wikipedia.org/wiki/A1-Ring', 'http://en.wikipedia.org/wiki/AVUS', and 'http://en.wikipedia.org/wiki/Adelaide_S...'. Values are full HTTP URLs."
+   }
+  },
+  "constructorResults": {
+   "constructorResultsId": {
+    "short": "An integer primary key uniquely identifying each record, ranging from 1 to 15579.",
+    "long": "An INTEGER primary key uniquely identifying each record, ranging from 1 to 15579."
+   },
+   "raceId": {
+    "short": "An integer foreign key referencing the race, ranging from 1 to 982.",
+    "long": "An INTEGER foreign key referencing races.raceId, ranging from 1 to 982."
+   },
+   "constructorId": {
+    "short": "An integer foreign key referencing the constructor, ranging from 1 to 210.",
+    "long": "An INTEGER foreign key referencing constructors.constructorId, ranging from 1 to 210."
+   },
+   "points": {
+    "short": "A real number representing the points scored, ranging from 0.0 to 66.0.",
+    "long": "A REAL number representing the points scored, ranging from 0.0 to 66.0."
+   },
+   "status": {
+    "short": "A text field indicating the constructor's status, which is always NULL in this dataset.",
+    "long": "A TEXT field indicating the constructor's status; all values are NULL."
+   }
+  },
+  "constructorStandings": {
+   "constructorStandingsId": {
+    "short": "An integer primary key uniquely identifying each constructor standing record, ranging from 1 to 26872.",
+    "long": "An INTEGER primary key with no NULLs, ranging from 1 to 26872, used as a unique identifier for each row in the table."
+   },
+   "raceId": {
+    "short": "An integer foreign key referencing the raceId in the races table, ranging from 1 to 982.",
+    "long": "An INTEGER foreign key linking to races.raceId, with values ranging from 1 to 982. Used to filter standings by specific race IDs."
+   },
+   "constructorId": {
+    "short": "An integer foreign key referencing the constructorId in the constructors table, ranging from 1 to 210.",
+    "long": "An INTEGER foreign key linking to constructors.constructorId, with values ranging from 1 to 210. Used to join with the constructors table or filter by specific constructor IDs."
+   },
+   "points": {
+    "short": "A REAL number representing the points acquired by the constructor in a specific race, ranging from 0.0 to 765.0.",
+    "long": "A REAL value representing points, ranging from 0.0 to 765.0. Values are stored as floating-point numbers (e.g., 14.0, 8.0). Use standard numeric comparisons in SQL filters."
+   },
+   "position": {
+    "short": "An integer representing the constructor's finishing position in the race, ranging from 1 to 22.",
+    "long": "An INTEGER value representing the numerical position, ranging from 1 to 22. Use standard integer comparisons in SQL filters."
+   },
+   "positionText": {
+    "short": "A TEXT string representing the position, which usually matches the position column but includes 'E' for excluded drivers.",
+    "long": "A TEXT value containing string representations of positions. Common values are '1' through '22' (matching the position column), and 'E' for excluded. Note that values are stored as strings, so use string comparison (e.g., positionText = '1') rather than numeric comparison."
+   },
+   "wins": {
+    "short": "An integer representing the number of wins for the constructor, ranging from 0 to 19.",
+    "long": "An INTEGER value representing the count of wins, ranging from 0 to 19. Use standard integer comparisons in SQL filters."
+   }
+  },
+  "constructors": {
+   "constructorId": {
+    "short": "An integer representing the unique identification number for a constructor, ranging from 1 to 210.",
+    "long": "An INTEGER primary key serving as the unique identifier for constructors; values are integers in the range 1 to 210."
+   },
+   "constructorRef": {
+    "short": "A text string containing the reference name of the constructor, typically in lowercase with underscores.",
+    "long": "A TEXT column storing the constructor's reference name; examples include 'mclaren', 'bmw_sauber', and 'williams', which are lowercase strings often using underscores to separate words."
+   },
+   "name": {
+    "short": "A text string containing the full name of the constructor.",
+    "long": "A TEXT column storing the full name of the constructor; examples include 'AFM', 'AGS', and 'ATS', which are typically uppercase acronyms or names."
+   },
+   "nationality": {
+    "short": "A text string indicating the nationality of the constructor with specific capitalization.",
+    "long": "A TEXT column storing the constructor's nationality; values are case-sensitive strings such as 'American', 'Australian', 'Austrian', 'Belgium', 'Brazilian', 'British', 'Canadian', 'Dutch', 'East German', 'French', 'German', 'Hong Kong', 'Indian', 'Irish', 'Italian', 'Japanese', 'Malaysian', 'Mexican', 'New Zealand', 'Rhodesian', 'Russian', 'South African', 'Spanish', and 'Swiss'."
+   },
+   "url": {
+    "short": "A text string containing the URL to the constructor's introduction website.",
+    "long": "A TEXT column storing the URL for the constructor's detailed introduction; values are valid HTTP URLs, typically pointing to Wikipedia pages (e.g., 'http://en.wikipedia.org/wiki/McLaren')."
+   }
+  },
+  "driverStandings": {
+   "driverStandingsId": {
+    "short": "An integer primary key uniquely identifying each driver standing record, ranging from 1 to 68460.",
+    "long": "An INTEGER primary key representing the unique identification number for driver standing records; valid values are integers in the range 1 to 68460."
+   },
+   "raceId": {
+    "short": "An integer foreign key referencing the race associated with this standing record, ranging from 1 to 982.",
+    "long": "An INTEGER foreign key linking to the races table (races.raceId); valid values are integers in the range 1 to 982."
+   },
+   "driverId": {
+    "short": "An integer foreign key referencing the driver associated with this standing record, ranging from 1 to 841.",
+    "long": "An INTEGER foreign key linking to the drivers table (drivers.driverId); valid values are integers in the range 1 to 841."
+   },
+   "points": {
+    "short": "A real number representing the points acquired by the driver in the specific race, ranging from 0.0 to 397.0.",
+    "long": "A REAL value indicating the points acquired in each race; valid values are floating-point numbers in the range 0.0 to 397.0 (e.g., 10.0, 8.0, 6.0)."
+   },
+   "position": {
+    "short": "An integer representing the driver's finishing position in the race, ranging from 1 to 108.",
+    "long": "An INTEGER value representing the position or track of circuits; valid values are integers in the range 1 to 108."
+   },
+   "positionText": {
+    "short": "A text string representing the driver's finishing position as a string, mirroring the position column.",
+    "long": "A TEXT value containing the position as a string (e.g., '1', '2', '3'); values correspond to the position column but are stored as text."
+   },
+   "wins": {
+    "short": "An integer representing the number of wins for the driver, ranging from 0 to 13.",
+    "long": "An INTEGER value representing the number of wins; valid values are integers in the range 0 to 13."
+   }
+  },
+  "drivers": {
+   "driverId": {
+    "short": "An integer representing the unique identification number for each driver, ranging from 1 to 841.",
+    "long": "An INTEGER primary key representing the unique driver ID; values are integers in the range 1 to 841, with examples including 452, 625, and 103."
+   },
+   "driverRef": {
+    "short": "A text string containing the lowercase reference name for the driver.",
+    "long": "A TEXT column storing the driver's reference name in lowercase, such as 'hamilton', 'heidfeld', or 'rosberg'."
+   },
+   "number": {
+    "short": "An integer representing the driver's racing number, which is NULL for 96% of records.",
+    "long": "An INTEGER column storing the driver's racing number; values range from 2 to 99, but 96% of entries are NULL; examples include 44, 6, and 14."
+   },
+   "code": {
+    "short": "A text string containing the abbreviated three-letter code for the driver, which is NULL or empty for 90% of records.",
+    "long": "A TEXT column storing the driver's abbreviated code (e.g., 'HAM', 'HEI', 'ROS'); 90% of values are NULL or empty, indicating the absence of a code."
+   },
+   "forename": {
+    "short": "A text string containing the driver's first name.",
+    "long": "A TEXT column storing the driver's forename with standard capitalization, such as 'Lewis', 'Nick', or 'Nico'."
+   },
+   "surname": {
+    "short": "A text string containing the driver's last name.",
+    "long": "A TEXT column storing the driver's surname with standard capitalization, such as 'Hamilton', 'Heidfeld', or 'Rosberg'."
+   },
+   "dob": {
+    "short": "A date string representing the driver's date of birth in YYYY-MM-DD format.",
+    "long": "A DATE column storing the date of birth as a string in 'YYYY-MM-DD' format (e.g., '1985-01-07'); this column is never NULL."
+   },
+   "nationality": {
+    "short": "A text string representing the driver's nationality.",
+    "long": "A TEXT column storing the nationality of the driver, such as 'British', 'German', or 'Spanish'."
+   },
+   "url": {
+    "short": "A text string containing the URL to the driver's introduction website, which may be empty.",
+    "long": "A TEXT column storing the URL to the driver's Wikipedia or introduction page; values may be empty strings ('') or full URLs like 'http://en.wikipedia.org/wiki/%C3%89lie_...'."
+   }
+  },
+  "lapTimes": {
+   "raceId": {
+    "short": "The unique integer identifier for the race, ranging from 1 to 94.",
+    "long": "The unique integer identifier for the race, ranging from 1 to 94. It is a foreign key referencing races.raceId and must be used as an integer literal in SQL queries."
+   },
+   "driverId": {
+    "short": "The unique integer identifier for the driver, ranging from 1 to 155.",
+    "long": "The unique integer identifier for the driver, ranging from 1 to 155. It is a foreign key referencing drivers.driverId and must be used as an integer literal in SQL queries."
+   },
+   "lap": {
+    "short": "The integer lap number, ranging from 1 to 78.",
+    "long": "The integer lap number, ranging from 1 to 78. It is stored as an INTEGER and should be used as an integer literal in SQL queries."
+   },
+   "position": {
+    "short": "The driver's position on the track, stored as an integer ranging from 1 to 22.",
+    "long": "The driver's position on the track, stored as an INTEGER ranging from 1 to 22. It should be used as an integer literal in SQL queries."
+   },
+   "time": {
+    "short": "The lap time stored as a text string in the format 'M:SS.mmm' (minutes, seconds, milliseconds).",
+    "long": "The lap time stored as a TEXT string in the format 'M:SS.mmm' (e.g., '1:49.088'). It is not stored as a number but as a formatted string, so SQL filters must use string comparison or functions like SUBSTR/CAST if numeric logic is required."
+   },
+   "milliseconds": {
+    "short": "The lap time converted to total milliseconds, stored as an integer.",
+    "long": "The lap time converted to total milliseconds, stored as an INTEGER ranging from 71497 to 2022173. It should be used as an integer literal in SQL queries for numeric comparisons."
+   }
+  },
+  "pitStops": {
+   "raceId": {
+    "short": "The unique integer identifier for the race, ranging from 841 to 982.",
+    "long": "The unique integer identifier for the race, ranging from 841 to 982. It is a foreign key referencing races.raceId and is used as part of the composite primary key."
+   },
+   "driverId": {
+    "short": "The unique integer identifier for the driver, ranging from 1 to 841.",
+    "long": "The unique integer identifier for the driver, ranging from 1 to 841. It is a foreign key referencing drivers.driverId and is used as part of the composite primary key."
+   },
+   "stop": {
+    "short": "The sequential number of the pit stop, ranging from 1 to 6.",
+    "long": "The sequential number of the pit stop, ranging from 1 to 6. It is an integer and is used as part of the composite primary key."
+   },
+   "lap": {
+    "short": "The lap number on which the pit stop occurred, ranging from 1 to 74.",
+    "long": "The lap number on which the pit stop occurred, ranging from 1 to 74. It is an integer."
+   },
+   "time": {
+    "short": "The exact time of the pit stop stored as a text string in 'HH:MM:SS' format.",
+    "long": "The exact time of the pit stop stored as a text string in 'HH:MM:SS' format (e.g., '17:28:24'). It is a TEXT column."
+   },
+   "duration": {
+    "short": "The duration of the pit stop in seconds, stored as a text string with three decimal places.",
+    "long": "The duration of the pit stop in seconds, stored as a text string with three decimal places (e.g., '23.227'). Since it is stored as TEXT, use CAST AS REAL for numeric comparison or sorting."
+   },
+   "milliseconds": {
+    "short": "The duration of the pit stop in milliseconds, stored as an integer.",
+    "long": "The duration of the pit stop in milliseconds, stored as an integer. The range is 12897 to 2011266."
+   }
+  },
+  "qualifying": {
+   "qualifyId": {
+    "short": "An integer primary key representing the unique identification number for each qualifying session, ranging from 1 to 7419.",
+    "long": "An INTEGER primary key serving as the unique identifier for a qualifying record. Values are integers ranging from 1 to 7419. No NULLs are indicated."
+   },
+   "raceId": {
+    "short": "An integer foreign key referencing the unique race ID, ranging from 1 to 982.",
+    "long": "An INTEGER foreign key linking to the `races.raceId`. Values are integers ranging from 1 to 982. No NULLs are indicated."
+   },
+   "driverId": {
+    "short": "An integer foreign key referencing the unique driver ID, ranging from 1 to 841.",
+    "long": "An INTEGER foreign key linking to the `drivers.driverId`. Values are integers ranging from 1 to 841. No NULLs are indicated."
+   },
+   "constructorId": {
+    "short": "An integer foreign key referencing the unique constructor ID, ranging from 1 to 210.",
+    "long": "An INTEGER foreign key linking to the `constructors.constructorId`. Values are integers ranging from 1 to 210. No NULLs are indicated."
+   },
+   "number": {
+    "short": "An integer representing the driver's car number, ranging from 0 to 99.",
+    "long": "An INTEGER representing the driver's car number. Values are integers ranging from 0 to 99. No NULLs are indicated."
+   },
+   "position": {
+    "short": "An integer representing the driver's qualifying position on the grid, ranging from 1 to 28.",
+    "long": "An INTEGER representing the final qualifying position. Values are integers ranging from 1 to 28. No NULLs are indicated."
+   },
+   "q1": {
+    "short": "A text string representing the lap time in Qualifying 1, formatted as 'M:SS.mmm', with 2% NULL values.",
+    "long": "A TEXT column storing lap times for Qualifying 1. The format is 'M:SS.mmm' (e.g., '1:26.572'). Approximately 2% of values are NULL. Used to determine the top 10 drivers for Q2."
+   },
+   "q2": {
+    "short": "A text string representing the lap time in Qualifying 2, formatted as 'M:SS.mmm', with 51% NULL values.",
+    "long": "A TEXT column storing lap times for Qualifying 2. The format is 'M:SS.mmm' (e.g., '1:25.187'). Approximately 51% of values are NULL. Only the top 15 drivers from Q1 have recorded Q2 times."
+   },
+   "q3": {
+    "short": "A text string representing the lap time in Qualifying 3, formatted as 'M:SS.mmm', with 71% NULL values.",
+    "long": "A TEXT column storing lap times for Qualifying 3. The format is 'M:SS.mmm' (e.g., '1:26.714'). Approximately 71% of values are NULL. Only the top 10 drivers from Q2 have recorded Q3 times."
+   }
+  },
+  "races": {
+   "raceId": {
+    "short": "An integer representing the unique identification number for the race, ranging from 1 to 988.",
+    "long": "An INTEGER primary key storing the unique race ID. Values are integers in the range 1 to 988. Used to join with other tables via raceId."
+   },
+   "year": {
+    "short": "An integer representing the year the race took place, ranging from 1950 to 2017.",
+    "long": "An INTEGER foreign key referencing seasons.year. Values are integers in the range 1950 to 2017. Used to join with the seasons table."
+   },
+   "round": {
+    "short": "An integer representing the round number of the race within the season, ranging from 1 to 21.",
+    "long": "An INTEGER storing the round number. Values are integers in the range 1 to 21."
+   },
+   "circuitId": {
+    "short": "An integer representing the unique ID of the circuit where the race was held, ranging from 1 to 73.",
+    "long": "An INTEGER foreign key referencing circuits.circuitId. Values are integers in the range 1 to 73. Used to join with the circuits table."
+   },
+   "name": {
+    "short": "A text string containing the full name of the race, such as 'Australian Grand Prix'.",
+    "long": "A TEXT column storing the race name. Values are strings like 'Australian Grand Prix', 'Malaysian Grand Prix', 'Chinese Grand Prix'. Case-sensitive matching required."
+   },
+   "date": {
+    "short": "A date string representing the start date of the race in YYYY-MM-DD format.",
+    "long": "A DATE column storing the race date. Values are strings in the format 'YYYY-MM-DD' (e.g., '2009-03-29'). Use standard date comparison operators."
+   },
+   "time": {
+    "short": "A text string representing the local start time of the race, or NULL if not available.",
+    "long": "A TEXT column storing the local time of the race. 75% of values are NULL. Non-NULL values are strings in 'HH:MM:SS' format with exact case, such as '03:00:00', '04:30:00', '05:00:00', '06:00:00', '07:00:00', '08:00:00', '09:00:00', '09:30:00', '11:00:00', '11:30:00', '12:00:00', '13:00:00', '14:00:00', '14:30:00', '15:00:00', '16:00:00', '17:00:00', '18:00:00', '19:00:00', '20:00:00'. Filter using IS NULL or exact string matching."
+   },
+   "url": {
+    "short": "A text string containing a Wikipedia URL link to the race's introduction page.",
+    "long": "A TEXT column storing a URL. Values are strings like 'http://en.wikipedia.org/wiki/1950_Belgi...', 'http://en.wikipedia.org/wiki/1950_Briti...', 'http://en.wikipedia.org/wiki/1950_Frenc...'. Case-sensitive string matching required."
+   }
+  },
+  "results": {
+   "resultId": {
+    "short": "An integer representing the unique identification number for each race result, ranging from 1 to 23661.",
+    "long": "An INTEGER primary key with no NULLs, ranging from 1 to 23661, serving as the unique identifier for each row in the results table."
+   },
+   "raceId": {
+    "short": "An integer foreign key referencing the race ID in the races table, ranging from 1 to 982.",
+    "long": "An INTEGER foreign key linking to races.raceId, with values ranging from 1 to 982, identifying the specific race event."
+   },
+   "driverId": {
+    "short": "An integer foreign key referencing the driver ID in the drivers table, ranging from 1 to 841.",
+    "long": "An INTEGER foreign key linking to drivers.driverId, with values ranging from 1 to 841, identifying the driver who participated in the race."
+   },
+   "constructorId": {
+    "short": "An integer foreign key referencing the constructor ID in the constructors table, ranging from 1 to 210.",
+    "long": "An INTEGER foreign key linking to constructors.constructorId, with values ranging from 1 to 210, identifying the constructor (team) associated with the driver."
+   },
+   "number": {
+    "short": "An integer representing the driver's car number, ranging from 0 to 208.",
+    "long": "An INTEGER with no NULLs, ranging from 0 to 208, representing the racing number assigned to the driver for that season or race."
+   },
+   "grid": {
+    "short": "An integer representing the starting grid position for the race, ranging from 0 to 34.",
+    "long": "An INTEGER with no NULLs, ranging from 0 to 34, indicating the position on the starting grid where the car was placed before the race began."
+   },
+   "position": {
+    "short": "An integer representing the finishing position, ranging from 1 to 33, with 45% NULL values.",
+    "long": "An INTEGER ranging from 1 to 33, where 45% of values are NULL (indicating the driver did not finish or was not classified). Use IS NULL or IS NOT NULL to filter for classified finishers."
+   },
+   "positionText": {
+    "short": "A text string representing the finishing position as a string, such as '1', '2', or '3'.",
+    "long": "A TEXT column containing string representations of positions (e.g., '1', '2', '3'). Note that values are stored as text, so comparisons should use string literals like '1' instead of integers."
+   },
+   "positionOrder": {
+    "short": "An integer representing the finishing order, ranging from 1 to 39.",
+    "long": "An INTEGER with no NULLs, ranging from 1 to 39, representing the numerical order in which drivers finished the race."
+   },
+   "points": {
+    "short": "A real number representing the points awarded to the driver, ranging from 0.0 to 50.0.",
+    "long": "A REAL column ranging from 0.0 to 50.0, representing the championship points earned. Values are stored as floating-point numbers (e.g., 10.0, 8.0)."
+   },
+   "laps": {
+    "short": "An integer representing the number of laps completed by the driver, ranging from 0 to 200.",
+    "long": "An INTEGER with no NULLs, ranging from 0 to 200, indicating the total number of laps completed by the driver in the race."
+   },
+   "time": {
+    "short": "A text string representing the finish time, with 75% NULL values.",
+    "long": "A TEXT column with 75% NULLs. If not NULL, it represents the time gap or total time. For the winner, it is in 'minutes:seconds.milliseconds' format (e.g., '1:34:50.616'). For other finishers, it is a gap in 'seconds.milliseconds' format (e.g., '+5.478'). NULL indicates the driver did not finish or time is not recorded."
+   },
+   "milliseconds": {
+    "short": "An integer representing the actual finishing time in milliseconds, with 75% NULL values.",
+    "long": "An INTEGER with 75% NULLs, ranging from 1474899 to 15090540. It stores the absolute finishing time in milliseconds for the winner or relative time for others. Use IS NOT NULL to filter for drivers with recorded times."
+   },
+   "fastestLap": {
+    "short": "An integer representing the lap number on which the fastest lap was set, with 78% NULL values.",
+    "long": "An INTEGER with 78% NULLs, ranging from 2 to 78. It indicates the specific lap number where the driver achieved their fastest lap. Use IS NOT NULL to find drivers who set the fastest lap."
+   },
+   "rank": {
+    "short": "An integer representing the rank based on fastest lap speed, with 77% NULL values.",
+    "long": "An INTEGER with 77% NULLs, ranging from 0 to 24. Lower values indicate a higher rank (better fastest lap speed). Use IS NOT NULL to filter for drivers with a recorded fastest lap rank."
+   },
+   "fastestLapTime": {
+    "short": "A text string representing the duration of the fastest lap, with 78% NULL values.",
+    "long": "A TEXT column with 78% NULLs, containing times in 'minutes:seconds.milliseconds' format (e.g., '1:27.452'). Smaller values indicate faster laps. Use IS NOT NULL to filter for drivers with recorded fastest lap times."
+   },
+   "fastestLapSpeed": {
+    "short": "A text string representing the fastest lap speed in km/h, with 78% NULL values.",
+    "long": "A TEXT column with 78% NULLs, containing speed values in km/h (e.g., '218.300'). Numbers are stored as text, so CAST AS REAL is required for numeric comparisons or sorting. Use IS NOT NULL to filter for drivers with recorded speeds."
+   },
+   "statusId": {
+    "short": "An integer foreign key referencing the status ID in the status table, ranging from 1 to 136.",
+    "long": "An INTEGER foreign key linking to status.statusId, with values ranging from 1 to 136. It categorizes the driver's race outcome (e.g., finished, retired, disqualified). Join with the status table to get the description."
+   }
+  },
+  "seasons": {
+   "year": {
+    "short": "The year of the season, stored as an integer ranging from 1950 to 2017.",
+    "long": "The year of the season, stored as an INTEGER. The values range from 1950 to 2017. It is the primary key. When filtering, use integer literals (e.g., WHERE year = 1950)."
+   },
+   "url": {
+    "short": "The website link for the season's race introduction, stored as text.",
+    "long": "The URL is stored as TEXT. Examples show Wikipedia links starting with 'http://en.wikipedia.org/wiki/' followed by the year and 'Formu...'. When filtering, use string literals with exact case and quotes (e.g., WHERE url = 'http://en.wikipedia.org/wiki/1950_Formu...')."
+   }
+  },
+  "status": {
+   "statusId": {
+    "short": "An integer representing the unique identification number for a status, ranging from 1 to 136.",
+    "long": "An INTEGER primary key storing the unique status ID. Values are integers in the range 1 to 136. Use standard integer literals in SQL (e.g., WHERE statusId = 1)."
+   },
+   "status": {
+    "short": "A text string containing the full name of the status, such as 'Finished' or 'Accident'.",
+    "long": "A TEXT column storing the full name of the status. Values are case-sensitive strings. Common examples include 'Finished', 'Disqualified', and 'Accident'. Use single quotes for SQL literals (e.g., WHERE status = 'Finished')."
+   }
+  }
+ },
+ "student_club": {
+  "attendance": {
+   "link_to_event": {
+    "short": "The unique identifier of the event attended, stored as a 21-character string prefixed with 'rec'.",
+    "long": "This column stores the foreign key referencing the 'event_id' in the 'event' table. Values are TEXT strings exactly 21 characters long, always starting with 'rec' followed by alphanumeric characters. Common values include 'rec2N69DMcrqN9PJC', 'rec5XDvJLyxDsGZWc', and 'recEVTik3MlqbvLFi'. Use these exact strings in SQL filters; do not assume numeric or date formats."
+   },
+   "link_to_member": {
+    "short": "The unique identifier of the member who attended, stored as a 21-character string prefixed with 'rec'.",
+    "long": "This column stores the foreign key referencing the 'member_id' in the 'member' table. Values are TEXT strings exactly 21 characters long, always starting with 'rec' followed by alphanumeric characters. Common values include 'rec280Sk7o31iG0Tx', 'rec28ORZgcm1dtqBZ', and 'rec2a03QXbFQAUZ7X'. Use these exact strings in SQL filters; do not assume numeric or date formats."
+   }
+  },
+  "budget": {
+   "budget_id": {
+    "short": "A unique identifier for the budget entry, stored as a text string.",
+    "long": "A unique identifier for the budget entry, stored as a text string (TEXT). Values are non-NULL strings starting with 'rec' followed by alphanumeric characters, e.g., 'rec0QmEc3cSQFQ6V2'."
+   },
+   "category": {
+    "short": "The area for which the amount is budgeted, stored as a text string with specific case-sensitive values.",
+    "long": "The area for which the amount is budgeted, stored as a text string (TEXT). Exact case-sensitive values are: 'Advertisement', 'Club T-Shirts', 'Food', 'Parking', 'Speaker Gifts'."
+   },
+   "spent": {
+    "short": "The total amount spent in the budgeted category for an event, stored as a real number in dollars.",
+    "long": "The total amount spent in the budgeted category for an event, stored as a real number (REAL) in dollars. Range is 0.0 to 327.07. Examples include 67.81, 121.14, 20.2."
+   },
+   "remaining": {
+    "short": "The amount budgeted minus the amount spent, stored as a real number in dollars.",
+    "long": "A value calculated as the amount budgeted minus the amount spent, stored as a real number (REAL) in dollars. If negative, it means the cost has exceeded the budget. Range is -24.25 to 150.0. Examples include 7.19, 28.86, -0.199999999999999."
+   },
+   "amount": {
+    "short": "The amount budgeted for the specified category and event, stored as an integer in dollars.",
+    "long": "The amount budgeted for the specified category and event, stored as an integer (INTEGER) in dollars. Computed as amount = spent + remaining. Range is 10 to 350. Examples include 75, 150, 20."
+   },
+   "event_status": {
+    "short": "The status of the event, stored as a text string with specific case-sensitive values.",
+    "long": "The status of the event, stored as a text string (TEXT). Exact case-sensitive values are: 'Closed', 'Open', 'Planning'. 'Closed' means the event is closed and spent/remaining won't change; 'Open' means the event is opened and spent/remaining will change; 'Planning' indicates the event is in planning."
+   },
+   "link_to_event": {
+    "short": "The unique identifier of the event to which the budget line applies, stored as a text string.",
+    "long": "The unique identifier of the event to which the budget line applies, stored as a text string (TEXT) and a foreign key referencing event.event_id. Values are non-NULL strings starting with 'rec' followed by alphanumeric characters, e.g., 'rec0Si5cQ4rJRVzd6'."
+   }
+  },
+  "event": {
+   "event_id": {
+    "short": "A unique identifier for the event stored as a text string.",
+    "long": "A unique identifier for the event stored as a text string; values are non-NULL strings starting with 'rec' followed by alphanumeric characters (e.g., 'rec0Si5cQ4rJRVzd6')."
+   },
+   "event_name": {
+    "short": "The name of the event stored as a text string.",
+    "long": "The name of the event stored as a text string; values are non-NULL strings representing descriptive titles (e.g., 'March Meeting', 'Officers meeting - January', 'Spring Elections')."
+   },
+   "event_date": {
+    "short": "The date and time the event took place or is scheduled, stored in ISO format.",
+    "long": "The date and time the event took place or is scheduled, stored as a text string in the exact format 'YYYY-MM-DDTHH:MM' (e.g., '2020-03-10T12:00:00'); values are non-NULL."
+   },
+   "type": {
+    "short": "The kind of event, stored as one of seven specific case-sensitive strings.",
+    "long": "The kind of event, stored as a text string with exact case; valid values are: 'Budget', 'Community Service', 'Election', 'Game', 'Guest Speaker', 'Meeting', 'Registration', 'Social'; values are non-NULL."
+   },
+   "notes": {
+    "short": "Free text notes about the event, which may be NULL.",
+    "long": "A free text field for any notes about the event; values are text strings or NULL (52% NULL); examples include 'All active members can vote for new off...' and \"Attend Women's soccer game as a group.\"."
+   },
+   "location": {
+    "short": "The address or name of the location where the event was held, which may be NULL.",
+    "long": "The address or name of the location where the event was held or is to be held; values are text strings or NULL (14% NULL); exact case values include: '100 W. Main Street', '1308 106th Ave.', '258 S. Maple St.', '45 N. Smith St.', '900 E. Washington St.', 'Campus Baseball Stadium', 'Campus Common', 'Campus Football stadium', 'Campus Soccer/Lacrosse stadium', 'Conference Room BA 452', 'MU 215', 'Various locations'."
+   },
+   "status": {
+    "short": "The current status of the event, stored as one of three specific case-sensitive strings.",
+    "long": "The current status of the event indicating if it is in planning, opened, or closed; stored as a text string with exact case; valid values are: 'Closed', 'Open', 'Planning'; values are non-NULL."
+   }
+  },
+  "expense": {
+   "expense_id": {
+    "short": "A unique identifier for the expense record, stored as a 20-character alphanumeric string.",
+    "long": "A unique identifier for the expense record, stored as a 20-character alphanumeric string starting with 'rec' followed by mixed-case letters and digits (e.g., 'rec017x6R3hQqkLAo'). This is the primary key and is never NULL."
+   },
+   "expense_description": {
+    "short": "A textual description of the expense item, stored as a specific string from a fixed set of values.",
+    "long": "A textual description of what the money was spent for. Values are case-sensitive strings from the following exact set: 'Alumni Glass', 'Bakery - Donuts, muffins', 'Club shirts', 'Parking', 'Pizza', 'Post Cards, Posters', 'Posters', 'Travel Mug', 'Water, Cookies', 'Water, Veggie tray, supplies', 'Water, chips, cookies', 'Water, cookies, chips'. This column is never NULL."
+   },
+   "expense_date": {
+    "short": "The date the expense was incurred, stored as a string in YYYY-MM-DD format.",
+    "long": "The date the expense was incurred, stored as a TEXT string in the exact format 'YYYY-MM-DD' (e.g., '2019-08-20'). This column is never NULL."
+   },
+   "cost": {
+    "short": "The dollar amount of the expense, stored as a floating-point number.",
+    "long": "The dollar amount of the expense, stored as a REAL number. The unit is dollars. The range of values is from 6.0 to 295.12. This column is never NULL."
+   },
+   "approved": {
+    "short": "An indicator of whether the expense was approved, stored as the string 'true' or NULL.",
+    "long": "A true or false value indicating if the expense was approved. Stored as TEXT. The only non-NULL value is the exact string 'true' (lowercase). Approximately 3% of values are NULL. This column is never 'false'."
+   },
+   "link_to_member": {
+    "short": "The unique identifier of the member who incurred the expense, stored as a 20-character alphanumeric string.",
+    "long": "The unique identifier of the member who incurred the expense, stored as a TEXT string. It references the member_id in the member table. Values are 20-character alphanumeric strings starting with 'rec' (e.g., 'rec4BLdZHS2Blfp4v'). This column is never NULL."
+   },
+   "link_to_budget": {
+    "short": "The unique identifier of the budget record associated with the expense, stored as a 20-character alphanumeric string.",
+    "long": "The unique identifier of the record in the Budget table that indicates the expected total expenditure for a given category and event. Stored as a TEXT string referencing budget_id. Values are 20-character alphanumeric strings starting with 'rec' (e.g., 'rec0QmEc3cSQFQ6V2'). This column is never NULL."
+   }
+  },
+  "income": {
+   "income_id": {
+    "short": "A unique identifier for each income record, formatted as a random-looking alphanumeric string.",
+    "long": "A unique identifier for each record of income, formatted as a random-looking alphanumeric string (e.g., 'rec0s9ZrO15zhzUeE'). It is the primary key and always contains a value."
+   },
+   "date_received": {
+    "short": "The date the fund was received, formatted as YYYY-MM-DD.",
+    "long": "The date that the fund was received, stored as text in the exact format 'YYYY-MM-DD' (e.g., '2019-10-17'). It is never NULL."
+   },
+   "amount": {
+    "short": "The amount of funds received in dollars, stored as an integer.",
+    "long": "The amount of funds received, stored as an INTEGER representing dollars. The values range from 50 to 3000. It is never NULL."
+   },
+   "source": {
+    "short": "The source of the funds, restricted to four specific exact-case strings.",
+    "long": "A value indicating where the funds come from, stored as TEXT. It must be one of the following exact strings: 'Dues', 'Fundraising', 'School Appropration', or 'Sponsorship'. It is never NULL."
+   },
+   "notes": {
+    "short": "Free-text details about the receipt of funds, which is NULL for 92% of records.",
+    "long": "A free-text value giving any needed details about the receipt of funds, stored as TEXT. It is NULL for 92% of records. When present, examples include 'Ad revenue for use on flyers used to advertise upcoming eve...', 'Annual funding from Student Government.', and 'Secured donations to help pay for speaker gifts.'."
+   },
+   "link_to_member": {
+    "short": "A foreign key linking the income to a member, formatted as a random-looking alphanumeric string.",
+    "long": "A foreign key referencing member.member_id, formatted as a random-looking alphanumeric string (e.g., 'reccW7q1KkhSKZsea'). It is NULL for 8% of records."
+   }
+  },
+  "major": {
+   "major_id": {
+    "short": "A unique identifier for each major stored as a 24-character string starting with 'rec'.",
+    "long": "A TEXT column containing a unique identifier for each major. Values are 24-character strings starting with 'rec' followed by alphanumeric characters (e.g., 'rec06DF6vZ1CyPKpc'). It is the primary key and should not be NULL."
+   },
+   "major_name": {
+    "short": "The full name of the academic major stored as a text string.",
+    "long": "A TEXT column containing the full name of the major. Values are standard English phrases with mixed case and spaces (e.g., 'Outdoor Product Design and Development', 'Agricultural Communication'). No specific format constraints other than being non-empty text."
+   },
+   "department": {
+    "short": "The name of the department offering the major stored as a text string.",
+    "long": "A TEXT column containing the name of the department. Values are strings that may include commas and ellipses (e.g., 'School of Applied Sciences, Technology ...', 'Watershed Sciences Department'). Case sensitivity applies as stored."
+   },
+   "college": {
+    "short": "The name of the college housing the department, restricted to eight specific exact-case values.",
+    "long": "A TEXT column containing the name of the college. Values are strictly limited to the following exact strings: 'College of Agriculture and Applied Sciences', 'College of Education & Human Services', 'College of Engineering', 'College of Humanities and Social Sciences', 'College of Natural Resources', 'College of Science', 'College of the Arts', 'School of Business'. Filters must match these strings exactly, including spaces and ampersands."
+   }
+  },
+  "member": {
+   "member_id": {
+    "short": "A unique identifier for the member, stored as a 24-character hexadecimal string.",
+    "long": "This column stores the primary key for the member record. Values are TEXT strings consisting of exactly 24 hexadecimal characters (0-9, a-f), typically prefixed with 'rec'. Examples include 'rec1x5zBFIqoOuPW8' and 'rec280Sk7o31iG0Tx'. It is unique for each member."
+   },
+   "first_name": {
+    "short": "The member's first name, stored as a standard capitalized string.",
+    "long": "This column contains the member's first name as TEXT. Values are capitalized proper nouns (e.g., 'Angela', 'Grant', 'Luisa'). It is used in conjunction with last_name to form the full name."
+   },
+   "last_name": {
+    "short": "The member's last name, stored as a standard capitalized string.",
+    "long": "This column contains the member's last name as TEXT. Values are capitalized proper nouns (e.g., 'Sanders', 'Gilmour', 'Guidi'). The full name is constructed by concatenating first_name and last_name with a space."
+   },
+   "email": {
+    "short": "The member's email address, stored as a lowercase string ending in @lpu.edu.",
+    "long": "This column stores the member's email address as TEXT. Examples show a format of 'firstname.lastname@lpu.edu' (e.g., 'angela.sanders@lpu.edu'). All provided examples are lowercase."
+   },
+   "position": {
+    "short": "The member's role in the club, restricted to six specific capitalized values.",
+    "long": "This column indicates the position held by the member. It is TEXT and must match one of the following exact case-sensitive values: 'Inactive', 'Member', 'President', 'Secretary', 'Treasurer', or 'Vice President'."
+   },
+   "t_shirt_size": {
+    "short": "The member's preferred t-shirt size, restricted to four specific capitalized values.",
+    "long": "This column stores the desired t-shirt size as TEXT. It must match one of the following exact case-sensitive values: 'Large', 'Medium', 'Small', or 'X-Large'."
+   },
+   "phone": {
+    "short": "The best contact telephone number for the member, stored as a formatted string.",
+    "long": "This column stores the member's phone number as TEXT. Examples show various formats, including '(651) 928-4507' (with parentheses and space) and '403-555-1310' (with hyphens). There is no single enforced format, but it contains digits and separators."
+   },
+   "zip": {
+    "short": "The member's hometown zip code, stored as an integer.",
+    "long": "This column stores the zip code as an INTEGER. It is a foreign key referencing zip_code.zip_code. The range of values is 1020 to 98290. Examples include 55108, 29440, and 10002."
+   },
+   "link_to_major": {
+    "short": "The unique identifier for the member's major, stored as a 24-character hexadecimal string.",
+    "long": "This column stores the major_id from the major table as TEXT. It is a foreign key referencing major.major_id. Approximately 3% of values are NULL. Non-null values are 24-character hexadecimal strings prefixed with 'rec' (e.g., 'rec09LedkREyskCNv', 'rec1N0upiVLy5esTO')."
+   }
+  },
+  "zip_code": {
+   "zip_code": {
+    "short": "The five-digit integer representing a US post office ZIP code, ranging from 501 to 99950.",
+    "long": "This column stores the ZIP code as an INTEGER (primary key). The values are five-digit numbers ranging from 501 to 99950. When filtering or inserting, use integer literals (e.g., 501, 99950) without quotes."
+   },
+   "type": {
+    "short": "The kind of ZIP code, stored as text with values 'PO Box', 'Standard', or 'Unique'.",
+    "long": "This column stores the ZIP code type as TEXT. The only valid values are the exact strings 'PO Box', 'Standard', and 'Unique' (case-sensitive). When filtering, use single quotes around these exact strings (e.g., WHERE type = 'Standard')."
+   },
+   "city": {
+    "short": "The name of the city to which the ZIP code pertains, stored as text.",
+    "long": "This column stores the city name as TEXT. Examples include 'Holtsville', 'Adjuntas', and 'Aguada'. When filtering, use single quotes around the city name string (e.g., WHERE city = 'Holtsville')."
+   },
+   "county": {
+    "short": "The name of the county to which the ZIP code pertains, stored as text.",
+    "long": "This column stores the county name as TEXT and never contains NULL values. Examples include 'Suffolk County', 'Adjuntas Municipio', and 'Aguada Municipio'. When filtering, use single quotes around the county name string (e.g., WHERE county = 'Suffolk County')."
+   },
+   "state": {
+    "short": "The full name of the state to which the ZIP code pertains, stored as text.",
+    "long": "This column stores the state name as TEXT. Examples include 'New York', 'Puerto Rico', and 'Massachusetts'. When filtering, use single quotes around the state name string (e.g., WHERE state = 'New York')."
+   },
+   "short_state": {
+    "short": "The two-letter abbreviation of the state to which the ZIP code pertains, stored as text.",
+    "long": "This column stores the state abbreviation as TEXT. Examples include 'NY', 'PR', and 'MA'. When filtering, use single quotes around the abbreviation string (e.g., WHERE short_state = 'NY')."
+   }
+  }
+ },
+ "superhero": {
+  "alignment": {
+   "id": {
+    "short": "The unique integer identifier for the alignment record, ranging from 1 to 4.",
+    "long": "The unique integer identifier for the alignment record, ranging from 1 to 4."
+   },
+   "alignment": {
+    "short": "The moral and ethical stance of the superhero, stored as a text string with exact case.",
+    "long": "The moral and ethical stance of the superhero, stored as a text string with exact case. Valid values are 'Bad', 'Good', 'N/A', and 'Neutral'."
+   }
+  },
+  "attribute": {
+   "id": {
+    "short": "The unique integer identifier for the attribute, ranging from 1 to 6.",
+    "long": "An INTEGER primary key with values ranging from 1 to 6, representing the unique identifier for each attribute."
+   },
+   "attribute_name": {
+    "short": "The full name of the attribute, stored as text with specific exact casing.",
+    "long": "A TEXT column containing the attribute name with exact case values: 'Combat', 'Durability', 'Intelligence', 'Power', 'Speed', 'Strength'. These represent characteristics or qualities defining a superhero's capabilities, such as physical traits (e.g., superhuman strength) or personal traits (e.g., extraordinary intelligence)."
+   }
+  },
+  "colour": {
+   "id": {
+    "short": "The unique integer identifier for the color, ranging from 1 to 35.",
+    "long": "An INTEGER primary key representing the unique identifier for the color. Values are integers in the range 1 to 35."
+   },
+   "colour": {
+    "short": "The color of the superhero's skin, eye, hair, or other attributes, stored as text.",
+    "long": "A TEXT column storing the color description. Values are strings such as 'No Colour', 'Amber', or 'Auburn'. Note the specific spelling 'No Colour' (with 'u') and case-sensitive values."
+   }
+  },
+  "gender": {
+   "id": {
+    "short": "The unique integer identifier for the gender, ranging from 1 to 3.",
+    "long": "An INTEGER primary key with values ranging from 1 to 3, representing unique identifiers for each gender entry."
+   },
+   "gender": {
+    "short": "The gender of the superhero, stored as a text string with exact casing.",
+    "long": "A TEXT column containing the gender of the superhero; valid values are exactly 'Female', 'Male', or 'N/A' with this specific capitalization."
+   }
+  },
+  "hero_attribute": {
+   "hero_id": {
+    "short": "An integer representing the unique identifier of the superhero, ranging from 1 to 756.",
+    "long": "An INTEGER foreign key referencing superhero.id. Values are integers in the range 1 to 756. Used to join with the superhero table."
+   },
+   "attribute_id": {
+    "short": "An integer representing the unique identifier of the attribute, ranging from 1 to 6.",
+    "long": "An INTEGER foreign key referencing attribute.id. Values are integers in the range 1 to 6. Used to join with the attribute table."
+   },
+   "attribute_value": {
+    "short": "An integer representing the superhero's score for a specific attribute, ranging from 5 to 100.",
+    "long": "An INTEGER storing the attribute value. Values are integers in the range 5 to 100. Higher values indicate greater skill or power in that attribute."
+   }
+  },
+  "hero_power": {
+   "hero_id": {
+    "short": "An integer representing the unique identifier of a hero, ranging from 1 to 756.",
+    "long": "An INTEGER foreign key referencing superhero.id. Values are integers in the range 1 to 756. Used to join with the superhero table."
+   },
+   "power_id": {
+    "short": "An integer representing the unique identifier of a power, ranging from 1 to 167.",
+    "long": "An INTEGER foreign key referencing superpower.id. Values are integers in the range 1 to 167. Used to join with the superpower table."
+   }
+  },
+  "publisher": {
+   "id": {
+    "short": "The unique integer identifier for the publisher, ranging from 1 to 25.",
+    "long": "The unique integer identifier for the publisher, ranging from 1 to 25. Values are integers without quotes in SQL filters (e.g., WHERE id = 1)."
+   },
+   "publisher_name": {
+    "short": "The name of the publisher as a text string, which may be empty.",
+    "long": "The name of the publisher as a text string. Values are case-sensitive and include specific strings such as 'ABC Studios', 'DC Comics', 'Marvel Comics', and 'Star Trek'. The empty string '' is a valid value. Use single quotes for SQL literals (e.g., WHERE publisher_name = 'DC Comics')."
+   }
+  },
+  "race": {
+   "id": {
+    "short": "The unique integer identifier for the race, ranging from 1 to 61.",
+    "long": "An INTEGER primary key representing the unique identifier for the race. Values are integers in the range 1 to 61, with examples including 1, 2, and 3."
+   },
+   "race": {
+    "short": "The race of the superhero, stored as text.",
+    "long": "A TEXT column containing the race of the superhero, which refers to the particular group of people the superhero belongs to based on physical characteristics. Values are strings, with examples including '-', 'Alien', and 'Alpha'. Note that '-' is a valid value."
+   }
+  },
+  "superhero": {
+   "id": {
+    "short": "The unique integer identifier for the superhero, ranging from 1 to 756.",
+    "long": "An INTEGER primary key representing the unique ID of the superhero. Values are integers in the range 1 to 756. It is never NULL."
+   },
+   "superhero_name": {
+    "short": "The superhero's alias or code name, stored as a TEXT string.",
+    "long": "A TEXT column containing the superhero's name (e.g., '3-D Man', 'A-Bomb'). Values are strings, potentially containing special characters or hyphens. It is never NULL."
+   },
+   "full_name": {
+    "short": "The superhero's real full name, stored as a TEXT string, with 16% missing values.",
+    "long": "A TEXT column containing the full legal name (first and last name) of the superhero (e.g., 'Charles Chandler', 'Richard Milhouse Jones'). 16% of values are NULL. Values are strings."
+   },
+   "gender_id": {
+    "short": "The foreign key ID referencing the superhero's gender, ranging from 1 to 3.",
+    "long": "An INTEGER foreign key referencing the 'gender' table. Values are integers in the range 1 to 3. It is never NULL."
+   },
+   "eye_colour_id": {
+    "short": "The foreign key ID referencing the superhero's eye color, ranging from 1 to 35.",
+    "long": "An INTEGER foreign key referencing the 'colour' table. Values are integers in the range 1 to 35. It is never NULL."
+   },
+   "hair_colour_id": {
+    "short": "The foreign key ID referencing the superhero's hair color, ranging from 1 to 33.",
+    "long": "An INTEGER foreign key referencing the 'colour' table. Values are integers in the range 1 to 33. It is never NULL."
+   },
+   "skin_colour_id": {
+    "short": "The foreign key ID referencing the superhero's skin color, ranging from 1 to 33.",
+    "long": "An INTEGER foreign key referencing the 'colour' table. Values are integers in the range 1 to 33. It is never NULL."
+   },
+   "race_id": {
+    "short": "The foreign key ID referencing the superhero's race, ranging from 1 to 61, with 1% missing values.",
+    "long": "An INTEGER foreign key referencing the 'race' table. Values are integers in the range 1 to 61. 1% of values are NULL."
+   },
+   "publisher_id": {
+    "short": "The foreign key ID referencing the superhero's publisher, ranging from 1 to 25.",
+    "long": "An INTEGER foreign key referencing the 'publisher' table. Values are integers in the range 1 to 25. It is never NULL."
+   },
+   "alignment_id": {
+    "short": "The foreign key ID referencing the superhero's alignment, ranging from 1 to 3, with 1% missing values.",
+    "long": "An INTEGER foreign key referencing the 'alignment' table. Values are integers in the range 1 to 3. 1% of values are NULL."
+   },
+   "height_cm": {
+    "short": "The superhero's height in centimeters, stored as an INTEGER, with 8% missing values.",
+    "long": "An INTEGER column representing height in centimeters. Values range from 0 to 30480. A value of 0 or NULL indicates missing data. 8% of values are NULL."
+   },
+   "weight_kg": {
+    "short": "The superhero's weight in kilograms, stored as an INTEGER, with 9% missing values.",
+    "long": "An INTEGER column representing weight in kilograms. Values range from 0 to 90000000. A value of 0 or NULL indicates missing data. 9% of values are NULL."
+   }
+  },
+  "superpower": {
+   "id": {
+    "short": "The unique integer identifier for the superpower, ranging from 1 to 167.",
+    "long": "The unique integer identifier for the superpower, ranging from 1 to 167. It is an INTEGER type primary key with no NULLs."
+   },
+   "power_name": {
+    "short": "The full name of the superpower stored as text.",
+    "long": "The full name of the superpower stored as TEXT. Examples include 'Agility', 'Accelerated Healing', and 'Lantern Power Ring'. Values are case-sensitive strings."
+   }
+  }
+ },
+ "thrombosis_prediction": {
+  "Examination": {
+   "ID": {
+    "short": "The patient identification number, stored as an integer ranging from 14872 to 9334040.",
+    "long": "The patient identification number, stored as an INTEGER. It is a foreign key referencing Patient.ID. Values are integers in the range 14872 to 9334040. Approximately 4% of values are NULL."
+   },
+   "Examination Date": {
+    "short": "The date of the examination, stored as a string in YYYY-MM-DD format.",
+    "long": "The date of the examination, stored as a DATE type but represented as a string literal in the exact format 'YYYY-MM-DD' (e.g., '1997-05-27'). Approximately 1% of values are NULL."
+   },
+   "aCL IgG": {
+    "short": "The anti-Cardiolipin antibody (IgG) concentration, stored as a real number.",
+    "long": "The anti-Cardiolipin antibody (IgG) concentration, stored as a REAL. Values range from 0.0 to 2150.3. No NULLs are mentioned, so assume non-nullable or check for NULLs if necessary, but documentation does not specify a percentage."
+   },
+   "aCL IgM": {
+    "short": "The anti-Cardiolipin antibody (IgM) concentration, stored as a real number.",
+    "long": "The anti-Cardiolipin antibody (IgM) concentration, stored as a REAL. Values range from 0.0 to 187122.0. No NULLs are mentioned, so assume non-nullable or check for NULLs if necessary, but documentation does not specify a percentage."
+   },
+   "ANA": {
+    "short": "The anti-nucleus antibody concentration, stored as an integer ranging from 0 to 4096.",
+    "long": "The anti-nucleus antibody concentration, stored as an INTEGER. Values range from 0 to 4096. Approximately 5% of values are NULL."
+   },
+   "ANA Pattern": {
+    "short": "The pattern observed in the ANA examination sheet, stored as text with specific case-sensitive codes.",
+    "long": "The pattern observed in the sheet of ANA examination, stored as TEXT. Values are case-sensitive and must match exactly one of the following: 'D', 'D,P', 'D,P,S', 'D,S', 'N', 'P', 'P,D', 'P,S', 'P.D', 'P.S', 'S', 'S,D', 'S,N', 'S,P', 'p'. Approximately 32% of values are NULL."
+   },
+   "aCL IgA": {
+    "short": "The anti-Cardiolipin antibody (IgA) concentration, stored as an integer.",
+    "long": "The anti-Cardiolipin antibody (IgA) concentration, stored as an INTEGER. Values range from 0 to 48547. No NULLs are mentioned, so assume non-nullable or check for NULLs if necessary, but documentation does not specify a percentage."
+   },
+   "Diagnosis": {
+    "short": "The disease name(s) associated with the examination, stored as text.",
+    "long": "Disease names, stored as TEXT. Examples include 'MCTD, AMI', 'SLE', 'PSS'. Approximately 41% of values are NULL."
+   },
+   "KCT": {
+    "short": "A measure of the degree of coagulation, stored as a single character indicating positive or negative.",
+    "long": "Measure of degree of coagulation, stored as TEXT. Values are case-sensitive and must be exactly '+' for positive or '-' for negative. Approximately 82% of values are NULL."
+   },
+   "RVVT": {
+    "short": "A measure of the degree of coagulation, stored as a single character indicating positive or negative.",
+    "long": "Measure of degree of coagulation, stored as TEXT. Values are case-sensitive and must be exactly '+' for positive or '-' for negative. Approximately 82% of values are NULL."
+   },
+   "LAC": {
+    "short": "A measure of the degree of coagulation, stored as a single character indicating positive or negative.",
+    "long": "Measure of degree of coagulation, stored as TEXT. Values are case-sensitive and must be exactly '+' for positive or '-' for negative. Approximately 72% of values are NULL."
+   },
+   "Symptoms": {
+    "short": "Other symptoms observed during the examination, stored as text.",
+    "long": "Other symptoms observed, stored as TEXT. Examples include 'AMI', 'CNS lupus', 'Apo'. Approximately 90% of values are NULL."
+   },
+   "Thrombosis": {
+    "short": "The degree of thrombosis, stored as an integer from 0 to 3.",
+    "long": "Degree of thrombosis, stored as an INTEGER. Values are: 0 (negative/no thrombosis), 1 (positive/most serious), 2 (positive/severe), 3 (positive/mild). Range is 0 to 3. No NULLs are mentioned, so assume non-nullable or check for NULLs if necessary, but documentation does not specify a percentage."
+   }
+  },
+  "Laboratory": {
+   "ID": {
+    "short": "The patient identification number, stored as an integer ranging from 27654 to 5452747.",
+    "long": "The patient identification number, stored as an integer ranging from 27654 to 5452747; used as a foreign key to join with Patient.ID."
+   },
+   "Date": {
+    "short": "The date of the laboratory tests, stored as a DATE type in YYYY-MM-DD format.",
+    "long": "The date of the laboratory tests, stored as a DATE type in YYYY-MM-DD format (e.g., '1991-09-11'); used as part of the composite primary key."
+   },
+   "GOT": {
+    "short": "AST glutamic oxaloacetic transaminase level, stored as an integer where normal values are less than 60.",
+    "long": "AST glutamic oxaloacetic transaminase level, stored as an integer; normal range is N < 60; values range from 3 to 21480; 19% of values are NULL."
+   },
+   "GPT": {
+    "short": "ALT glutamic pyruvic transaminase level, stored as an integer where normal values are less than 60.",
+    "long": "ALT glutamic pyruvic transaminase level, stored as an integer; normal range is N < 60; values range from 1 to 4780; 19% of values are NULL."
+   },
+   "LDH": {
+    "short": "Lactate dehydrogenase level, stored as an integer where normal values are less than 500.",
+    "long": "Lactate dehydrogenase level, stored as an integer; normal range is N < 500; values range from 25 to 67080; 19% of values are NULL."
+   },
+   "ALP": {
+    "short": "Alkaliphophatase level, stored as an integer where normal values are less than 300.",
+    "long": "Alkaliphophatase level, stored as an integer; normal range is N < 300; values range from 11 to 1308; 20% of values are NULL."
+   },
+   "TP": {
+    "short": "Total protein level, stored as a real number where normal values are between 6.0 and 8.5.",
+    "long": "Total protein level, stored as a REAL; normal range is 6.0 < N < 8.5; values range from 0.0 to 9.9; 20% of values are NULL."
+   },
+   "ALB": {
+    "short": "Albumin level, stored as a real number where normal values are between 3.5 and 5.5.",
+    "long": "Albumin level, stored as a REAL; normal range is 3.5 < N < 5.5; values range from 1.0 to 5.8; 20% of values are NULL."
+   },
+   "UA": {
+    "short": "Uric acid level, stored as a real number where normal values are greater than 8.0 for males and 6.5 for females.",
+    "long": "Uric acid level, stored as a REAL; normal range is N > 8.0 (Male) and N > 6.5 (Female); values range from 0.4 to 17.3; 20% of values are NULL."
+   },
+   "UN": {
+    "short": "Urea nitrogen level, stored as an integer where normal values are less than 30.",
+    "long": "Urea nitrogen level, stored as an integer; normal range is N < 30; values range from 0 to 152; 19% of values are NULL."
+   },
+   "CRE": {
+    "short": "Creatinine level, stored as a real number where normal values are less than 1.5.",
+    "long": "Creatinine level, stored as a REAL; normal range is N < 1.5; values range from 0.1 to 17.1; 19% of values are NULL."
+   },
+   "T-BIL": {
+    "short": "Total bilirubin level, stored as a real number where normal values are less than 2.0.",
+    "long": "Total bilirubin level, stored as a REAL; normal range is N < 2.0; values range from 0.1 to 7.9; 31% of values are NULL."
+   },
+   "T-CHO": {
+    "short": "Total cholesterol level, stored as an integer where normal values are less than 250.",
+    "long": "Total cholesterol level, stored as an INTEGER; normal range is N < 250; values range from 37 to 568; 23% of values are NULL."
+   },
+   "TG": {
+    "short": "Triglyceride level, stored as an integer where normal values are less than 200.",
+    "long": "Triglyceride level, stored as an INTEGER; normal range is N < 200; values range from 1 to 867; 54% of values are NULL."
+   },
+   "CPK": {
+    "short": "Creatinine phosphokinase level, stored as an integer where normal values are less than 250.",
+    "long": "Creatinine phosphokinase level, stored as an INTEGER; normal range is N < 250; values range from 0 to 10835; 64% of values are NULL."
+   },
+   "GLU": {
+    "short": "Blood glucose level, stored as an integer where normal values are less than 180.",
+    "long": "Blood glucose level, stored as an INTEGER; normal range is N < 180; values range from 62 to 499; 88% of values are NULL."
+   },
+   "WBC": {
+    "short": "White blood cell count, stored as a real number where normal values are between 3.5 and 9.0.",
+    "long": "White blood cell count, stored as a REAL; normal range is 3.5 < N < 9.0; values range from 0.9 to 35.2; 13% of values are NULL."
+   },
+   "RBC": {
+    "short": "Red blood cell count, stored as a real number where normal values are between 3.5 and 6.0.",
+    "long": "Red blood cell count, stored as a REAL; normal range is 3.5 < N < 6.0; values range from 0.4 to 6.6; 13% of values are NULL."
+   },
+   "HGB": {
+    "short": "Hemoglobin level, stored as a real number where normal values are between 10 and 17.",
+    "long": "Hemoglobin level, stored as a REAL; normal range is 10 < N < 17; values range from 1.3 to 18.9; 13% of values are NULL."
+   },
+   "HCT": {
+    "short": "Hematoclit level, stored as a real number where normal values are between 29 and 52.",
+    "long": "Hematoclit level, stored as a REAL; normal range is 29 < N < 52; values range from 3.0 to 56.0; 13% of values are NULL."
+   },
+   "PLT": {
+    "short": "Platelet count, stored as an integer where normal values are between 100 and 400.",
+    "long": "Platelet count, stored as an INTEGER; normal range is 100 < N < 400; values range from 5 to 5844; 19% of values are NULL."
+   },
+   "PT": {
+    "short": "Prothrombin time, stored as a real number where normal values are less than 14.",
+    "long": "Prothrombin time, stored as a REAL; normal range is N < 14; values range from 10.1 to 27.0; 96% of values are NULL."
+   },
+   "APTT": {
+    "short": "Activated partial prothrombin time, stored as an integer where normal values are less than 45.",
+    "long": "Activated partial prothrombin time, stored as an INTEGER; normal range is N < 45; values range from 57 to 146; 100% of values are NULL."
+   },
+   "FG": {
+    "short": "Fibrinogen level, stored as a real number where normal values are between 150 and 450.",
+    "long": "Fibrinogen level, stored as a REAL; normal range is 150 < N < 450; values range from 23.8 to 106.5; 97% of values are NULL."
+   },
+   "PIC": {
+    "short": "PIC value, stored as an integer with a range from 114 to 700.",
+    "long": "PIC value, stored as an INTEGER; values range from 114 to 700; 99% of values are NULL."
+   },
+   "TAT": {
+    "short": "TAT value, stored as an integer with a range from 63 to 183.",
+    "long": "TAT value, stored as an INTEGER; values range from 63 to 183; 99% of values are NULL."
+   },
+   "TAT2": {
+    "short": "TAT2 value, stored as an integer with a range from 59 to 155.",
+    "long": "TAT2 value, stored as an INTEGER; values range from 59 to 155; 99% of values are NULL."
+   },
+   "U-PRO": {
+    "short": "Proteinuria level, stored as text with specific string codes representing quantitative or qualitative results.",
+    "long": "Proteinuria level, stored as TEXT; normal range is 0 < N < 30; values range from 30% NULL; exact values include: '%%', '+1(30)', '+2(100)', '-', '-15', '0', '1', '100', '2', '3', '30', '300', '4', '>=1000', '>=300', 'TR'."
+   },
+   "IGG": {
+    "short": "Ig G level, stored as an integer where normal values are between 900 and 2000.",
+    "long": "Ig G level, stored as an INTEGER; normal range is 900 < N < 2000; values range from 3 to 6510; 81% of values are NULL."
+   },
+   "IGA": {
+    "short": "Ig A level, stored as an integer where normal values are between 80 and 500.",
+    "long": "Ig A level, stored as an INTEGER; normal range is 80 < N < 500; values range from 1 to 1765; 81% of values are NULL."
+   },
+   "IGM": {
+    "short": "Ig M level, stored as an integer where normal values are between 40 and 400.",
+    "long": "Ig M level, stored as an INTEGER; normal range is 40 < N < 400; values range from 0 to 1573; 81% of values are NULL."
+   },
+   "CRP": {
+    "short": "C-reactive protein level, stored as text where normal values are '-', '+-', or less than 1.0.",
+    "long": "C-reactive protein level, stored as TEXT; normal range is N= '-', '+-', or N < 1.0; examples include '0.6', '2.7', '1.2'; 18% of values are NULL."
+   },
+   "RA": {
+    "short": "Rhuematoid Factor level, stored as text where normal values are '-' or '+-'.",
+    "long": "Rhuematoid Factor level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '+', '+-', '-', '2+', '7-'; 79% of values are NULL."
+   },
+   "RF": {
+    "short": "RAHA level, stored as text where normal values are less than 20.",
+    "long": "RAHA level, stored as TEXT; normal range is N < 20; examples include '<20.5', '<20.8', '<40'; 76% of values are NULL."
+   },
+   "C3": {
+    "short": "Complement 3 level, stored as an integer where normal values are greater than 35.",
+    "long": "Complement 3 level, stored as an INTEGER; normal range is N > 35; values range from 15 to 196; 61% of values are NULL."
+   },
+   "C4": {
+    "short": "Complement 4 level, stored as an integer where normal values are greater than 10.",
+    "long": "Complement 4 level, stored as an INTEGER; normal range is N > 10; values range from 3 to 80; 61% of values are NULL."
+   },
+   "RNP": {
+    "short": "Anti-ribonuclear protein level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-ribonuclear protein level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', '1', '15', '16', '256', '4', '64', 'negative'; 99% of values are NULL."
+   },
+   "SM": {
+    "short": "Anti-SM level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-SM level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', '1', '2', '8', 'negative'; 99% of values are NULL."
+   },
+   "SC170": {
+    "short": "Anti-scl70 level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-scl70 level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', '1', '16', '4', 'negative'; 100% of values are NULL."
+   },
+   "SSA": {
+    "short": "Anti-SSA level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-SSA level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', '1', '16', '256', '4', '64', 'negative'; 99% of values are NULL."
+   },
+   "SSB": {
+    "short": "Anti-SSB level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-SSB level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', '1', '2', '32', '8', 'negative'; 99% of values are NULL."
+   },
+   "CENTROMEA": {
+    "short": "Anti-centromere level, stored as text where normal values are '-' or '+-'.",
+    "long": "Anti-centromere level, stored as TEXT; normal range is N= '-', '+-'; exact values include: '0', 'negative'; 100% of values are NULL."
+   },
+   "DNA": {
+    "short": "Anti-DNA level, stored as text where normal values are less than 8.",
+    "long": "Anti-DNA level, stored as TEXT; normal range is N < 8; examples include '41.9', '18', '4.3'; numbers are stored as TEXT so CAST AS REAL is needed for numeric comparison or sorting; 100% of values are NULL."
+   },
+   "DNA-II": {
+    "short": "Anti-DNA level, stored as an integer where normal values are less than 8.",
+    "long": "Anti-DNA level, stored as an INTEGER; normal range is N < 8; 100% of values are NULL."
+   }
+  },
+  "Patient": {
+   "ID": {
+    "short": "The unique integer identifier for the patient, ranging from 2110 to 5845877.",
+    "long": "The unique integer identifier for the patient, ranging from 2110 to 5845877. Use standard integer literals in SQL filters (e.g., WHERE ID = 2110)."
+   },
+   "SEX": {
+    "short": "The patient's sex, stored as a single character string representing female ('F'), male ('M'), or an empty string ('').",
+    "long": "The patient's sex, stored as a single character string. Valid values are exactly 'F' (female), 'M' (male), or '' (empty string). Use exact case matching in SQL filters (e.g., WHERE SEX = 'F')."
+   },
+   "Birthday": {
+    "short": "The patient's date of birth, stored as a string in YYYY-MM-DD format.",
+    "long": "The patient's date of birth, stored as a string in YYYY-MM-DD format (e.g., '1934-02-13'). This column contains no NULL values. Use string literals for date comparisons (e.g., WHERE Birthday = '1934-02-13')."
+   },
+   "Description": {
+    "short": "The date when the patient's data was first recorded, stored as a string in YYYY-MM-DD format or NULL.",
+    "long": "The date when the patient's data was first recorded, stored as a string in YYYY-MM-DD format (e.g., '1994-02-14') or NULL (17% of values). Use string literals for valid dates and NULL checks (e.g., WHERE Description IS NULL)."
+   },
+   "First Date": {
+    "short": "The date the patient came to the hospital, stored as a string in YYYY-MM-DD format or NULL.",
+    "long": "The date the patient came to the hospital, stored as a string in YYYY-MM-DD format (e.g., '1993-02-10') or NULL (20% of values). Use string literals for valid dates and NULL checks (e.g., WHERE `First Date` IS NULL)."
+   },
+   "Admission": {
+    "short": "The admission status, stored as a string indicating hospital admission (+), outpatient follow-up (-), or other variations.",
+    "long": "The admission status, stored as a string. Valid values are exactly '', '+', '+(', or '-'. '+' indicates hospital admission, '-' indicates outpatient clinic follow-up. Use exact case matching in SQL filters (e.g., WHERE Admission = '+')."
+   },
+   "Diagnosis": {
+    "short": "The disease name or diagnosis code, stored as a text string.",
+    "long": "The disease name or diagnosis code, stored as a text string (e.g., 'RA susp.', 'PSS', 'SLE'). Use string literals for exact matches in SQL filters (e.g., WHERE Diagnosis = 'SLE')."
+   }
+  }
+ },
+ "toxicology": {
+  "atom": {
+   "atom_id": {
+    "short": "A unique identifier for each atom, formatted as a molecule ID followed by an underscore and a sequential integer (e.g., 'TR000_1').",
+    "long": "A TEXT primary key representing the unique ID of atoms. Values follow the format 'TRXXX_i', where 'TRXXX' is the molecule ID and 'i' is the index of the atom within that molecule (e.g., 'TR000_1', 'TR000_2')."
+   },
+   "molecule_id": {
+    "short": "The identifier of the molecule to which the atom belongs, formatted as 'TRXXX'.",
+    "long": "A TEXT foreign key referencing molecule.molecule_id. Values are strings like 'TR000', 'TR001', representing the parent molecule. It is used to join with the molecule table."
+   },
+   "element": {
+    "short": "The chemical symbol of the atom, stored as a lowercase two-character string.",
+    "long": "A TEXT column containing the element symbol. Values are strictly lowercase two-letter codes corresponding to specific elements. Common values include 'c' (carbon), 'h' (hydrogen), 'o' (oxygen), 'n' (nitrogen), 'cl' (chlorine), 'br' (bromine), 'f' (fluorine), 's' (sulfur), 'p' (phosphorus), 'na' (sodium), 'i' (iodine), 'sn' (tin), 'pb' (lead), 'te' (tellurium), 'ca' (calcium), 'cu' (copper), 'k' (potassium), 'si' (silicon), 'y' (yttrium), 'zn' (zinc), and 'b' (boron). All values are lowercase."
+   }
+  },
+  "bond": {
+   "bond_id": {
+    "short": "A unique identifier for the bond, formatted as 'TRxxx_A1_A2' where TRxxx is the molecule ID and A1 and A2 are atom indices.",
+    "long": "A TEXT primary key representing the bond. The format is strictly 'TR' followed by three digits (e.g., '000'), an underscore, the first atom index, another underscore, and the second atom index (e.g., 'TR000_1_2'). Values are never NULL."
+   },
+   "molecule_id": {
+    "short": "The identifier of the molecule to which this bond belongs, matching the molecule_id in the molecule table.",
+    "long": "A TEXT foreign key referencing molecule.molecule_id. It consists of 'TR' followed by three digits (e.g., 'TR000', 'TR001'). Values are never NULL."
+   },
+   "bond_type": {
+    "short": "The type of the chemical bond, represented by a single character: '-' for single, '=' for double, or '#' for triple.",
+    "long": "A TEXT column storing the bond order. Valid values are exactly '#', '-', or '=' (case-sensitive). There are no NULL values."
+   }
+  },
+  "connected": {
+   "atom_id": {
+    "short": "The identifier of the first atom in a connected pair, formatted as a text string.",
+    "long": "The identifier of the first atom in a connected pair, formatted as a text string (e.g., 'TR000_1'). It is a foreign key referencing the atom.atom_id column."
+   },
+   "atom_id2": {
+    "short": "The identifier of the second atom in a connected pair, formatted as a text string.",
+    "long": "The identifier of the second atom in a connected pair, formatted as a text string (e.g., 'TR000_2'). It is a foreign key referencing the atom.atom_id column."
+   },
+   "bond_id": {
+    "short": "The unique identifier for the bond connecting the two atoms, formatted as a text string.",
+    "long": "The unique identifier for the bond connecting the two atoms, formatted as a text string (e.g., 'TR000_1_2'). It is a foreign key referencing the bond.bond_id column."
+   }
+  },
+  "molecule": {
+   "molecule_id": {
+    "short": "A unique identifier for the molecule, formatted as a string starting with 'TR' followed by three digits.",
+    "long": "A TEXT primary key representing the unique ID of the molecule. Values follow the format 'TR' followed by three numeric digits (e.g., 'TR000', 'TR001'). The documentation notes that the value '+' indicates the molecule is carcinogenic and '-' indicates it is not, but the examples provided ('TR000', etc.) suggest the ID itself is an alphanumeric code distinct from the label."
+   },
+   "label": {
+    "short": "A single-character text indicator of whether the molecule is carcinogenic.",
+    "long": "A TEXT column containing exactly one character: '+' to indicate the molecule is carcinogenic, or '-' to indicate it is not. Case sensitivity is exact (uppercase plus, hyphen)."
+   }
+  }
+ }
+}

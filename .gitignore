@@ -2,7 +2,10 @@
 # question, label and schema files under data/ are.
 *.sqlite-*
 *.pkl
-data/cache/
+data/cache/*
+!data/cache/*.json
+!data/cache/llm_desc/
+data/cache/llm_desc/*.pkl
 *.zip
 *.sqlite
 *.db
@@ -13,9 +16,14 @@ __pycache__/
 .venv/
 runs/*/*
 !runs/*/summary.json
+!runs/rl/*/
+runs/rl/*/*
+!runs/rl/*/checkpoints.jsonl
+!runs/rl/*/config.json
+!runs/rl/*/dev_evals.jsonl
+!runs/rl/*/metrics.jsonl
 .env
 runs/*.log
 third_party/
-data/link/
 data/external/
 logs/
