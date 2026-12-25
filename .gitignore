@@ -1,5 +1,8 @@
-# BIRD data (re-download with the commands in README.md)
-data/
+# BIRD databases are not committed (re-download with the commands in README.md);
+# question, label and schema files under data/ are.
+*.sqlite-*
+*.pkl
+data/cache/
 *.zip
 *.sqlite
 *.db

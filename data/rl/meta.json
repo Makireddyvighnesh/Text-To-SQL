@@ -1,0 +1,13 @@
+{
+  "db_root": "C:\\Users\\vighnesh\\Documents\\TextToSQL_RL_ENV\\data\\train\\train_databases",
+  "schemas": {
+    "list": "C:\\Users\\vighnesh\\Documents\\TextToSQL_RL_ENV\\data\\rl\\schemas_list.json",
+    "list_v2": "C:\\Users\\vighnesh\\Documents\\TextToSQL_RL_ENV\\data\\rl\\schemas_list_v2.json"
+  },
+  "n_train": 7266,
+  "n_holdout": 198,
+  "holdout_seed": 7,
+  "schema_fallback_to_list": [
+    "works_cycles"
+  ]
+}

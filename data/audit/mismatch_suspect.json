@@ -1,0 +1,1502 @@
+[
+ {
+  "qid": 8183,
+  "category": "different_single_value",
+  "pred_sql": "SELECT r.station_nbr\nFROM relation r\nJOIN (\n    SELECT store_nbr\n    FROM sales_in_weather\n    WHERE item_nbr = 9\n    GROUP BY store_nbr\n    ORDER BY SUM(units) DESC\n    LIMIT 1\n) s ON r.store_nbr = s.store_nbr"
+ },
+ {
+  "qid": 3163,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT schoolid) AS school_count\nFROM projects\nWHERE school_district = 'West New York School District'\n  AND poverty_level = 'highest poverty'"
+ },
+ {
+  "qid": 9256,
+  "category": "different_single_value",
+  "pred_sql": "SELECT AVG(fa.actor_id)\nFROM film_actor AS fa\nJOIN film_category AS fc ON fa.film_id = fc.film_id\nJOIN category AS c ON fc.category_id = c.category_id\nWHERE c.name = 'Comedy'"
+ },
+ {
+  "qid": 1302,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT p.name\nFROM Person p\nJOIN Credit c ON c.person_id = p.person_id\nWHERE p.birth_country = 'USA'\n  AND c.category = 'Actor'\nORDER BY p.name"
+ },
+ {
+  "qid": 4581,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 100.0 * SUM(CASE WHEN AnswerText IN ('Yes', 'Maybe') THEN 1 ELSE 0 END) / COUNT(*) AS Percentage\nFROM Answer\nWHERE QuestionID = 12"
+ },
+ {
+  "qid": 2438,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(s.Profit) AS total_profit\nFROM (\n    SELECT \"Product ID\", Region, Profit FROM central_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Profit FROM east_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Profit FROM south_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Profit FROM west_superstore\n) AS s\nJOIN product AS p\n  ON p.\"Product ID\" = s.\"Product ID\"\n AND p.Region = s.Region\nWHERE p.\"Product Name\" = 'Sauder Camden County Barrister Bookcase, Planked Cherry Finish'"
+ },
+ {
+  "qid": 4828,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT district\nFROM \"historical-terms\"\nWHERE party = 'Anti-Administration'\n  AND district IS NOT NULL"
+ },
+ {
+  "qid": 8178,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(store_nbr) AS number_of_stores\nFROM relation\nWHERE station_nbr = 12"
+ },
+ {
+  "qid": 7430,
+  "category": "pred_empty",
+  "pred_sql": "SELECT p.Name\nFROM Product p\nJOIN ProductSubcategory ps\n    ON p.ProductSubcategoryID = ps.ProductSubcategoryID\nJOIN ProductCategory pc\n    ON ps.ProductCategoryID = pc.ProductCategoryID\nWHERE pc.Name = 'Clothing'\n  AND p.MakeFlag = 1\n  AND p.FinishedGoodsFlag = 1"
+ },
+ {
+  "qid": 964,
+  "category": "pred_empty",
+  "pred_sql": "SELECT s.f_name, s.l_name\nFROM student s\nJOIN registration r ON s.student_id = r.student_id\nJOIN course c ON r.course_id = c.course_id\nWHERE c.name = 'Applied Deep Learning'\n  AND r.grade = 'C'"
+ },
+ {
+  "qid": 3302,
+  "category": "no_valid_pred",
+  "pred_sql": null
+ },
+ {
+  "qid": 5966,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT ol.book_id) AS book_count\nFROM order_line ol\nJOIN book b ON b.book_id = ol.book_id\nJOIN publisher p ON p.publisher_id = b.publisher_id\nWHERE ol.price < 1\n  AND p.publisher_name = 'Berkley Trade'"
+ },
+ {
+  "qid": 2811,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "WITH houston_beater AS (\n    SELECT DISTINCT tmIDWinner AS tmID\n    FROM series_post\n    WHERE tmIDLoser = 'HSM'\n      AND round = 'DSF'\n)\nSELECT t.year\nFROM teams t\nJOIN houston_beater h ON t.tmID = h.tmID\nWHERE t.rank IS NOT NULL\nORDER BY t.rank DESC\nLIMIT 1"
+ },
+ {
+  "qid": 5531,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS dish_count\nFROM Dish\nWHERE (last_appeared - first_appeared) < 5"
+ },
+ {
+  "qid": 3154,
+  "category": "different_result",
+  "pred_sql": "SELECT e.title\nFROM projects p\nJOIN essays e ON p.projectid = e.projectid\nWHERE p.teacher_prefix = 'Dr.'"
+ },
+ {
+  "qid": 902,
+  "category": "different_single_value",
+  "pred_sql": "SELECT p.popularity\nFROM prof p\nJOIN RA r ON p.prof_id = r.prof_id\nWHERE r.capability = (SELECT MAX(capability) FROM RA)\nGROUP BY p.prof_id, p.popularity\nORDER BY COUNT(*) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 7373,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    st.Name AS TerritoryName,\n    cr.Name AS CountryName,\n    (st.SalesLastYear - st.SalesYTD) AS SalesDifference\nFROM SalesTerritory AS st\nJOIN CountryRegion AS cr\n    ON st.CountryRegionCode = cr.CountryRegionCode\nORDER BY SalesDifference DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8436,
+  "category": "different_result",
+  "pred_sql": "SELECT c1.Name AS Nation1, c2.Name AS Nation2\nFROM borders b\nJOIN country c1 ON c1.Code = b.Country1\nJOIN country c2 ON c2.Code = b.Country2\nORDER BY b.Length DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8314,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT e.Country)\nFROM encompasses e\nJOIN population p ON p.Country = e.Country\nWHERE e.Continent = 'Europe'\n  AND p.Infant_Mortality > 100"
+ },
+ {
+  "qid": 4417,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM person p\nWHERE NOT EXISTS (\n    SELECT 1 FROM male m WHERE m.name = p.name\n)\nAND NOT EXISTS (\n    SELECT 1 FROM enlist e WHERE e.name = p.name\n)"
+ },
+ {
+  "qid": 4393,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT p.name\nFROM person p\nJOIN no_payment_due n ON n.name = p.name\nWHERE n.bool = 'neg'\n  AND p.name NOT IN (SELECT name FROM male)\nLIMIT 10"
+ },
+ {
+  "qid": 3606,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT Paper.Title, Journal.FullName AS JournalName\nFROM Paper\nJOIN PaperAuthor ON Paper.Id = PaperAuthor.PaperId\nJOIN Journal ON Paper.JournalId = Journal.Id\nWHERE PaperAuthor.Name = 'Adam Jones'\n  AND Paper.Year BETWEEN 2005 AND 2010"
+ },
+ {
+  "qid": 873,
+  "category": "different_result",
+  "pred_sql": "SELECT f_name || ' ' || l_name AS full_name\nFROM student\nORDER BY gpa DESC\nLIMIT 1"
+ },
+ {
+  "qid": 7572,
+  "category": "different_single_value",
+  "pred_sql": "SELECT DISTINCT ac.ATT_CLASS\nFROM IMG_OBJ io\nJOIN IMG_OBJ_ATT ioa\n  ON io.IMG_ID = ioa.IMG_ID\n AND io.OBJ_SAMPLE_ID = ioa.OBJ_SAMPLE_ID\nJOIN ATT_CLASSES ac\n  ON ioa.ATT_CLASS_ID = ac.ATT_CLASS_ID\nWHERE io.IMG_ID = 400\n  AND io.W = (\n      SELECT MAX(W)\n      FROM IMG_OBJ\n      WHERE IMG_ID = 400\n  )"
+ },
+ {
+  "qid": 1462,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) \nFROM careplans c\nJOIN patients p ON c.PATIENT = p.patient\nWHERE p.first = 'Elly'\n  AND p.last = 'Koss'\n  AND c.START BETWEEN '2009-11-01' AND '2010-10-23'"
+ },
+ {
+  "qid": 5381,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT\n    c.FirstName || ' ' ||\n    COALESCE(c.MiddleInitial || ' ', '') ||\n    c.LastName AS FullName\nFROM Customers c\nJOIN Sales s ON c.CustomerID = s.CustomerID\nWHERE s.SalesPersonID = 5"
+ },
+ {
+  "qid": 1025,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT p.p_id\nFROM person p\nJOIN taughtBy t ON t.p_id = p.p_id\nJOIN course c ON c.course_id = t.course_id\nWHERE p.hasPosition = 'Faculty_eme'\n  AND p.professor = 1\n  AND c.courseLevel = 'Level_400'\nORDER BY p.p_id"
+ },
+ {
+  "qid": 5612,
+  "category": "different_result",
+  "pred_sql": "SELECT d.first_name || ' ' || d.last_name AS full_name\nFROM shipment s\nJOIN driver d ON d.driver_id = s.driver_id\nWHERE s.city_id = (\n    SELECT city_id\n    FROM city\n    ORDER BY population ASC\n    LIMIT 1\n)\nGROUP BY s.driver_id, d.first_name, d.last_name\nORDER BY COUNT(s.ship_id) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8763,
+  "category": "different_result",
+  "pred_sql": "SELECT w.alderman_first_name || ' ' || w.alderman_last_name AS alderman\nFROM Crime c\nJOIN Ward w ON c.ward_no = w.ward_no\nWHERE c.date LIKE '1/%/2018%'\n  AND (\n        (w.alderman_first_name = 'Pat' AND w.alderman_last_name = 'Dowell')\n     OR (w.alderman_first_name = 'Sophia' AND w.alderman_last_name = 'King')\n      )\nGROUP BY w.ward_no, w.alderman_first_name, w.alderman_last_name\nORDER BY COUNT(*) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8468,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT c.Name\nFROM country AS c\nJOIN borders AS b\n  ON c.Code = b.Country1 OR c.Code = b.Country2\nWHERE b.Length > 4000\nORDER BY c.Name"
+ },
+ {
+  "qid": 7582,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM (\n    SELECT io.IMG_ID\n    FROM IMG_OBJ io\n    JOIN OBJ_CLASSES oc\n      ON io.OBJ_CLASS_ID = oc.OBJ_CLASS_ID\n    WHERE oc.OBJ_CLASS IN ('vegetables', 'fruits')\n    GROUP BY io.IMG_ID\n    HAVING COUNT(DISTINCT oc.OBJ_CLASS) = 2\n)"
+ },
+ {
+  "qid": 3648,
+  "category": "gold_empty",
+  "pred_sql": "SELECT pa.Name\nFROM PaperAuthor pa\nJOIN Paper p ON p.Id = pa.PaperId\nWHERE p.Title = 'Determination of Planetary Meteorology from Aerobot Flight Sensors'"
+ },
+ {
+  "qid": 4187,
+  "category": "different_single_value",
+  "pred_sql": "SELECT MAX(votes) - MIN(votes) AS difference\nFROM Episode"
+ },
+ {
+  "qid": 7509,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS object_count\nFROM IMG_OBJ_ATT\nGROUP BY ATT_CLASS_ID\nORDER BY object_count DESC\nLIMIT 1"
+ },
+ {
+  "qid": 880,
+  "category": "different_single_value",
+  "pred_sql": "SELECT r.grade\nFROM student s\nJOIN registration r ON s.student_id = r.student_id\nJOIN course c ON r.course_id = c.course_id\nWHERE s.f_name = 'Rik'\n  AND s.l_name = 'Unsworth'\n  AND c.name = 'Computer Network'"
+ },
+ {
+  "qid": 4422,
+  "category": "gold_empty",
+  "pred_sql": "SELECT organ\nFROM enlist\nWHERE name = 'student313'"
+ },
+ {
+  "qid": 4727,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (\"Walt Disney Parks and Resorts\" * 100.0) / Total AS percentage\nFROM revenue\nWHERE Year = 2010"
+ },
+ {
+  "qid": 5422,
+  "category": "pred_empty",
+  "pred_sql": "SELECT s.SalesID\nFROM Sales s\nJOIN Products p ON s.ProductID = p.ProductID\nWHERE p.Name = 'Hex Nut'\n  AND p.Price > 100"
+ },
+ {
+  "qid": 2808,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT t.divID\nFROM awards_coaches AS a\nJOIN coaches AS c\n  ON c.coachID = a.coachID\n AND c.year = 1976\nJOIN teams AS t\n  ON t.tmID = c.tmID\n AND t.year = c.year\nWHERE a.year = 1977\n  AND a.award = 'NBA Coach of the Year'\nLIMIT 1"
+ },
+ {
+  "qid": 2463,
+  "category": "different_single_value",
+  "pred_sql": "SELECT substr(date, 1, 4) AS year\nFROM incidents\nWHERE subject_weapon = 'Handgun'\nGROUP BY year\nORDER BY COUNT(case_number) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8228,
+  "category": "different_single_value",
+  "pred_sql": "SELECT c.Name\nFROM country c\nJOIN politics p ON p.Country = c.Code\nJOIN population pop ON pop.Country = c.Code\nWHERE p.Government LIKE '%republic%'\nORDER BY pop.Population_Growth DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3884,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT a.attribute_name\nFROM Business b\nJOIN Business_Attributes ba ON ba.business_id = b.business_id\nJOIN Attributes a ON a.attribute_id = ba.attribute_id\nWHERE b.city = 'Chandler'\n  AND b.review_count = 'Low'"
+ },
+ {
+  "qid": 458,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT person_id, character_name\nFROM movie_cast\nWHERE movie_id = 285\n  AND cast_order BETWEEN 2 AND 9"
+ },
+ {
+  "qid": 4221,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT p.birth_country, p.height_meters, p.name\nFROM Person p\nJOIN Credit c ON c.person = p.name\nWHERE c.category = 'Casting Department'\n  AND c.credited = ''"
+ },
+ {
+  "qid": 4933,
+  "category": "different_single_value",
+  "pred_sql": "SELECT s.sport_name\nFROM sport s\nJOIN event e ON e.sport_id = s.id\nGROUP BY s.id, s.sport_name\nORDER BY COUNT(e.id) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3010,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(scene_count) * 1.0 / COUNT(w.id) AS average_scenes_per_comedy\nFROM works w\nLEFT JOIN (\n    SELECT work_id, COUNT(Scene) AS scene_count\n    FROM chapters\n    GROUP BY work_id\n) c ON c.work_id = w.id\nWHERE w.GenreType = 'Comedy'"
+ },
+ {
+  "qid": 3523,
+  "category": "different_single_value",
+  "pred_sql": "SELECT (\n           SUM(CASE WHEN j.FullName = 'Cases Journal' THEN 1 ELSE 0 END)\n         - SUM(CASE WHEN j.FullName = 'Molecular Brain' THEN 1 ELSE 0 END)\n       ) * 100.0 /\n       SUM(CASE WHEN j.FullName = 'Molecular Brain' THEN 1 ELSE 0 END) AS percentage_more\nFROM Paper p\nJOIN Journal j ON p.JournalId = j.Id\nWHERE j.FullName IN ('Cases Journal', 'Molecular Brain')"
+ },
+ {
+  "qid": 9250,
+  "category": "different_result",
+  "pred_sql": "SELECT a.first_name || ' ' || a.last_name AS full_name\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nGROUP BY a.actor_id, a.first_name, a.last_name\nORDER BY COUNT(DISTINCT fa.film_id) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 7534,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT ac.ATT_CLASS\nFROM IMG_OBJ io\nJOIN OBJ_CLASSES oc\n  ON io.OBJ_CLASS_ID = oc.OBJ_CLASS_ID\nJOIN IMG_OBJ_ATT ioa\n  ON io.IMG_ID = ioa.IMG_ID\n AND io.OBJ_SAMPLE_ID = ioa.OBJ_SAMPLE_ID\nJOIN ATT_CLASSES ac\n  ON ioa.ATT_CLASS_ID = ac.ATT_CLASS_ID\nWHERE io.IMG_ID = 1\n  AND oc.OBJ_CLASS = 'van'"
+ },
+ {
+  "qid": 9242,
+  "category": "different_single_value",
+  "pred_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.rating = 'G' THEN 1 ELSE 0 END) / COUNT(*), 2) AS g_rating_percentage\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nJOIN film f ON f.film_id = fa.film_id\nWHERE a.first_name = 'NICK'\n  AND a.last_name = 'WAHLBERG'"
+ },
+ {
+  "qid": 2658,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(so.\"Order Quantity\") AS TotalBaseballsOrdered\nFROM \"Sales Orders\" AS so\nJOIN Products AS p\n    ON so._ProductID = p.ProductID\nWHERE p.\"Product Name\" = 'Baseball'\n  AND so.OrderDate LIKE '12/%/17'"
+ },
+ {
+  "qid": 3867,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT c.category_name\nFROM Business_Hours bh\nJOIN Days d ON bh.day_id = d.day_id\nJOIN Business_Categories bc ON bh.business_id = bc.business_id\nJOIN Categories c ON bc.category_id = c.category_id\nWHERE d.day_of_week = 'Sunday'\n  AND bh.closing_time = '12PM'"
+ },
+ {
+  "qid": 2413,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(e.Sales) AS total_sales\nFROM east_superstore AS e\nJOIN product AS p\n  ON e.\"Product ID\" = p.\"Product ID\"\n AND e.Region = p.Region\nWHERE p.Category IN ('Furniture', 'Furnitures')\n  AND e.\"Order Date\" BETWEEN '2016-01-01' AND '2016-12-31'"
+ },
+ {
+  "qid": 3818,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT b.city\nFROM Business b\nJOIN Business_Categories bc ON bc.business_id = b.business_id\nJOIN Categories c ON c.category_id = bc.category_id\nWHERE c.category_name = 'Food'\n  AND b.review_count = 'High'\nGROUP BY b.city\nORDER BY COUNT(DISTINCT b.business_id) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 4612,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    (SELECT COUNT(DISTINCT UserID) FROM Answer WHERE SurveyID = 2017)\n    -\n    (SELECT COUNT(DISTINCT UserID) FROM Answer WHERE SurveyID = 2018) AS difference"
+ },
+ {
+  "qid": 7817,
+  "category": "different_result",
+  "pred_sql": "WITH ranked AS (\n    SELECT tmID,\n           CAST(W AS REAL) / NULLIF(W + L, 0) AS win_rate\n    FROM Teams\n    WHERE year = 2000\n),\nbest AS (\n    SELECT tmID\n    FROM ranked\n    WHERE win_rate IS NOT NULL\n    ORDER BY win_rate DESC, tmID\n    LIMIT 1\n),\nteam_players AS (\n    SELECT playerID\n    FROM Scoring\n    WHERE year = 2000\n      AND tmID = (SELECT tmID FROM best)\n    UNION\n    SELECT playerID\n    FROM Goalies\n    WHERE year = 2000\n      AND tmID = (SELECT tmID FROM best)\n)\nSELECT b.tmID,\n       m.birthCountry\nFROM best b\nCROSS JOIN team_players p\nJOIN Master m\n  ON m.playerID = p.playerID\nWHERE m.birthCountry IS NOT NULL\n  AND m.birthCountry <> ''\nGROUP BY b.tmID, m.birthCountry\nORDER BY m.birthCountry"
+ },
+ {
+  "qid": 8509,
+  "category": "different_single_value",
+  "pred_sql": "SELECT Capital\nFROM province\nWHERE Population < 80000\n  AND Area IS NOT NULL\n  AND Area > 0\nORDER BY (1.0 * Population / Area) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 1781,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT l.street_name\nFROM generalinfo AS g\nJOIN location AS l ON g.id_restaurant = l.id_restaurant\nWHERE g.food_type = 'pizza'\n  AND g.city = 'san jose'"
+ },
+ {
+  "qid": 1786,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT l.street_num, l.street_name, l.city\nFROM generalinfo AS g\nJOIN location AS l ON g.id_restaurant = l.id_restaurant\nWHERE g.food_type = 'american'\n  AND g.review > 4"
+ },
+ {
+  "qid": 6013,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT a.city\nFROM address a\nJOIN country c ON a.country_id = c.country_id\nJOIN customer_address ca ON ca.address_id = a.address_id\nWHERE c.country_name = 'United States of America'\nORDER BY a.city"
+ },
+ {
+  "qid": 7158,
+  "category": "different_result",
+  "pred_sql": "SELECT h.ListPrice\nFROM Product AS p\nJOIN ProductListPriceHistory AS h\n  ON p.ProductID = h.ProductID\nWHERE ABS((p.ListPrice - p.StandardCost) - 21.9037) < 0.00005\n  AND substr(h.StartDate, 1, 7) > '2012-10'"
+ },
+ {
+  "qid": 8147,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(s.units) AS units\nFROM sales_in_weather s\nWHERE s.store_nbr = 3\n  AND s.item_nbr = 5\n  AND s.date = (\n      SELECT w.date\n      FROM weather w\n      JOIN relation r ON r.station_nbr = w.station_nbr\n      WHERE r.store_nbr = 3\n      ORDER BY (w.tmax - w.tmin) DESC\n      LIMIT 1\n  )"
+ },
+ {
+  "qid": 7700,
+  "category": "different_single_value",
+  "pred_sql": "SELECT m.firstName || ' ' || m.lastName AS full_name\nFROM Teams t\nJOIN Coaches c\n  ON c.year = t.year AND c.tmID = t.tmID\nJOIN Master m\n  ON m.coachID = c.coachID\nWHERE t.year = 2011\nORDER BY CAST(t.PPG AS REAL) / NULLIF(CAST(t.PPC AS REAL), 0) DESC,\n         c.stint ASC\nLIMIT 1"
+ },
+ {
+  "qid": 9237,
+  "category": "gold_empty",
+  "pred_sql": "SELECT i.inventory_id\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nJOIN film f ON f.film_id = fa.film_id\nJOIN inventory i ON i.film_id = f.film_id\nWHERE UPPER(a.first_name) = 'RUSSELL'\n  AND UPPER(a.last_name) = 'CLOSE'\n  AND f.length BETWEEN 110 AND 150"
+ },
+ {
+  "qid": 4070,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    100.0 * COUNT(DISTINCT CASE WHEN c.category_name = 'Food' THEN bh.business_id END)\n    / COUNT(DISTINCT bh.business_id) AS percentage\nFROM Business_Hours AS bh\nLEFT JOIN Business_Categories AS bc\n    ON bc.business_id = bh.business_id\nLEFT JOIN Categories AS c\n    ON c.category_id = bc.category_id\nWHERE bh.opening_time = '7AM'\n  AND bh.closing_time = '8PM'"
+ },
+ {
+  "qid": 8538,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.GEOID, d.INCOME_K\nFROM Customers c\nJOIN Demog d ON c.GEOID = d.GEOID\nWHERE c.age = (SELECT MAX(age) FROM Customers)"
+ },
+ {
+  "qid": 7724,
+  "category": "different_single_value",
+  "pred_sql": "SELECT CAST(PPG AS REAL) / NULLIF(CAST(PPC AS REAL), 0) AS power_play_percentage\nFROM Teams\nWHERE L = (SELECT MAX(L) FROM Teams)\nLIMIT 1"
+ },
+ {
+  "qid": 8453,
+  "category": "pred_empty",
+  "pred_sql": "SELECT d.Name\nFROM desert d\nJOIN geo_desert gd ON d.Name = gd.Desert\nJOIN country c ON gd.Country = c.Code\nWHERE c.Name = 'Kazakhstan'\nORDER BY d.Area DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3230,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT teacher_acctid) AS teacher_count\nFROM projects\nWHERE primary_focus_subject = 'Literature & Writing'\n  AND TRIM(teacher_prefix) IN ('Mr', 'Mr.')"
+ },
+ {
+  "qid": 8813,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM (\n    SELECT b.business_id\n    FROM businesses b\n    JOIN inspections i ON b.business_id = i.business_id\n    WHERE b.tax_code = 'H24'\n      AND i.type = 'Complaint'\n    GROUP BY b.business_id\n    HAVING COUNT(i.business_id) >= 5\n)"
+ },
+ {
+  "qid": 4730,
+  "category": "different_result",
+  "pred_sql": "SELECT CAST(REPLACE(REPLACE(inflation_adjusted_gross, '$', ''), ',', '') AS REAL) /\n       CAST(REPLACE(REPLACE(total_gross, '$', ''), ',', '') AS REAL) AS estimated_inflation_rate\nFROM movies_total_gross\nWHERE substr(release_date, length(release_date) - 3, length(release_date)) = '1995'"
+ },
+ {
+  "qid": 2324,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT a.actorid)\nFROM actors a\nJOIN movies2actors m2a ON a.actorid = m2a.actorid\nJOIN movies m ON m.movieid = m2a.movieid\nWHERE a.a_gender = 'F'\n  AND m.country IN ('France', 'USA')"
+ },
+ {
+  "qid": 6007,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (SUM(CASE WHEN sm.method_name = 'International' THEN ol.price ELSE 0 END) * 100.0) / SUM(ol.price) AS percentage\nFROM order_line ol\nJOIN cust_order co ON ol.order_id = co.order_id\nJOIN shipping_method sm ON co.shipping_method_id = sm.method_id"
+ },
+ {
+  "qid": 3549,
+  "category": "gold_empty",
+  "pred_sql": "SELECT DISTINCT pa.Name, pa.AuthorId\nFROM Paper p\nJOIN PaperAuthor pa ON pa.PaperId = p.Id\nWHERE p.Title = 'Inspection resistant memory: Architectural support for security from physical examination'\n  AND pa.Affiliation = 'Microsoft Research, USA'"
+ },
+ {
+  "qid": 2343,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n  (COUNT(DISTINCT CASE WHEN m.isEnglish = 'T' THEN m.movieid END) -\n   COUNT(DISTINCT CASE WHEN m.isEnglish = 'F' THEN m.movieid END)) * 100.0 /\n   COUNT(DISTINCT m.movieid) AS percentage_difference\nFROM movies m\nJOIN movies2directors md ON m.movieid = md.movieid\nWHERE m.year = 3\n  AND m.country = 'other'\n  AND md.genre = 'Crime'"
+ },
+ {
+  "qid": 264,
+  "category": "different_result",
+  "pred_sql": "SELECT d.city\nFROM reviews r\nJOIN district d ON r.district_id = d.district_id\nWHERE r.\"Date\" = '2017-07-22'"
+ },
+ {
+  "qid": 1715,
+  "category": "missing_columns_in_pred",
+  "pred_sql": "SELECT g.county, g.region\nFROM generalinfo AS gi\nJOIN geographic AS g ON gi.city = g.city\nWHERE gi.label = 'plearn-thai cuisine'"
+ },
+ {
+  "qid": 7821,
+  "category": "different_result",
+  "pred_sql": "SELECT AVG(Population) AS AveragePopulation\nFROM City\nWHERE District = 'Karnataka'"
+ },
+ {
+  "qid": 8751,
+  "category": "different_result",
+  "pred_sql": "SELECT n.neighborhood_name\nFROM Crime c\nJOIN Neighborhood n\n  ON c.community_area_no = n.community_area_no\nWHERE c.report_no = 23843"
+ },
+ {
+  "qid": 8667,
+  "category": "different_result",
+  "pred_sql": "SELECT c.report_no\nFROM Crime c\nJOIN Community_Area ca\n  ON c.community_area_no = ca.community_area_no\nWHERE TRIM(ca.side) = 'Far North'\n  AND CAST(REPLACE(ca.population, ',', '') AS INTEGER) > 60000"
+ },
+ {
+  "qid": 6840,
+  "category": "gold_empty",
+  "pred_sql": "SELECT l_linenumber\nFROM lineitem\nWHERE l_shipmode = 'TRUCK'\n  AND strftime('%Y', l_shipdate) < '1997'"
+ },
+ {
+  "qid": 5227,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT c.CID\nFROM zip_data z\nJOIN zip_congress zc ON z.zip_code = zc.zip_code\nJOIN congress c ON zc.district = c.cognress_rep_id\nWHERE z.city = 'East Springfield'"
+ },
+ {
+  "qid": 9003,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    (SELECT 1.0 * SUM(duration) / COUNT(bike_id)\n     FROM trip\n     WHERE start_date GLOB '[7-9]/*/2013 *') AS average_usage_each_bike,\n    (SELECT 1.0 * SUM(wind_dir_degrees) / COUNT(date)\n     FROM weather\n     WHERE date GLOB '[7-9]/*/2013') AS average_wind_direction"
+ },
+ {
+  "qid": 1331,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT p.person_id)\nFROM Person p\nJOIN Award a ON p.person_id = a.person_id\nWHERE p.birth_country = 'Canada'\n  AND a.award IS NOT NULL"
+ },
+ {
+  "qid": 7715,
+  "category": "different_result",
+  "pred_sql": "SELECT m.firstName || ' ' || m.lastName AS full_name\nFROM Scoring s\nJOIN Master m ON m.playerID = s.playerID\nWHERE s.year = 1986\nORDER BY CAST(s.GWG AS INTEGER) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8342,
+  "category": "column_order",
+  "pred_sql": "SELECT DISTINCT r.Name AS River, gr.Province\nFROM river AS r\nJOIN geo_river AS gr ON gr.River = r.Name\nWHERE r.Length > 1000\nORDER BY r.Name, gr.Province"
+ },
+ {
+  "qid": 1952,
+  "category": "different_result",
+  "pred_sql": "SELECT COUNT(*)\nFROM (\n    SELECT Man_of_the_Match\n    FROM Match\n    WHERE Man_of_the_Match IS NOT NULL\n    GROUP BY Man_of_the_Match\n    HAVING COUNT(Match_Id) >= 5\n)"
+ },
+ {
+  "qid": 9418,
+  "category": "different_result",
+  "pred_sql": "SELECT c.first_name || ' ' || c.last_name AS full_name\nFROM customer c\nJOIN address a ON c.address_id = a.address_id\nJOIN city ci ON a.city_id = ci.city_id\nJOIN country co ON ci.country_id = co.country_id\nWHERE co.country = 'Italy'\nORDER BY full_name"
+ },
+ {
+  "qid": 163,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    (SELECT AVG(list_movie_number)\n     FROM lists\n     WHERE user_id = 8516503) AS avg_movies_per_list,\n    (SELECT COUNT(DISTINCT movie_id)\n     FROM ratings\n     WHERE user_id = 8516503\n       AND rating_score = 5) AS movies_rated_5"
+ },
+ {
+  "qid": 1769,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    100.0 * SUM(CASE WHEN g.food_type = 'afghani' THEN 1 ELSE 0 END) / COUNT(*) AS percentage\nFROM generalinfo g\nJOIN location l\n    ON g.id_restaurant = l.id_restaurant\nWHERE l.street_num BETWEEN 1000 AND 2000"
+ },
+ {
+  "qid": 7453,
+  "category": "different_result",
+  "pred_sql": "SELECT (ListPrice - StandardCost) / StandardCost AS ProfitPercentage\nFROM Product\nWHERE ProductID = 858"
+ },
+ {
+  "qid": 8479,
+  "category": "different_single_value",
+  "pred_sql": "SELECT o.Name\nFROM country AS c\nJOIN isMember AS m\n  ON m.Country = c.Code\nJOIN organization AS o\n  ON o.Abbreviation = m.Organization\nWHERE c.Name = 'Singapore'\nORDER BY o.Established DESC\nLIMIT 1"
+ },
+ {
+  "qid": 7912,
+  "category": "missing_columns_in_pred",
+  "pred_sql": "SELECT cl.Language\nFROM Country AS c\nJOIN CountryLanguage AS cl\n  ON c.Code = cl.CountryCode\nWHERE c.IndepYear BETWEEN 1980 AND 1995"
+ },
+ {
+  "qid": 3770,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.category_name\nFROM Categories c\nJOIN Business_Categories bc\n  ON bc.category_id = c.category_id\nWHERE bc.business_id = (\n    SELECT business_id\n    FROM Tips\n    WHERE LOWER(tip_length) = 'short'\n    GROUP BY business_id\n    ORDER BY COUNT(*) DESC\n    LIMIT 1\n)"
+ },
+ {
+  "qid": 9068,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT t.id)\nFROM trip t\nJOIN weather w\n  ON t.start_date LIKE w.date || ' %'\nWHERE t.start_station_name = '2nd at Townsend'\n  AND LOWER(w.events) = 'fog'\n  AND w.date LIKE '%2013'"
+ },
+ {
+  "qid": 1396,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT p.first || ' ' || p.last AS full_name\nFROM patients p\nJOIN medications m ON m.PATIENT = p.patient\nWHERE m.DESCRIPTION = 'Yaz 28 Day Pack'\n  AND m.START LIKE '2011%'"
+ },
+ {
+  "qid": 1330,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    CAST(SUM(CASE WHEN p.birth_country = 'USA' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) AS american_cast_ratio,\n    GROUP_CONCAT(CASE WHEN p.birth_country = 'USA' THEN c.role END, ', ') AS american_cast_roles\nFROM Credit AS c\nJOIN Episode AS e\n    ON c.episode_id = e.episode_id\nJOIN Person AS p\n    ON c.person_id = p.person_id\nWHERE e.series = 'Law and Order'\n  AND e.number_in_series = 2\n  AND c.category = 'Cast'"
+ },
+ {
+  "qid": 6035,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT co.order_date\nFROM cust_order co\nJOIN customer_address ca ON co.customer_id = ca.customer_id\nJOIN address a ON ca.address_id = a.address_id\nWHERE a.street_number = '460'\nORDER BY co.order_date"
+ },
+ {
+  "qid": 8592,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS neighborhood_count\nFROM Neighborhood n\nJOIN Community_Area ca ON n.community_area_no = ca.community_area_no\nWHERE ca.community_area_name = 'Lincoln Square'"
+ },
+ {
+  "qid": 2206,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 100.0 * SUM(CASE WHEN IncomeGroup = 'Low income' THEN 1 ELSE 0 END) / COUNT(CountryCode) AS proportion\nFROM Country\nWHERE Region = 'Sub-Saharan Africa'"
+ },
+ {
+  "qid": 1306,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT Episode.title\nFROM Credit\nJOIN Person ON Credit.person_id = Person.person_id\nJOIN Episode ON Credit.episode_id = Episode.episode_id\nWHERE Person.name = 'Anthony Azzara'\n  AND Credit.credited = ''"
+ },
+ {
+  "qid": 1189,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (SUM(CASE WHEN g.age < 50 THEN 1 ELSE 0 END) * 1.0 / COUNT(g.device_id)) AS percentage\nFROM gender_age g\nJOIN phone_brand_device_model2 p\n  ON g.device_id = p.device_id\nWHERE p.phone_brand = 'OPPO'"
+ },
+ {
+  "qid": 278,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT\n    c.first || ' ' || c.middle || ' ' || c.last AS full_name,\n    c.phone\nFROM client AS c\nJOIN events AS e\n    ON c.client_id = e.Client_ID\nWHERE LOWER(e.\"Submitted via\") = 'fax'"
+ },
+ {
+  "qid": 2646,
+  "category": "different_result",
+  "pred_sql": "SELECT OrderNumber\nFROM \"Sales Orders\"\nORDER BY CAST(REPLACE(\"Unit Cost\", ',', '') AS REAL) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 9024,
+  "category": "no_valid_pred",
+  "pred_sql": null
+ },
+ {
+  "qid": 5852,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 100.0 * SUM(CASE \n                       WHEN Airlines.ACTUAL_ELAPSED_TIME < Airlines.CRS_ELAPSED_TIME \n                       THEN 1 ELSE 0 \n                   END) / COUNT(*)\nFROM Airlines\nJOIN Airports ON Airlines.DEST = Airports.Code\nWHERE Airports.Description LIKE '%Pittsburgh%'"
+ },
+ {
+  "qid": 7909,
+  "category": "missing_columns_in_pred",
+  "pred_sql": "SELECT City.Name\nFROM City\nJOIN Country ON City.CountryCode = Country.Code\nWHERE Country.SurfaceArea > 7000000"
+ },
+ {
+  "qid": 5307,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT c.CustomerID)\nFROM customers c\nJOIN \"transaction\" t ON c.CustomerID = t.CustomerID\nWHERE c.City = 'Folsom'\n  AND t.CreditCardType = 'Visa'"
+ },
+ {
+  "qid": 6138,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (SUM(CASE WHEN i.results = 'Pass' THEN 1 ELSE 0 END) * 1.0) / COUNT(*) AS inspection_pass_rate\nFROM establishment AS e\nJOIN inspection AS i\n  ON e.license_no = i.license_no\nWHERE e.dba_name = 'POCKETS'\n  AND e.facility_type = 'Restaurant'"
+ },
+ {
+  "qid": 1227,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT al.app_id) AS user_count\nFROM app_labels AS al\nJOIN label_categories AS lc\n  ON al.label_id = lc.label_id\nWHERE lc.category = 'comics'"
+ },
+ {
+  "qid": 4568,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT f.name)\nFROM filed_for_bankrupcy AS f\nJOIN longest_absense_from_school AS l\n  ON f.name = l.name\nJOIN enlist AS e\n  ON f.name = e.name\nWHERE l.month < 6\n  AND e.organ = 'fire_department'"
+ },
+ {
+  "qid": 4738,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS count\nFROM current\nWHERE birthday_bio > '1960-01-01'"
+ },
+ {
+  "qid": 2759,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT d.name AS division,\n                d.country\nFROM matchs AS m\nJOIN divisions AS d\n  ON m.Div = d.division\nWHERE m.HomeTeam = 'Hearts'\n  AND m.AwayTeam = 'Hibernian'"
+ },
+ {
+  "qid": 677,
+  "category": "gold_empty",
+  "pred_sql": "SELECT Repo.Watchers\nFROM Repo\nJOIN Solution ON Solution.RepoId = Repo.Id\nWHERE Solution.Path = 'maff_se3ue7\\US7.sln'"
+ },
+ {
+  "qid": 9180,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS rental_count\nFROM rental\nWHERE DATE(return_date) = '2005-05-27'"
+ },
+ {
+  "qid": 560,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM movie m\nJOIN movie_cast mc ON m.movie_id = mc.movie_id\nJOIN gender g ON mc.gender_id = g.gender_id\nWHERE m.title = 'Pirates of the Caribbean: At World''s End'\n  AND g.gender = 'Male'\n  AND mc.cast_order = (\n      SELECT MIN(mc2.cast_order)\n      FROM movie_cast mc2\n      JOIN gender g2 ON mc2.gender_id = g2.gender_id\n      WHERE mc2.movie_id = m.movie_id\n        AND g2.gender = 'Male'\n  )"
+ },
+ {
+  "qid": 7760,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT t.tmID)\nFROM Teams t\nWHERE t.year = 1922\n  AND t.Pts > 20\n  AND t.tmID IN (\n      SELECT tmIDWinner\n      FROM SeriesPost\n      WHERE year = 1922 AND round = 'SCF'\n      UNION\n      SELECT tmIDLoser\n      FROM SeriesPost\n      WHERE year = 1922 AND round = 'SCF'\n  )"
+ },
+ {
+  "qid": 2366,
+  "category": "different_single_value",
+  "pred_sql": "WITH all_orders AS (\n    SELECT \"Order ID\", \"Customer ID\", Region, \"Product ID\", Quantity\n    FROM central_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Customer ID\", Region, \"Product ID\", Quantity\n    FROM east_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Customer ID\", Region, \"Product ID\", Quantity\n    FROM south_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Customer ID\", Region, \"Product ID\", Quantity\n    FROM west_superstore\n),\nqualifying_orders AS (\n    SELECT o.\"Customer ID\", o.\"Order ID\", o.Region,\n           SUM(o.Quantity) AS total_quantity\n    FROM all_orders o\n    JOIN people p\n      ON p.\"Customer ID\" = o.\"Customer ID\"\n     AND p.Region = o.Region\n    JOIN product pr\n      ON pr.\"Product ID\" = o.\"Product ID\"\n     AND pr.Region = o.Region\n    WHERE p.City = 'Chicago'\n      AND pr.\"Product Name\" = 'Cardinal EasyOpen D-Ring Binders'\n    GROUP BY o.\"Customer ID\", o.\"Order ID\", o.Region\n    HAVING SUM(o.Quantity) >= 14\n)\nSELECT COUNT(DISTINCT \"Customer ID\") AS customer_count\nFROM qualifying_orders"
+ },
+ {
+  "qid": 2959,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM paragraphs p\nJOIN chapters c ON p.chapter_id = c.id\nJOIN works w ON c.work_id = w.id\nWHERE w.Title = 'Twelfth Night'\n  AND c.Act = 1\n  AND c.Scene = 1"
+ },
+ {
+  "qid": 1225,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT e.timestamp,\n       (SELECT COUNT(*)\n        FROM app_events ae\n        WHERE ae.event_id = e.event_id\n          AND ae.is_active = 1) AS active_users\nFROM events e\nWHERE e.event_id = 2"
+ },
+ {
+  "qid": 7239,
+  "category": "different_single_value",
+  "pred_sql": "SELECT DISTINCT sr.ReasonType\nFROM SalesOrderHeader soh\nJOIN SalesOrderHeaderSalesReason sohsr ON soh.SalesOrderID = sohsr.SalesOrderID\nJOIN SalesReason sr ON sohsr.SalesReasonID = sr.SalesReasonID\nWHERE soh.SalesOrderNumber = 'SO51883'\n   OR soh.SalesOrderID = 51883"
+ },
+ {
+  "qid": 2521,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT App\nFROM playstore\nORDER BY Reviews DESC\nLIMIT 10"
+ },
+ {
+  "qid": 9233,
+  "category": "gold_empty",
+  "pred_sql": "SELECT i.inventory_id\nFROM inventory AS i\nJOIN film AS f ON f.film_id = i.film_id\nWHERE f.title = 'African Egg' COLLATE NOCASE"
+ },
+ {
+  "qid": 813,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT 100.0 * SUM(CASE WHEN t.Sentiment > 0 THEN 1 ELSE 0 END) / COUNT(t.TweetID) AS percentage\nFROM twitter t\nJOIN location l ON t.LocationID = l.LocationID\nWHERE l.State = 'California'"
+ },
+ {
+  "qid": 1309,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT Vote.stars\nFROM Person\nJOIN Credit ON Person.person_id = Credit.person_id\nJOIN Vote ON Credit.episode_id = Vote.episode_id\nWHERE Person.name = 'Donna Villella'"
+ },
+ {
+  "qid": 8145,
+  "category": "different_single_value",
+  "pred_sql": "SELECT w.dewpoint\nFROM sales_in_weather AS s\nJOIN relation AS r\n  ON r.store_nbr = s.store_nbr\nJOIN weather AS w\n  ON w.station_nbr = r.station_nbr\n AND w.date = s.date\nWHERE s.store_nbr = 3\n  AND s.item_nbr = 5\n  AND SUBSTR(s.date, 1, 4) = '2012'\n  AND s.units = (\n      SELECT MAX(s2.units)\n      FROM sales_in_weather AS s2\n      WHERE s2.store_nbr = 3\n        AND s2.item_nbr = 5\n        AND SUBSTR(s2.date, 1, 4) = '2012'\n  )"
+ },
+ {
+  "qid": 4766,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT c.official_full_name\nFROM current AS c\nJOIN \"current-terms\" AS t\n  ON c.bioguide_id = t.bioguide\nWHERE c.gender_bio = 'F'\n  AND t.type = 'sen'\n  AND t.start = (\n      SELECT MAX(t2.start)\n      FROM \"current-terms\" AS t2\n      WHERE t2.bioguide = c.bioguide_id\n  )\nORDER BY c.official_full_name"
+ },
+ {
+  "qid": 7541,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    100.0 * COUNT(DISTINCT CASE WHEN ac.ATT_CLASS = 'white' THEN io.OBJ_SAMPLE_ID END)\n    / COUNT(DISTINCT io.OBJ_SAMPLE_ID) AS percentage\nFROM IMG_OBJ io\nLEFT JOIN IMG_OBJ_ATT ioa\n    ON io.IMG_ID = ioa.IMG_ID\n   AND io.OBJ_SAMPLE_ID = ioa.OBJ_SAMPLE_ID\nLEFT JOIN ATT_CLASSES ac\n    ON ioa.ATT_CLASS_ID = ac.ATT_CLASS_ID\nWHERE io.IMG_ID = 99"
+ },
+ {
+  "qid": 7607,
+  "category": "different_single_value",
+  "pred_sql": "SELECT pc.PRED_CLASS\nFROM IMG_REL ir\nJOIN PRED_CLASSES pc ON pc.PRED_CLASS_ID = ir.PRED_CLASS_ID\nWHERE ir.IMG_ID = 4434\nGROUP BY pc.PRED_CLASS_ID, pc.PRED_CLASS\nORDER BY COUNT(*) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 5618,
+  "category": "different_single_value",
+  "pred_sql": "SELECT ROUND(\n    100.0 * COUNT(DISTINCT CASE\n        WHEN c.cust_type = 'manufacturer' AND c.state = 'TX' THEN c.cust_id\n    END) / COUNT(DISTINCT c.cust_id),\n    2\n) AS percentage\nFROM driver d\nJOIN shipment s ON s.driver_id = d.driver_id\nJOIN customer c ON c.cust_id = s.cust_id\nWHERE d.first_name = 'Lorenzo'"
+ },
+ {
+  "qid": 2,
+  "category": "different_result",
+  "pred_sql": "SELECT movie_title, movie_release_year\nFROM movies\nORDER BY LENGTH(movie_title) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 6997,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    100.0 * SUM(pi.nation = 'Sweden') / COUNT(ss.ELITEID) AS percentage\nFROM SeasonStatus AS ss\nJOIN PlayerInfo AS pi\n    ON ss.ELITEID = pi.ELITEID\nWHERE ss.GAMETYPE = 'Playoffs'\n  AND ss.SEASON IN ('1997-1998', '1998-1999', '1999-2000')"
+ },
+ {
+  "qid": 3768,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "WITH long_review_counts AS (\n    SELECT user_id, COUNT(*) AS long_review_count\n    FROM Reviews\n    WHERE LOWER(review_length) = 'long'\n    GROUP BY user_id\n),\ntop_user AS (\n    SELECT user_id\n    FROM long_review_counts\n    ORDER BY long_review_count DESC\n    LIMIT 1\n)\nSELECT AVG(r.review_stars) AS average_rating\nFROM Reviews r\nJOIN top_user t ON r.user_id = t.user_id"
+ },
+ {
+  "qid": 4627,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT va.\"voice-actor\"\nFROM characters AS c\nJOIN \"voice-actors\" AS va\n  ON va.character LIKE '%' || c.villian || '%'\nWHERE c.movie_title = 'Alice in Wonderland'"
+ },
+ {
+  "qid": 7087,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT BusinessEntityID\nFROM SalesPerson\nWHERE Bonus > 3000\n  AND SalesLastYear > 0\n  AND (SalesYTD - SalesLastYear) / SalesLastYear > 0.6"
+ },
+ {
+  "qid": 1688,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT g.id_restaurant\nFROM generalinfo AS g\nJOIN geographic AS geo\n  ON g.city = geo.city\nWHERE LOWER(geo.county) = 'contra costa county'"
+ },
+ {
+  "qid": 4606,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT a.UserID) AS num_people\nFROM Answer a\nJOIN Question q ON q.questionid = a.QuestionID\nWHERE q.questiontext = 'Any additional notes or comments.'\n  AND a.QuestionID = 103\n  AND a.AnswerText <> '-1'"
+ },
+ {
+  "qid": 5110,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.party\nFROM zip_congress AS zc\nJOIN congress AS c ON c.cognress_rep_id = zc.district\nWHERE zc.zip_code = 91701\nLIMIT 1"
+ },
+ {
+  "qid": 2899,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT playerID) AS num_players\nFROM player_allstar\nWHERE season_id = 1990\n  AND o_rebounds <= d_rebounds * 0.5"
+ },
+ {
+  "qid": 5449,
+  "category": "different_result",
+  "pred_sql": "SELECT c.FirstName || ' ' || COALESCE(c.MiddleInitial || ' ', '') || c.LastName AS FullName\nFROM Sales s\nJOIN Products p ON s.ProductID = p.ProductID\nJOIN Customers c ON s.CustomerID = c.CustomerID\nORDER BY s.Quantity * p.Price DESC\nLIMIT 1"
+ },
+ {
+  "qid": 2313,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT m.movieid)\nFROM movies m\nJOIN movies2directors md ON m.movieid = md.movieid\nWHERE m.year = (SELECT MAX(year) FROM movies)\n  AND md.genre IN ('Drama', 'Action')"
+ },
+ {
+  "qid": 7870,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT c.Name\nFROM Country c\nJOIN CountryLanguage cl ON c.Code = cl.CountryCode\nWHERE c.Continent = 'Asia'\n  AND cl.Language = 'English'\n  AND cl.IsOfficial = 'F'"
+ },
+ {
+  "qid": 2627,
+  "category": "different_result",
+  "pred_sql": "SELECT so.OrderNumber, p.\"Product Name\"\nFROM \"Sales Orders\" AS so\nJOIN Products AS p\n    ON so._ProductID = p.ProductID\nORDER BY CAST(REPLACE(so.\"Unit Price\", ',', '') AS REAL) ASC\nLIMIT 1"
+ },
+ {
+  "qid": 2349,
+  "category": "different_result",
+  "pred_sql": "WITH all_orders AS (\n    SELECT \"Order ID\", \"Product ID\", \"Customer ID\", Region\n    FROM central_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Product ID\", \"Customer ID\", Region\n    FROM east_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Product ID\", \"Customer ID\", Region\n    FROM south_superstore\n    UNION ALL\n    SELECT \"Order ID\", \"Product ID\", \"Customer ID\", Region\n    FROM west_superstore\n)\nSELECT o.\"Order ID\"\nFROM all_orders o\nJOIN people p\n  ON o.\"Customer ID\" = p.\"Customer ID\"\n AND o.Region = p.Region\nWHERE p.\"Customer Name\" = 'Aimee Bixby'\nGROUP BY o.\"Order ID\"\nHAVING COUNT(DISTINCT o.\"Product ID\") > 3\nORDER BY o.\"Order ID\""
+ },
+ {
+  "qid": 971,
+  "category": "different_result",
+  "pred_sql": "SELECT p.p_id, t.course_id\nFROM person p\nJOIN taughtBy t ON p.p_id = t.p_id\nWHERE p.professor = 1\n  AND p.hasPosition = '0'"
+ },
+ {
+  "qid": 9098,
+  "category": "different_result",
+  "pred_sql": "SELECT\n  (SELECT COUNT(*) FROM station WHERE installation_date = '8/16/2013') AS station_count,\n  (SELECT COUNT(*)\n   FROM trip\n   WHERE subscription_type = 'Customer'\n     AND start_station_id IN (\n       SELECT id FROM station WHERE installation_date = '8/16/2013'\n     )) AS customer_count"
+ },
+ {
+  "qid": 3963,
+  "category": "different_single_value",
+  "pred_sql": "SELECT uc.number_of_compliments\nFROM Users u\nJOIN Users_Compliments uc\n  ON u.user_id = uc.user_id\nJOIN Compliments c\n  ON uc.compliment_id = c.compliment_id\nWHERE u.user_yelping_since_year = 2010\n  AND u.user_average_stars = '4.5'\n  AND u.user_fans = 'Uber'\n  AND c.compliment_type = 'funny'"
+ },
+ {
+  "qid": 7272,
+  "category": "different_result",
+  "pred_sql": "WITH OnlineProductQty AS (\n    SELECT\n        sod.ProductID,\n        SUM(sod.OrderQty) AS TotalQuantity\n    FROM SalesOrderDetail sod\n    JOIN SalesOrderHeader soh\n        ON soh.SalesOrderID = sod.SalesOrderID\n    WHERE soh.OnlineOrderFlag = 1\n    GROUP BY sod.ProductID\n),\nTopProduct AS (\n    SELECT ProductID\n    FROM OnlineProductQty\n    ORDER BY TotalQuantity DESC\n    LIMIT 1\n)\nSELECT\n    p.Name AS ProductName,\n    SUM((p.ListPrice - p.StandardCost) * sod.OrderQty) AS TotalProfit\nFROM SalesOrderDetail sod\nJOIN SalesOrderHeader soh\n    ON soh.SalesOrderID = sod.SalesOrderID\nJOIN Product p\n    ON p.ProductID = sod.ProductID\nJOIN TopProduct tp\n    ON tp.ProductID = sod.ProductID\nWHERE soh.OnlineOrderFlag = 1\nGROUP BY p.ProductID, p.Name"
+ },
+ {
+  "qid": 3819,
+  "category": "different_result",
+  "pred_sql": "SELECT business_id\nFROM Business\nWHERE city = 'Mesa'\n  AND stars > 3"
+ },
+ {
+  "qid": 949,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT p.first_name || ' ' || p.last_name AS full_name\nFROM prof p\nJOIN RA ra ON p.prof_id = ra.prof_id\nJOIN student s ON ra.student_id = s.student_id\nWHERE s.intelligence = 1"
+ },
+ {
+  "qid": 8044,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT uy.num_students\nFROM university_year AS uy\nJOIN university_ranking_year AS ury\n  ON uy.university_id = ury.university_id\n AND uy.year = ury.year\nWHERE ury.year = 2011\n  AND ury.score = 90"
+ },
+ {
+  "qid": 6697,
+  "category": "gold_empty",
+  "pred_sql": "SELECT SUM(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS charge\nFROM orders\nJOIN lineitem ON orders.o_orderkey = lineitem.l_orderkey\nWHERE orders.o_clerk = 'Clerk#000000936'\n  AND orders.o_orderpriority = '4-NOT SPECIFIED'\n  AND orders.o_orderdate = '1995-03-13'\n  AND lineitem.l_shipmode = 'TRUCK'"
+ },
+ {
+  "qid": 3041,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT p.*\nFROM paragraphs p\nJOIN characters c ON p.character_id = c.id\nWHERE c.CharName = 'Aedile'"
+ },
+ {
+  "qid": 1606,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(MSRP - buyPrice) AS profit\nFROM products\nWHERE productVendor = 'Carousel DieCast Legends'\n  AND productDescription LIKE '%The perfect holiday or anniversary gift for executives%'"
+ },
+ {
+  "qid": 6768,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.c_name, c.c_phone\nFROM customer c\nJOIN nation n ON c.c_nationkey = n.n_nationkey\nWHERE n.n_name = 'INDIA'\n  AND c.c_acctbal > (SELECT AVG(c_acctbal) FROM customer)"
+ },
+ {
+  "qid": 1001,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT\n  CAST(COUNT(CASE WHEN professor = 1 THEN p_id END) AS REAL) /\n  NULLIF(COUNT(CASE WHEN student = 1 THEN p_id END), 0) AS ratio\nFROM person"
+ },
+ {
+  "qid": 1550,
+  "category": "different_result",
+  "pred_sql": "WITH annual_payments AS (\n    SELECT\n        substr(paymentDate, 1, 4) AS payment_year,\n        SUM(amount) AS annual_payment\n    FROM payments\n    WHERE paymentDate BETWEEN '2003-01-01' AND '2005-12-31'\n    GROUP BY substr(paymentDate, 1, 4)\n)\nSELECT\n    AVG(annual_payment) AS average_annual_payment,\n    MAX(annual_payment) AS highest_annual_payment,\n    MIN(annual_payment) AS lowest_annual_payment\nFROM annual_payments"
+ },
+ {
+  "qid": 8251,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT lake.Depth\nFROM geo_lake\nJOIN lake ON lake.Name = geo_lake.Lake\nWHERE geo_lake.Province = 'Albania'"
+ },
+ {
+  "qid": 938,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT s.student_id)\nFROM student s\nJOIN registration r ON s.student_id = r.student_id\nJOIN course c ON r.course_id = c.course_id\nWHERE c.credit = 3\n  AND s.gpa = 3.2"
+ },
+ {
+  "qid": 9398,
+  "category": "different_result",
+  "pred_sql": "SELECT f.description\nFROM actor a\nJOIN film_actor fa ON a.actor_id = fa.actor_id\nJOIN film f ON fa.film_id = f.film_id\nWHERE a.first_name = 'LUCILLE'\n  AND a.last_name = 'TRACY'"
+ },
+ {
+  "qid": 2967,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 1.0 * SUM(c.Scene) / COUNT(c.Act) AS avg_scenes_per_act\nFROM chapters c\nJOIN works w ON c.work_id = w.id\nWHERE w.Title = 'Twelfth Night'"
+ },
+ {
+  "qid": 2111,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT i.CountryCode)\nFROM Indicators i\nJOIN Country c ON c.CountryCode = i.CountryCode\nWHERE c.Region = 'Middle East & North Africa'\n  AND i.IndicatorName = 'CO2 emissions from gaseous fuel consumption (kt)'\n  AND i.Year = 1970\n  AND i.Value > 600"
+ },
+ {
+  "qid": 4228,
+  "category": "different_result",
+  "pred_sql": "SELECT p.name,\n       p.birth_country,\n       c.role,\n       2022 - CAST(substr(p.birthdate, 1, 4) AS INTEGER) AS age_in_2022\nFROM Person p\nJOIN Credit c ON c.person = p.name\nWHERE p.birthdate IS NOT NULL\nORDER BY p.birthdate ASC\nLIMIT 1"
+ },
+ {
+  "qid": 373,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    c.first || ' ' || c.middle || ' ' || c.last AS full_name,\n    c.phone\nFROM client c\nJOIN district d ON c.district_id = d.district_id\nWHERE d.division = 'Pacific'"
+ },
+ {
+  "qid": 952,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT ra.student_id) AS student_count\nFROM RA ra\nJOIN registration r ON r.student_id = ra.student_id\nJOIN course c ON c.course_id = r.course_id\nWHERE ra.salary = 'High'\n  AND LOWER(c.name) = 'computer vision'"
+ },
+ {
+  "qid": 3280,
+  "category": "no_valid_pred",
+  "pred_sql": null
+ },
+ {
+  "qid": 4481,
+  "category": "different_single_value",
+  "pred_sql": "SELECT (COUNT(CASE WHEN month = 0 THEN 1 END) * 100.0 / COUNT(*)) || '%' AS percentage\nFROM longest_absense_from_school"
+ },
+ {
+  "qid": 2480,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS instance_count\nFROM incidents\nWHERE substr(replace(date, '/', '-'), 1, 4) = '2015'\n  AND CAST(substr(replace(date, '/', '-'), 6, 2) AS INTEGER) = 6"
+ },
+ {
+  "qid": 5495,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT d.name, mi.menu_page_id\nFROM Dish d\nJOIN MenuItem mi ON d.id = mi.dish_id\nWHERE d.first_appeared = 1861"
+ },
+ {
+  "qid": 1523,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT c.PATIENT\nFROM conditions c\nJOIN all_prevalences ap\n  ON c.DESCRIPTION = ap.ITEM\nWHERE ap.OCCURRENCES = (\n    SELECT MAX(OCCURRENCES)\n    FROM all_prevalences\n)"
+ },
+ {
+  "qid": 8155,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(s.units) * 1.0 / COUNT(s.date) AS average_units\nFROM sales_in_weather s\nJOIN relation r\n  ON s.store_nbr = r.store_nbr\nJOIN weather w\n  ON w.station_nbr = r.station_nbr\n AND w.date = s.date\nWHERE s.store_nbr = 3\n  AND s.item_nbr = 5\n  AND w.tmax > 90"
+ },
+ {
+  "qid": 7205,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT\n    SUM(CASE WHEN e.MaritalStatus = 'M' THEN 1 ELSE 0 END) * 1.0 /\n    NULLIF(SUM(CASE WHEN e.MaritalStatus = 'S' THEN 1 ELSE 0 END), 0) AS married_to_single_ratio\nFROM Employee e\nJOIN Person p\n    ON e.BusinessEntityID = p.BusinessEntityID\nWHERE p.PersonType = 'EM'"
+ },
+ {
+  "qid": 37,
+  "category": "different_result",
+  "pred_sql": "SELECT COUNT(DISTINCT r.user_id) AS user_count,\n       GROUP_CONCAT(r.rating_url) AS rating_urls\nFROM ratings r\nJOIN movies m ON r.movie_id = m.movie_id\nWHERE m.movie_title = 'The Magnificent Ambersons'\n  AND r.rating_score < 2"
+ },
+ {
+  "qid": 1931,
+  "category": "different_result",
+  "pred_sql": "SELECT Man_of_the_Series AS Player_Id, COUNT(*) AS Tally\nFROM Season\nWHERE Season_Year > 2011\n  AND Season_Year < 2015\nGROUP BY Man_of_the_Series"
+ },
+ {
+  "qid": 7604,
+  "category": "column_order",
+  "pred_sql": "SELECT oc.OBJ_CLASS, io.W, io.H\nFROM IMG_OBJ AS io\nJOIN OBJ_CLASSES AS oc\n  ON io.OBJ_CLASS_ID = oc.OBJ_CLASS_ID\nWHERE io.IMG_ID = 22"
+ },
+ {
+  "qid": 4615,
+  "category": "different_single_value",
+  "pred_sql": "SELECT AVG(respondent_count) AS avg_respondents\nFROM (\n    SELECT SurveyID, COUNT(DISTINCT UserID) AS respondent_count\n    FROM Answer\n    WHERE SurveyID IN (2014, 2019)\n    GROUP BY SurveyID\n)"
+ },
+ {
+  "qid": 5845,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT a.TAIL_NUM) AS num_planes\nFROM Airlines a\nJOIN \"Air Carriers\" c\n  ON a.OP_CARRIER_AIRLINE_ID = c.Code\nWHERE c.Description = 'Spirit Air Lines: NK'\n  AND a.FL_DATE = '2018/8/7'\n  AND a.CANCELLED = 0\n  AND a.TAIL_NUM IS NOT NULL"
+ },
+ {
+  "qid": 1934,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "WITH kingsmead AS (\n    SELECT m.Match_Id, m.Match_Date, date(m.Match_Date) AS match_day\n    FROM Match m\n    JOIN Venue v ON m.Venue_Id = v.Venue_Id\n    WHERE v.Venue_Name = 'Kingsmead'\n),\ndistinct_days AS (\n    SELECT DISTINCT match_day\n    FROM kingsmead\n),\nday_groups AS (\n    SELECT match_day,\n           julianday(match_day) - ROW_NUMBER() OVER (ORDER BY match_day) AS grp\n    FROM distinct_days\n),\nconsecutive_runs AS (\n    SELECT grp\n    FROM day_groups\n    GROUP BY grp\n    HAVING COUNT(*) >= 3\n)\nSELECT DISTINCT k.Match_Id, k.Match_Date\nFROM kingsmead k\nJOIN day_groups dg ON k.match_day = dg.match_day\nJOIN consecutive_runs cr ON dg.grp = cr.grp\nORDER BY k.Match_Date, k.Match_Id"
+ },
+ {
+  "qid": 2916,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT a.id) AS times\nFROM awards_coaches a\nJOIN coaches c\n  ON c.coachID = a.coachID\n AND c.year = a.year\nWHERE c.tmID = 'CHI'\n  AND a.award = 'Coach of the Year'\n  AND a.lgID = 'NBA'"
+ },
+ {
+  "qid": 2730,
+  "category": "different_result",
+  "pred_sql": "SELECT\n    so.\"Discount Applied\",\n    p.\"Product Name\"\nFROM \"Sales Orders\" AS so\nJOIN Products AS p\n    ON p.ProductID = so._ProductID\nORDER BY (\n    CAST(REPLACE(so.\"Unit Price\", ',', '') AS REAL) -\n    CAST(REPLACE(so.\"Unit Cost\", ',', '') AS REAL)\n) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 32,
+  "category": "gold_empty",
+  "pred_sql": "SELECT ru.user_avatar_image_url\nFROM ratings AS r\nJOIN ratings_users AS ru\n  ON r.user_id = ru.user_id\nWHERE r.movie_id = 1103\n  AND r.rating_score = 5\n  AND ru.rating_date_utc = '2020-04-19'"
+ },
+ {
+  "qid": 8681,
+  "category": "different_single_value",
+  "pred_sql": "SELECT AVG(community_area_count) AS average_community_areas_per_side\nFROM (\n    SELECT COUNT(*) AS community_area_count\n    FROM Community_Area\n    GROUP BY TRIM(side)\n)"
+ },
+ {
+  "qid": 2897,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT\n    c.year,\n    t.name AS team,\n    c.coachID AS coach\nFROM coaches AS c\nJOIN teams AS t\n    ON c.tmID = t.tmID\n   AND c.year = t.year\nWHERE c.won IS NOT NULL\n  AND c.lost IS NOT NULL\n  AND (c.won + c.lost) > 0\n  AND (c.won * 1.0 / (c.won + c.lost)) > 0.75\nORDER BY c.year, team, coach"
+ },
+ {
+  "qid": 2307,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT m.movieid)\nFROM movies m\nJOIN movies2actors ma ON m.movieid = ma.movieid\nWHERE m.country = 'USA'\n  AND ma.cast_num > 1"
+ },
+ {
+  "qid": 7656,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT m.nameNick\nFROM HOF h\nJOIN Master m ON m.hofID = h.hofID\nWHERE h.year = 2007\n  AND h.category = 'Player'\n  AND m.nameNick IS NOT NULL\n  AND m.nameNick <> ''"
+ },
+ {
+  "qid": 2908,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (\n    (\n        SELECT COUNT(*) * 1.0\n        FROM series_post\n        WHERE year = 1947 AND tmIDWinner = 'CHS'\n    ) / (\n        SELECT COUNT(*)\n        FROM series_post\n        WHERE year = 1947\n    )\n    -\n    (\n        SELECT COUNT(*) * 1.0\n        FROM series_post\n        WHERE year = 1946 AND tmIDWinner = 'CHS'\n    ) / (\n        SELECT COUNT(*)\n        FROM series_post\n        WHERE year = 1946\n    )\n) * 100.0 AS difference_percentage"
+ },
+ {
+  "qid": 6170,
+  "category": "pred_empty",
+  "pred_sql": "SELECT ip.Description AS inspection_description,\n       v.inspector_comment\nFROM violation v\nJOIN inspection_point ip\n  ON v.point_id = ip.point_id\nWHERE v.inspection_id = 164795"
+ },
+ {
+  "qid": 8900,
+  "category": "different_single_value",
+  "pred_sql": "SELECT r.servings\nFROM Nutrition n\nJOIN Recipe r ON r.recipe_id = n.recipe_id\nORDER BY (n.total_fat - n.sat_fat) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 2437,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "WITH all_sales AS (\n    SELECT \"Customer ID\", Region, \"Product ID\" FROM central_superstore\n    UNION ALL\n    SELECT \"Customer ID\", Region, \"Product ID\" FROM east_superstore\n    UNION ALL\n    SELECT \"Customer ID\", Region, \"Product ID\" FROM south_superstore\n    UNION ALL\n    SELECT \"Customer ID\", Region, \"Product ID\" FROM west_superstore\n)\nSELECT DISTINCT p.\"Product Name\"\nFROM all_sales s\nJOIN people pe\n    ON pe.\"Customer ID\" = s.\"Customer ID\"\n   AND pe.Region = s.Region\nJOIN product p\n    ON p.\"Product ID\" = s.\"Product ID\"\n   AND p.Region = s.Region\nWHERE pe.\"Customer Name\" = 'Aimee Bixby'"
+ },
+ {
+  "qid": 4633,
+  "category": "different_single_value",
+  "pred_sql": "SELECT c.villian\nFROM characters c\nJOIN movies_total_gross m\n  ON c.movie_title = m.movie_title\nWHERE m.total_gross IS NOT NULL\nORDER BY CAST(REPLACE(REPLACE(m.total_gross, '$', ''), ',', '') AS REAL) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 1943,
+  "category": "gold_empty",
+  "pred_sql": "SELECT DISTINCT p.Player_Name\nFROM Season s\nJOIN Player p ON p.Player_Id = s.Man_of_the_Series\nWHERE s.Man_of_the_Series = s.Orange_Cap"
+ },
+ {
+  "qid": 384,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    COUNT(DISTINCT CASE WHEN c.priority = 2 THEN c.\"Complaint ID\" END) * 100.0 /\n    COUNT(DISTINCT c.\"Complaint ID\") AS percentage\nFROM callcenterlogs c\nJOIN events e\n    ON e.\"Complaint ID\" = c.\"Complaint ID\"\nWHERE strftime('%Y', c.\"Date received\") = '2017'\n  AND e.Issue = 'Late fee'"
+ },
+ {
+  "qid": 7640,
+  "category": "different_result",
+  "pred_sql": "SELECT m.firstName || ' ' || m.lastName AS coach,\n       c.year,\n       ROUND(c.w * 100.0 / c.g, 2) AS winning_percentage\nFROM Coaches c\nJOIN Master m ON m.coachID = c.coachID\nWHERE c.tmID = 'DET'\n  AND c.g > 0\nORDER BY (c.w * 1.0 / c.g) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3724,
+  "category": "different_result",
+  "pred_sql": "SELECT g.grad_100\nFROM institution_grads AS g\nJOIN institution_details AS d\n  ON d.unitid = g.unitid\nWHERE d.chronname = 'Pennsylvania State University-Altoona'\n  AND g.gender = 'F'\n  AND g.race = 'H'"
+ },
+ {
+  "qid": 825,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT t.UserID) AS FemaleUsersWhoReshared\nFROM twitter AS t\nJOIN user AS u\n    ON t.UserID = u.UserID\nWHERE u.Gender = 'Female'\n  AND t.IsReshare = 'TRUE'"
+ },
+ {
+  "qid": 5847,
+  "category": "different_single_value",
+  "pred_sql": "SELECT a.Description\nFROM Airlines AS al\nJOIN Airports AS a\n  ON al.DEST = a.Code\nWHERE al.FL_DATE = '2018/8/15'\nGROUP BY al.DEST, a.Description\nORDER BY COUNT(*) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 9084,
+  "category": "different_result",
+  "pred_sql": "SELECT\n  CASE WHEN COUNT(*) > 0 THEN 'Yes' ELSE 'No' END AS has_intercity_trip,\n  COALESCE(SUM(duration), 0) / 3600.0 AS hour\nFROM trip\nWHERE bike_id = 16\n  AND start_station_name <> end_station_name"
+ },
+ {
+  "qid": 1668,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT c.customerNumber)\nFROM customers c\nJOIN orders o ON c.customerNumber = o.customerNumber\nWHERE c.country = 'USA'\n  AND o.status = 'In Process'"
+ },
+ {
+  "qid": 2746,
+  "category": "missing_columns_in_pred",
+  "pred_sql": "SELECT HomeTeam AS team\nFROM matchs\nWHERE Div = 'E2'\nUNION\nSELECT AwayTeam AS team\nFROM matchs\nWHERE Div = 'E2'\nORDER BY team"
+ },
+ {
+  "qid": 8663,
+  "category": "different_result",
+  "pred_sql": "SELECT TRIM(\n         Ward.alderman_first_name || ' ' ||\n         Ward.alderman_last_name ||\n         COALESCE(' ' || Ward.alderman_name_suffix, '')\n       ) AS alderman\nFROM Crime\nJOIN Ward ON Crime.ward_no = Ward.ward_no\nWHERE Crime.report_no = 23769"
+ },
+ {
+  "qid": 7061,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT e.BusinessEntityID) AS ActiveMaleEmployeesPaidBiweekly\nFROM Employee AS e\nJOIN EmployeePayHistory AS eph\n    ON e.BusinessEntityID = eph.BusinessEntityID\nWHERE e.CurrentFlag = 1\n  AND e.Gender = 'M'\n  AND eph.PayFrequency = 2"
+ },
+ {
+  "qid": 2126,
+  "category": "different_result",
+  "pred_sql": "SELECT c.ShortName AS Country,\n       MAX(i.Value) AS Value,\n       cn.Description AS Source\nFROM Indicators i\nJOIN Country c\n  ON c.CountryCode = i.CountryCode\nLEFT JOIN CountryNotes cn\n  ON cn.Countrycode = i.CountryCode\n AND cn.Seriescode = i.IndicatorCode\nWHERE i.Year = 2005\n  AND i.IndicatorName = 'Out-of-pocket health expenditure (% of private expenditure on health)'\n  AND c.Region = 'Europe & Central Asia'\n  AND i.Value IS NOT NULL\nGROUP BY c.CountryCode, c.ShortName, cn.Description\nORDER BY Value DESC\nLIMIT 10"
+ },
+ {
+  "qid": 1671,
+  "category": "different_result",
+  "pred_sql": "SELECT food_type\nFROM generalinfo\nWHERE review = 4"
+ },
+ {
+  "qid": 2739,
+  "category": "different_single_value",
+  "pred_sql": "WITH away_matches AS (\n    SELECT Date,\n           FTR,\n           ROW_NUMBER() OVER (ORDER BY Date) AS rn\n    FROM matchs\n    WHERE season = 2008\n      AND AwayTeam = 'Ebbsfleet'\n),\ndraw_groups AS (\n    SELECT Date,\n           FTR,\n           rn - ROW_NUMBER() OVER (PARTITION BY FTR ORDER BY Date) AS grp\n    FROM away_matches\n),\ndraw_streaks AS (\n    SELECT COUNT(*) AS streak\n    FROM draw_groups\n    WHERE FTR = 'D'\n    GROUP BY grp\n)\nSELECT COALESCE(MAX(streak), 0) AS max_consecutive_tied\nFROM draw_streaks"
+ },
+ {
+  "qid": 9122,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT a.first_name || ' ' || a.last_name AS full_name\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nJOIN film f ON f.film_id = fa.film_id\nWHERE f.replacement_cost = (SELECT MAX(replacement_cost) FROM film)"
+ },
+ {
+  "qid": 7322,
+  "category": "different_single_value",
+  "pred_sql": "SELECT AVG(2022 - CAST(strftime('%Y', e.HireDate) AS INTEGER)) AS AverageLengthOfEmployment\nFROM Employee e\nJOIN EmployeeDepartmentHistory edh\n    ON e.BusinessEntityID = edh.BusinessEntityID\nJOIN Department d\n    ON edh.DepartmentID = d.DepartmentID\nWHERE d.GroupName = 'Research and Development'\n  AND edh.EndDate IS NULL"
+ },
+ {
+  "qid": 1584,
+  "category": "different_result",
+  "pred_sql": "SELECT e.firstName || ' ' || e.lastName AS fullName,\n       e.email\nFROM employees e\nJOIN offices o ON e.officeCode = o.officeCode\nWHERE o.city = 'Paris'"
+ },
+ {
+  "qid": 3978,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    100.0 * COUNT(DISTINCT CASE\n        WHEN a.attribute_name = 'Accepts Credit Cards' THEN ba.business_id\n    END) / COUNT(DISTINCT b.business_id) AS percentage\nFROM Business b\nLEFT JOIN Business_Attributes ba\n    ON b.business_id = ba.business_id\nLEFT JOIN Attributes a\n    ON ba.attribute_id = a.attribute_id"
+ },
+ {
+  "qid": 7659,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT c.coachID)\nFROM Coaches c\nJOIN Master m ON c.coachID = m.coachID\nWHERE c.w > 30\n  AND m.birthCountry = 'USA'"
+ },
+ {
+  "qid": 5118,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT c.county)\nFROM country AS c\nJOIN state AS s\n  ON c.state = s.abbreviation\nWHERE s.name = 'Virginia'"
+ },
+ {
+  "qid": 3678,
+  "category": "gold_empty",
+  "pred_sql": "SELECT DISTINCT p.Year, p.Title\nFROM Paper p\nJOIN PaperAuthor pa ON pa.PaperId = p.Id\nLEFT JOIN Author a ON a.Id = pa.AuthorId\nWHERE pa.Name LIKE '%Barrasa%'\n   OR pa.Name LIKE '%Barassa%'\n   OR a.Name LIKE '%Barrasa%'\n   OR a.Name LIKE '%Barassa%'\nORDER BY p.Year, p.Title"
+ },
+ {
+  "qid": 7772,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT m.nameNick\nFROM Master AS m\nJOIN Coaches AS c\n  ON m.coachID = c.coachID\nJOIN Teams AS t\n  ON c.tmID = t.tmID\n AND c.year = t.year\nWHERE m.birthCountry = 'USA'\n  AND t.name = 'Buffalo Sabres'\n  AND m.nameNick IS NOT NULL\n  AND m.nameNick <> ''"
+ },
+ {
+  "qid": 3540,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT (\n    COUNT(CASE WHEN Year = 2001 THEN Id END) * 100.0\n    / COUNT(Id)\n) AS Percentage\nFROM Paper\nWHERE Year BETWEEN 2001 AND 2010"
+ },
+ {
+  "qid": 361,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT c.first || ' ' || c.middle || ' ' || c.last AS full_name\nFROM client c\nJOIN events e ON e.Client_ID = c.client_id\nWHERE e.Issue = 'Balance transfer'"
+ },
+ {
+  "qid": 2361,
+  "category": "different_single_value",
+  "pred_sql": "WITH all_sales AS (\n    SELECT \"Product ID\", Region, Sales, Discount FROM central_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Sales, Discount FROM east_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Sales, Discount FROM south_superstore\n    UNION ALL\n    SELECT \"Product ID\", Region, Sales, Discount FROM west_superstore\n)\nSELECT p.\"Product Name\"\nFROM all_sales s\nJOIN product p\n  ON p.\"Product ID\" = s.\"Product ID\"\n AND p.Region = s.Region\nWHERE s.Discount < 1\nORDER BY s.Sales / (1.0 - s.Discount) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 4745,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT sm.youtube\nFROM current AS c\nJOIN \"social-media\" AS sm\n  ON c.bioguide_id = sm.bioguide\nWHERE c.gender_bio = 'F'\n  AND sm.youtube IS NOT NULL\n  AND sm.youtube <> ''"
+ },
+ {
+  "qid": 340,
+  "category": "different_result",
+  "pred_sql": "SELECT\n  CASE\n    WHEN c.age > 13 AND c.age <= 19 THEN 'teenager'\n    WHEN c.age > 19 AND c.age <= 65 THEN 'adult'\n    WHEN c.age > 65 THEN 'elder'\n  END AS age_group,\n  ROUND(\n    AVG(\n      (\n        CAST(substr(l.ser_time, 1, 2) AS INTEGER) * 3600 +\n        CAST(substr(l.ser_time, 4, 2) AS INTEGER) * 60 +\n        CAST(substr(l.ser_time, 7, 2) AS INTEGER)\n      ) / 60.0\n    ),\n    2\n  ) AS avg_minutes\nFROM callcenterlogs l\nJOIN client c ON l.\"rand client\" = c.client_id\nWHERE l.ser_time IS NOT NULL\n  AND c.age > 13\nGROUP BY age_group\nORDER BY age_group"
+ },
+ {
+  "qid": 7180,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT LocationID) AS LocationCount\nFROM WorkOrderRouting\nWHERE ActualResourceHrs = 2"
+ },
+ {
+  "qid": 7269,
+  "category": "different_result",
+  "pred_sql": "SELECT p.Class, p.ProductLine, p.ListPrice\nFROM SalesOrderDetail AS sod\nJOIN SalesOrderHeader AS soh\n  ON sod.SalesOrderID = soh.SalesOrderID\nJOIN Product AS p\n  ON sod.ProductID = p.ProductID\nWHERE soh.OnlineOrderFlag = 1\nORDER BY sod.OrderQty ASC\nLIMIT 1"
+ },
+ {
+  "qid": 1392,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT PATIENT\nFROM observations\nWHERE DESCRIPTION = 'Body Height'\n  AND VALUE = (\n      SELECT MAX(VALUE)\n      FROM observations\n      WHERE DESCRIPTION = 'Body Height'\n  )"
+ },
+ {
+  "qid": 4624,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.villian\nFROM characters c\nJOIN director d ON c.movie_title = d.name\nWHERE d.director = 'Wolfgang Reitherman'"
+ },
+ {
+  "qid": 8369,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT c.Name\nFROM river r\nJOIN geo_river gr ON gr.River = r.Name\nJOIN country c ON c.Code = gr.Country\nWHERE r.Sea = 'Atlantic Ocean'\n  AND r.Length = (\n      SELECT MAX(Length)\n      FROM river\n      WHERE Sea = 'Atlantic Ocean'\n  )"
+ },
+ {
+  "qid": 7058,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT DISTINCT e.VacationHours\nFROM Employee AS e\nJOIN EmployeePayHistory AS eph\n    ON e.BusinessEntityID = eph.BusinessEntityID\nWHERE eph.PayFrequency = 2"
+ },
+ {
+  "qid": 7528,
+  "category": "different_result",
+  "pred_sql": "SELECT\n  (SELECT COUNT(*)\n   FROM IMG_OBJ\n   WHERE IMG_ID = 72) AS object_count_in_image_72,\n  (SELECT GROUP_CONCAT(DISTINCT OC.OBJ_CLASS)\n   FROM IMG_OBJ IO\n   JOIN OBJ_CLASSES OC\n     ON IO.OBJ_CLASS_ID = OC.OBJ_CLASS_ID\n   WHERE IO.IMG_ID = 72\n     AND IO.X = 341\n     AND IO.Y = 27\n     AND IO.W = 42\n     AND IO.H = 51) AS objects_in_bbox"
+ },
+ {
+  "qid": 3449,
+  "category": "different_single_value",
+  "pred_sql": "SELECT p.platform_name\nFROM region_sales rs\nJOIN region r ON rs.region_id = r.id\nJOIN game_platform gp ON rs.game_platform_id = gp.id\nJOIN platform p ON gp.platform_id = p.id\nWHERE r.region_name = 'Europe'\nGROUP BY p.id, p.platform_name\nORDER BY SUM(rs.num_sales) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 2136,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    100.0 * COUNT(DISTINCT CASE\n        WHEN i.IndicatorName = 'Life expectancy at birth, female (years)'\n             AND i.Value > 50\n        THEN c.CountryCode\n    END) / COUNT(DISTINCT c.CountryCode) AS percentage\nFROM Country c\nLEFT JOIN Indicators i\n    ON c.CountryCode = i.CountryCode\nWHERE c.Region = 'South Asia'"
+ },
+ {
+  "qid": 2222,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT\n  c.ShortName AS Country,\n  i.Value AS FemaleOutOfSchoolChildren,\n  i.Year\nFROM Country c\nJOIN Indicators i\n  ON c.CountryCode = i.CountryCode\nWHERE c.Region = 'Sub-Saharan Africa'\n  AND i.IndicatorName = 'Out-of-school children of primary school age, female (number)'\n  AND i.Value IS NOT NULL\nORDER BY i.Value DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8580,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT DISTINCT\n    c.GEOID,\n    d.INHABITANTS_K * d.INCOME_K * 12 AS yearly_income\nFROM Customers c\nJOIN Demog d\n    ON c.GEOID = d.GEOID\nWHERE c.SEX = 'Female'\n  AND c.OCCUPATION = 'Sales'"
+ },
+ {
+  "qid": 2245,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT 100.0 * (\n           SUM(CASE WHEN i.Year = 1961 THEN i.Value END) -\n           SUM(CASE WHEN i.Year = 1960 THEN i.Value END)\n       ) / SUM(CASE WHEN i.Year = 1960 THEN i.Value END) AS percentage_increase\nFROM Indicators AS i\nJOIN Country AS c\n  ON c.CountryCode = i.CountryCode\nWHERE c.Alpha2Code = '1A'\n  AND i.IndicatorName LIKE 'Adolescent fertility rate (births per 1,000 women ages 15-19)%'\n  AND i.Year IN (1960, 1961)"
+ },
+ {
+  "qid": 1319,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT p.name, a.role\nFROM Award a\nJOIN Person p ON a.person_id = p.person_id\nWHERE a.award = 'Best Television Episode'\n  AND a.award_category = 'Edgar'\n  AND a.year = 2000\n  AND a.result = 'Winner'"
+ },
+ {
+  "qid": 2441,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS furniture_products_ordered\nFROM central_superstore AS c\nJOIN product AS p\n  ON c.\"Product ID\" = p.\"Product ID\"\n AND c.Region = p.Region\nWHERE p.Category = 'Furniture'"
+ },
+ {
+  "qid": 2934,
+  "category": "different_single_value",
+  "pred_sql": "SELECT name\nFROM teams\nWHERE year = 2000\n  AND lgID = 'NBA'\n  AND (playoff IS NULL OR playoff = '')\nORDER BY (won * 1.0) / (won + lost) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8133,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT ury.university_id) AS university_count\nFROM university_ranking_year AS ury\nJOIN ranking_criteria AS rc\n  ON ury.ranking_criteria_id = rc.id\nWHERE rc.criteria_name = 'Teaching'\n  AND ury.score = 40"
+ },
+ {
+  "qid": 9218,
+  "category": "gold_empty",
+  "pred_sql": "SELECT DISTINCT f.title, c.name AS category\nFROM customer cu\nJOIN rental r ON cu.customer_id = r.customer_id\nJOIN inventory i ON r.inventory_id = i.inventory_id\nJOIN film f ON i.film_id = f.film_id\nJOIN film_category fc ON f.film_id = fc.film_id\nJOIN category c ON fc.category_id = c.category_id\nWHERE cu.first_name = 'NATALIE'\n  AND cu.last_name = 'MEYER'\n  AND strftime('%Y', r.rental_date) = '2006'\n  AND strftime('%m', r.rental_date) = '02'\nORDER BY f.title, c.name"
+ },
+ {
+  "qid": 3402,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT g.id) AS game_count\nFROM game g\nJOIN game_publisher gp ON gp.game_id = g.id\nJOIN game_platform gpl ON gpl.game_publisher_id = gp.id\nJOIN region_sales rs ON rs.game_platform_id = gpl.id\nJOIN region r ON r.id = rs.region_id\nWHERE r.region_name = 'Europe'\n  AND rs.num_sales = 0"
+ },
+ {
+  "qid": 1739,
+  "category": "different_result",
+  "pred_sql": "SELECT g.county,\n       SUM(gi.review) / COUNT(gi.review) AS average_review\nFROM generalinfo AS gi\nJOIN geographic AS g\n  ON gi.city = g.city\nWHERE gi.food_type = 'chinese'\nGROUP BY g.county\nORDER BY average_review DESC"
+ },
+ {
+  "qid": 8969,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS male_regional_managers\nFROM employee e\nJOIN position p ON e.positionID = p.positionID\nWHERE e.gender = 'M'\n  AND p.positiontitle = 'Regional Managers'"
+ },
+ {
+  "qid": 8311,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT gm.Mountain)\nFROM geo_mountain gm\nJOIN encompasses e ON gm.Country = e.Country\nWHERE e.Continent = 'Africa'\n  AND e.Percentage > 0"
+ },
+ {
+  "qid": 139,
+  "category": "different_result",
+  "pred_sql": "SELECT list_id, list_title, list_update_timestamp_utc\nFROM lists\nWHERE list_creation_timestamp_utc LIKE '2016%'\nORDER BY list_update_timestamp_utc DESC\nLIMIT 1"
+ },
+ {
+  "qid": 4289,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COALESCE(SUM(v.votes), 0) AS one_star_ratings\nFROM Vote v\nWHERE v.stars = 1\n  AND v.episode_id IN (\n      SELECT e.episode_id\n      FROM Episode e\n      WHERE e.rating = (SELECT MIN(rating) FROM Episode)\n  )"
+ },
+ {
+  "qid": 3108,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT d.ID)\nFROM data d\nJOIN production p ON d.ID = p.ID\nJOIN country c ON p.country = c.origin\nWHERE c.country = 'Japan'\n  AND d.weight < 3000"
+ },
+ {
+  "qid": 673,
+  "category": "gold_empty",
+  "pred_sql": "SELECT m.CommentIsXml\nFROM Method m\nJOIN Solution s ON m.SolutionId = s.Id\nWHERE m.Id = 50\n  AND s.Path = 'managedfusion_managedfusion\\ManagedFusion.sln'"
+ },
+ {
+  "qid": 2421,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    (SELECT SUM(Sales) FROM east_superstore) -\n    (SELECT SUM(Sales) FROM west_superstore) AS difference"
+ },
+ {
+  "qid": 5826,
+  "category": "different_single_value",
+  "pred_sql": "SELECT DEST\nFROM Airlines\nWHERE FL_DATE = '2018/8/1'\nORDER BY DEP_DELAY DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3625,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT p.Title\nFROM Paper p\nJOIN Journal j ON p.JournalId = j.Id\nWHERE j.FullName = 'IEEE Transactions on Pattern Analysis and Machine Intelligence'\n  AND p.Year = 2011"
+ },
+ {
+  "qid": 2603,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(\n    (CAST(REPLACE(so.\"Unit Price\", ',', '') AS REAL) - CAST(REPLACE(so.\"Unit Cost\", ',', '') AS REAL)) * so.\"Order Quantity\"\n) AS total_net_profit\nFROM \"Sales Orders\" AS so\nJOIN \"Store Locations\" AS sl ON so._StoreID = sl.StoreID\nWHERE sl.\"City Name\" = (\n    SELECT \"City Name\"\n    FROM \"Store Locations\"\n    ORDER BY \"Median Income\" DESC\n    LIMIT 1\n)"
+ },
+ {
+  "qid": 3428,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT gp.game_id) AS game_count\nFROM game_platform AS gpl\nJOIN game_publisher AS gp\n  ON gpl.game_publisher_id = gp.id\nWHERE gpl.release_year = 2001"
+ },
+ {
+  "qid": 3703,
+  "category": "different_result",
+  "pred_sql": "SELECT d.chronname\nFROM institution_grads AS g\nJOIN institution_details AS d\n  ON d.unitid = g.unitid\nWHERE g.year = 2011\n  AND UPPER(g.gender) = 'M'\n  AND UPPER(g.race) = 'W'\n  AND g.grad_150_rate IS NOT NULL\n  AND g.grad_150_rate NOT IN ('', 'NULL')\nORDER BY CAST(g.grad_150_rate AS REAL) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 8175,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 100.0 *\n       (SELECT SUM(units)\n        FROM sales_in_weather\n        WHERE store_nbr = 10\n          AND date = '2014-10-31')\n       /\n       (SELECT SUM(s.units)\n        FROM sales_in_weather s\n        JOIN relation r\n          ON s.store_nbr = r.store_nbr\n        WHERE s.date = '2014-10-31'\n          AND r.station_nbr = (SELECT station_nbr\n                               FROM relation\n                               WHERE store_nbr = 10)) AS percentage"
+ },
+ {
+  "qid": 2926,
+  "category": "different_single_value",
+  "pred_sql": "SELECT t.won\nFROM players_teams AS pt\nJOIN teams AS t\n  ON pt.tmID = t.tmID\n AND pt.year = t.year\nWHERE pt.year = 2001\n  AND pt.lgID = 'NBA'\nORDER BY pt.points DESC\nLIMIT 1"
+ },
+ {
+  "qid": 467,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT m.movie_id)\nFROM movie m\nJOIN production_country pc ON m.movie_id = pc.movie_id\nJOIN country c ON pc.country_id = c.country_id\nWHERE c.country_name = 'India'\n  AND m.release_date BETWEEN '1990-01-02' AND '2003-12-30'\n  AND m.revenue > 75000000\n  AND m.popularity >= 20"
+ },
+ {
+  "qid": 256,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT e.\"Complaint ID\") / 3.0 AS average_complaints\nFROM events AS e\nJOIN client AS c ON c.client_id = e.Client_ID\nWHERE e.Product = 'Credit card'\n  AND c.city = 'New York'\n  AND e.\"Date received\" >= '2015-01-01'\n  AND e.\"Date received\" < '2018-01-01'"
+ },
+ {
+  "qid": 5241,
+  "category": "different_result",
+  "pred_sql": "SELECT c.First || ' ' || c.Last AS FullName\nFROM customers c\nJOIN \"transaction\" t\n  ON c.CustomerID = t.CustomerID\nWHERE SUBSTR(t.TransactionDate, 1, 4) = '2014'\n  AND SUBSTR(t.TransactionDate, 6, 2) = '08'\nGROUP BY c.CustomerID, c.First, c.Last\nORDER BY COUNT(t.TransactionID) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 6011,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS author_count\nFROM author\nWHERE author_name LIKE 'Adam'"
+ },
+ {
+  "qid": 4551,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n  100.0 * (\n    SELECT COUNT(DISTINCT p.name)\n    FROM person p\n    JOIN enrolled e ON e.name = p.name\n    JOIN male m ON m.name = p.name\n    WHERE e.school = 'ucla'\n      AND EXISTS (\n        SELECT 1\n        FROM enlist en\n        WHERE en.name = p.name\n          AND en.organ = 'air_force'\n      )\n  ) / NULLIF((\n    SELECT COUNT(DISTINCT p.name)\n    FROM person p\n    JOIN enrolled e ON e.name = p.name\n    WHERE e.school = 'ucla'\n  ), 0) AS percentage"
+ },
+ {
+  "qid": 4330,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT e.episode_id, e.title\nFROM Vote v\nJOIN Episode e ON e.episode_id = v.episode_id\nORDER BY v.votes DESC\nLIMIT 1"
+ },
+ {
+  "qid": 9265,
+  "category": "gold_empty",
+  "pred_sql": "SELECT l.name\nFROM film f\nJOIN language l ON f.language_id = l.language_id\nWHERE f.release_year = '2006'\nGROUP BY f.language_id, l.name\nORDER BY COUNT(*) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 6156,
+  "category": "different_result",
+  "pred_sql": "SELECT e.first_name || ' ' || e.last_name AS full_name\nFROM employee e\nJOIN inspection i ON i.employee_id = e.employee_id\nJOIN violation v ON v.inspection_id = i.inspection_id\nGROUP BY e.employee_id, e.first_name, e.last_name\nORDER BY SUM(v.fine) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 3296,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(d.donationid)\nFROM donations d\nJOIN essays e ON d.projectid = e.projectid\nWHERE e.title = 'Look, Look, We Need a Nook!'"
+ },
+ {
+  "qid": 4220,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT c.person,\n       a.award,\n       a.organization,\n       a.result,\n       c.credited\nFROM Credit AS c\nJOIN Award AS a\n  ON a.person = c.person\n AND a.episode_id = c.episode_id\nWHERE c.episode_id = 'S20-E13'\n  AND c.role = 'assistant director'"
+ },
+ {
+  "qid": 4089,
+  "category": "gold_empty",
+  "pred_sql": "SELECT t.tip_length\nFROM Tips t\nJOIN Users u ON u.user_id = t.user_id\nWHERE CAST(u.user_average_stars AS REAL) = 3\nGROUP BY t.tip_length\nORDER BY COUNT(t.user_id) DESC\nLIMIT 1"
+ },
+ {
+  "qid": 5415,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT c.FirstName || ' ' || c.LastName AS FullName\nFROM Customers c\nJOIN Sales s ON c.CustomerID = s.CustomerID\nWHERE s.Quantity = (SELECT MAX(Quantity) FROM Sales)"
+ },
+ {
+  "qid": 804,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT t.UserID) AS female_users_from_wisconsin\nFROM twitter t\nJOIN \"user\" u ON t.UserID = u.UserID\nJOIN location l ON t.LocationID = l.LocationID\nWHERE u.Gender = 'Female'\n  AND l.State = 'Wisconsin'"
+ },
+ {
+  "qid": 6896,
+  "category": "different_single_value",
+  "pred_sql": "SELECT c_mktsegment\nFROM customer\nORDER BY c_acctbal DESC\nLIMIT 1"
+ },
+ {
+  "qid": 7919,
+  "category": "different_single_value",
+  "pred_sql": "SELECT 100.0 * SUM(CASE WHEN category_count > 4 THEN 1 ELSE 0 END) / COUNT(*) AS percentage\nFROM (\n    SELECT podcast_id, COUNT(category) AS category_count\n    FROM categories\n    GROUP BY podcast_id\n) AS podcast_categories"
+ },
+ {
+  "qid": 1516,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT p.patient) AS male_prediabetes_patient_count\nFROM patients p\nJOIN conditions c ON p.patient = c.PATIENT\nWHERE p.gender = 'M'\n  AND c.DESCRIPTION = 'Prediabetes'"
+ },
+ {
+  "qid": 766,
+  "category": "subset_rows (limit/filter/ties)",
+  "pred_sql": "SELECT a.NetWorth\nFROM movie AS m\nJOIN characters AS c ON m.MovieID = c.MovieID\nJOIN actor AS a ON c.ActorID = a.ActorID\nWHERE m.Title = 'Misery'\n  AND a.\"Height (Inches)\" BETWEEN 60 AND 70"
+ },
+ {
+  "qid": 7046,
+  "category": "pred_empty",
+  "pred_sql": "SELECT a.PostalCode\nFROM Customer AS c\nJOIN BusinessEntityAddress AS bea\n    ON bea.BusinessEntityID = COALESCE(c.PersonID, c.StoreID)\nJOIN Address AS a\n    ON a.AddressID = bea.AddressID\nWHERE strftime('%Y', c.ModifiedDate) = '2022'\n  AND strftime('%m', c.ModifiedDate) = '10'\nORDER BY c.ModifiedDate DESC\nLIMIT 1"
+ },
+ {
+  "qid": 1969,
+  "category": "different_single_value",
+  "pred_sql": "SELECT \n    SUM(CASE WHEN Toss_Winner = Match_Winner THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS win_rate\nFROM Match\nWHERE Match_Date LIKE '2012%'"
+ },
+ {
+  "qid": 883,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM registration r\nJOIN course c ON r.course_id = c.course_id\nWHERE c.name = 'Statistical Learning'"
+ },
+ {
+  "qid": 7219,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(poh.Freight) AS TotalShipmentCost\nFROM PurchaseOrderHeader AS poh\nJOIN ShipMethod AS sm\n  ON sm.ShipMethodID = poh.ShipMethodID\nWHERE sm.Name = 'CARGO TRANSPORT 5'\n  AND DATE(poh.OrderDate) = '2011-12-14'"
+ },
+ {
+  "qid": 7417,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT d.Name\nFROM Person p\nJOIN Employee e\n  ON e.BusinessEntityID = p.BusinessEntityID\nJOIN EmployeeDepartmentHistory edh\n  ON edh.BusinessEntityID = e.BusinessEntityID\nJOIN Department d\n  ON d.DepartmentID = edh.DepartmentID\nWHERE p.FirstName = 'David'\n  AND p.LastName = 'Bradley'\n  AND edh.EndDate IS NOT NULL"
+ },
+ {
+  "qid": 2830,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT COUNT(DISTINCT p.playerID)\nFROM players p\nJOIN awards_players a ON p.playerID = a.playerID\nWHERE p.birthCity = 'Whitestone'\n  AND a.award = 'Most Valuable Player'"
+ },
+ {
+  "qid": 4416,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT\n  CAST(SUM(CASE WHEN male.name IS NULL THEN 1 ELSE 0 END) AS REAL) /\n  NULLIF(SUM(CASE WHEN male.name IS NOT NULL THEN 1 ELSE 0 END), 0) AS ratio\nFROM disabled\nLEFT JOIN male ON disabled.name = male.name"
+ },
+ {
+  "qid": 1925,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT b.Match_Id)\nFROM Ball_by_Ball b\nJOIN Batsman_Scored bs\n  ON b.Match_Id = bs.Match_Id\n AND b.Over_Id = bs.Over_Id\n AND b.Ball_Id = bs.Ball_Id\n AND b.Innings_No = bs.Innings_No\nJOIN Team t\n  ON b.Team_Batting = t.Team_Id\nWHERE t.Team_Name = 'Delhi Daredevils'\n  AND bs.Runs_Scored = 0"
+ },
+ {
+  "qid": 9285,
+  "category": "gold_empty",
+  "pred_sql": "SELECT first_name, last_name\nFROM actor\nWHERE UPPER(first_name) = (\n    SELECT UPPER(first_name)\n    FROM actor\n    WHERE UPPER(first_name) = 'JOHNNY'\n    LIMIT 1\n)\nORDER BY first_name, last_name"
+ },
+ {
+  "qid": 5177,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT zc.zip_code\nFROM zip_congress zc\nJOIN congress c ON zc.district = c.cognress_rep_id\nWHERE c.House = 'Senate'"
+ },
+ {
+  "qid": 3783,
+  "category": "different_result",
+  "pred_sql": "SELECT CASE\n         WHEN EXISTS (\n             SELECT 1\n             FROM Business_Attributes ba\n             JOIN Attributes a ON a.attribute_id = ba.attribute_id\n             WHERE ba.business_id = 4960\n               AND a.attribute_name = 'Has TV'\n               AND LOWER(COALESCE(ba.attribute_value, 'none')) NOT IN ('none', 'no', 'false')\n         ) THEN 'Yes'\n         ELSE 'No'\n       END AS has_tv"
+ },
+ {
+  "qid": 1899,
+  "category": "different_single_value",
+  "pred_sql": "SELECT CAST(COUNT(CASE WHEN bs.Batting_hand = 'Right-hand bat' THEN p.Player_Id END) AS REAL)\n       / COUNT(DISTINCT p.Country_Name) AS average_right_hand_players_per_country\nFROM Player p\nJOIN Batting_Style bs\n  ON p.Batting_hand = bs.Batting_Id"
+ },
+ {
+  "qid": 4721,
+  "category": "different_single_value",
+  "pred_sql": "SELECT villian\nFROM characters\nWHERE villian IS NOT NULL AND villian <> ''\nORDER BY\n  CASE\n    WHEN CAST(substr(release_date, -2) AS INTEGER) < 30\n      THEN 2000 + CAST(substr(release_date, -2) AS INTEGER)\n    ELSE 1900 + CAST(substr(release_date, -2) AS INTEGER)\n  END ASC,\n  CASE substr(release_date, instr(release_date, '-') + 1, 3)\n    WHEN 'Jan' THEN 1 WHEN 'Feb' THEN 2 WHEN 'Mar' THEN 3\n    WHEN 'Apr' THEN 4 WHEN 'May' THEN 5 WHEN 'Jun' THEN 6\n    WHEN 'Jul' THEN 7 WHEN 'Aug' THEN 8 WHEN 'Sep' THEN 9\n    WHEN 'Oct' THEN 10 WHEN 'Nov' THEN 11 WHEN 'Dec' THEN 12\n  END ASC,\n  CAST(substr(release_date, 1, instr(release_date, '-') - 1) AS INTEGER) ASC\nLIMIT 1"
+ },
+ {
+  "qid": 8674,
+  "category": "different_result",
+  "pred_sql": "SELECT c.case_number\nFROM Crime AS c\nJOIN Ward AS w\n    ON c.ward_no = w.ward_no\nWHERE w.Population < 52000\n  AND c.beat > (SELECT AVG(beat) * 0.9 FROM Crime)"
+ },
+ {
+  "qid": 1761,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM generalinfo AS g\nJOIN location AS l\n  ON g.id_restaurant = l.id_restaurant\nWHERE g.food_type = 'indian'\n  AND l.street_name = 'castro st'\n  AND l.city = 'mountainview'\n  AND LOWER(g.label) LIKE '%cookhouse%'"
+ },
+ {
+  "qid": 1779,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*)\nFROM generalinfo AS g\nJOIN location AS l\n  ON g.id_restaurant = l.id_restaurant\nWHERE l.city = 'oakland'\n  AND l.street_name = 'broadway'\n  AND g.review < 3"
+ },
+ {
+  "qid": 5293,
+  "category": "different_single_value",
+  "pred_sql": "SELECT CAST(SUM(CASE WHEN rb.Caffeinated = 'TRUE' THEN 1 ELSE 0 END) AS REAL) / COUNT(r.PurchaseDate)\nFROM rootbeer AS r\nJOIN rootbeerbrand AS rb\n  ON r.BrandID = rb.BrandID"
+ },
+ {
+  "qid": 1678,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT street_num\nFROM location\nWHERE LOWER(street_name) = '9th avenue'\n  AND LOWER(city) = 'san francisco'\nORDER BY street_num"
+ },
+ {
+  "qid": 3903,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT b.business_id) AS business_count\nFROM Business b\nJOIN Business_Attributes ba\n  ON b.business_id = ba.business_id\nJOIN Attributes a\n  ON ba.attribute_id = a.attribute_id\nWHERE b.city = 'Phoenix'\n  AND b.state = 'AZ'\n  AND a.attribute_name = 'waiter_services'\n  AND LOWER(ba.attribute_value) NOT IN ('none', 'no', 'false')"
+ },
+ {
+  "qid": 349,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT\n    c.first || ' ' || c.middle || ' ' || c.last AS full_name\nFROM client c\nJOIN events e\n    ON e.Client_ID = c.client_id\nWHERE e.\"Consumer disputed?\" = 'Yes'"
+ },
+ {
+  "qid": 3210,
+  "category": "numeric_rounding_or_scale",
+  "pred_sql": "SELECT CASE\n         WHEN EXISTS (\n           SELECT 1\n           FROM projects\n           WHERE teacher_acctid = '42d43fa6f37314365d08692e08680973'\n             AND TRIM(teacher_prefix) = 'Dr.'\n         )\n         THEN 'Yes'\n         ELSE 'No'\n       END AS has_phd_or_doctor_degree"
+ },
+ {
+  "qid": 3684,
+  "category": "different_single_value",
+  "pred_sql": "SELECT SUM(CAST(ig.grad_cohort AS INTEGER)) AS total_female_graduates\nFROM institution_grads AS ig\nJOIN institution_details AS id\n  ON ig.unitid = id.unitid\nWHERE ig.gender = 'F'\n  AND ig.race = 'X'\n  AND ig.year BETWEEN 2011 AND 2013\n  AND id.state IN (\n      SELECT state\n      FROM institution_details\n      WHERE chronname = 'Gateway Community College'\n  )"
+ },
+ {
+  "qid": 884,
+  "category": "pred_empty",
+  "pred_sql": "SELECT DISTINCT s.f_name || ' ' || s.l_name AS full_name\nFROM student s\nJOIN registration r ON s.student_id = r.student_id\nJOIN course c ON r.course_id = c.course_id\nWHERE c.name = 'Applied Deep Learning'\n  AND (r.grade IS NULL OR TRIM(r.grade) = '')"
+ },
+ {
+  "qid": 267,
+  "category": "different_single_value",
+  "pred_sql": "SELECT r.Stars\nFROM reviews r\nJOIN district d ON r.district_id = d.district_id\nWHERE r.Product = 'Eagle Capital'\n  AND d.city = 'Little Rock'\n  AND r.Date = '2013-04-04'"
+ },
+ {
+  "qid": 7153,
+  "category": "different_single_value",
+  "pred_sql": "SELECT pm.Name\nFROM Product AS p\nJOIN ProductModel AS pm\n  ON p.ProductModelID = pm.ProductModelID\nWHERE p.ProductID = 793"
+ },
+ {
+  "qid": 5403,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT s.SalesPersonID) AS SalesPeopleCount\nFROM Sales s\nJOIN Products p ON s.ProductID = p.ProductID\nWHERE p.Name = 'Headlights - Weatherproof'"
+ },
+ {
+  "qid": 4142,
+  "category": "different_result",
+  "pred_sql": "SELECT DISTINCT p.paper_id, p.class_label\nFROM paper AS p\nJOIN content AS c ON c.paper_id = p.paper_id\nJOIN content AS c0 ON c0.word_cited_id = c.word_cited_id\nWHERE c0.paper_id = '315017'\n  AND p.paper_id <> '315017'"
+ },
+ {
+  "qid": 1298,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT episode_id)\nFROM Award\nWHERE series = 'Law and Order'\n  AND result = 'Nominee'"
+ },
+ {
+  "qid": 9239,
+  "category": "gold_empty",
+  "pred_sql": "SELECT f.title\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nJOIN film f ON f.film_id = fa.film_id\nWHERE UPPER(a.first_name) = 'ELVIS'\n  AND UPPER(a.last_name) = 'MARX'"
+ },
+ {
+  "qid": 2215,
+  "category": "different_single_value",
+  "pred_sql": "SELECT\n    COUNT(DISTINCT CASE WHEN i.Value > 50 THEN c.CountryCode END) * 100.0 /\n    COUNT(DISTINCT c.CountryCode) AS portion\nFROM Country AS c\nLEFT JOIN Indicators AS i\n    ON i.CountryCode = c.CountryCode\n    AND i.IndicatorName = 'Agricultural land (% of land area)'\n    AND i.Year = 1961\n    AND i.Value > 50\nWHERE c.Region = 'Latin America & Caribbean'"
+ },
+ {
+  "qid": 4349,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(*) AS award_count\nFROM Award\nWHERE year = 2009\n  AND result = 'Winner'\n  AND (season = '20' OR episode_id LIKE 'S20-E%')"
+ },
+ {
+  "qid": 2576,
+  "category": "extra_columns_in_pred",
+  "pred_sql": "SELECT *\nFROM Customers\nWHERE \"Customer Names\" LIKE '%Group%'"
+ },
+ {
+  "qid": 9236,
+  "category": "different_single_value",
+  "pred_sql": "SELECT COUNT(DISTINCT f.film_id) AS total_films\nFROM actor a\nJOIN film_actor fa ON fa.actor_id = a.actor_id\nJOIN film f ON f.film_id = fa.film_id\nWHERE UPPER(a.first_name) = 'BOB'\n  AND UPPER(a.last_name) = 'FAWCETT'\n  AND f.rental_rate = 4.99"
+ }
+]

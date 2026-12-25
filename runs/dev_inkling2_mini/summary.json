@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "n": 1534,
+  "seed": 1,
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "variants": {
+    "cot:list_v2": {
+      "ex": 56.06,
+      "correct": 860,
+      "pred_errors": 175,
+      "mean_schema_chars": 13219,
+      "mean_output_tokens": 3264.3,
+      "truncated": 137
+    }
+  }
+}
